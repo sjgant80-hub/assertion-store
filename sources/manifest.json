@@ -1,0 +1,30 @@
+{
+ "v": "assertion-store/sources/1",
+ "sources": [
+  {
+   "id": "pubchem",
+   "file": "sources/pubchem-periodic-table.json",
+   "publisher": "PubChem, National Center for Biotechnology Information, U.S. National Library of Medicine",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+   "method": "GET",
+   "fetched": "2026-12-03T00:51:58.341Z",
+   "bytes": 44490,
+   "sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
+   "lineEnds": "as fetched",
+   "terms": "NCBI places no restrictions on the use or distribution of the data in its databases (NCBI website and data usage policies); cite PubChem."
+  },
+  {
+   "id": "wikidata",
+   "file": "sources/wikidata-elements.json",
+   "publisher": "Wikidata, Wikimedia Foundation (community-edited)",
+   "url": "https://query.wikidata.org/sparql",
+   "method": "POST",
+   "query": "SELECT ?item ?n ?symbol ?name ?amount ?lower ?upper ?unit WHERE { ?item wdt:P31 wd:Q11344 ; wdt:P1086 ?n ; wdt:P246 ?symbol ; rdfs:label ?name . FILTER(LANG(?name) = \"en\") FILTER(?n <= 118) OPTIONAL { ?item p:P2067 ?st . ?st a wikibase:BestRank ; psv:P2067 ?node . ?node wikibase:quantityAmount ?amount ; wikibase:quantityUnit ?unit . OPTIONAL { ?node wikibase:quantityLowerBound ?lower } OPTIONAL { ?node wikibase:quantityUpperBound ?upper } } } ORDER BY ?n",
+   "fetched": "2026-12-03T00:52:00.289Z",
+   "bytes": 116207,
+   "sha256": "41fa6fde716f7f704d0ec437313e0e80ca48eeb0d0b8ea26345dae947017954d",
+   "lineEnds": "as fetched",
+   "terms": "Wikidata structured data is released under CC0 1.0 (public domain dedication)."
+  }
+ ]
+}
