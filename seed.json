@@ -1,0 +1,35 @@
+{
+ "v": "assertion-store/seed/1",
+ "what": "The smallest genome that grows an assertion store: the rules of steps/3-the-seed.md as data. The simulation (sim/evolve.mjs) grows a store from it; the kernel (kernel/store.mjs) is the answer built to it.",
+ "claim": ["subject", "relation", "value"],
+ "answers": ["supports", "contradicts", "silent"],
+ "statuses": ["provisional", "retained", "outstanding"],
+ "verdicts": ["PASS", "BLOCK", "PENDING"],
+ "record": ["claim", "provenance", "check_method", "status", "confidence", "sha256"],
+ "rules": {
+  "G1": "the claim has one shape: (subject, relation, value)",
+  "G2": "every source is held by its hash",
+  "G3": "a check has three answers: supports, contradicts, silent",
+  "G4": "each relation has a canonical source and at least one independent source",
+  "G5": "the verdict counts, it does not average: one contradiction blocks retention",
+  "G6": "regression controls; a checker that flips a control is retired (negative selection)",
+  "G7": "zero writes until every control passes",
+  "G8": "a retired checker takes its verdicts with it: what it supported is judged again without it",
+  "G9": "a changed source sends its records back to outstanding",
+  "G10": "hibernate, never delete",
+  "G11": "the split is by subject, fixed in advance; a claim grounds only if no subject it mentions is in training",
+  "G12": "a grounding claim is spent by use",
+  "G13": "the seam carries six fields; double-gated; every crossing counted"
+ },
+ "rings": [
+  { "ring": 1, "prime": 2, "lit": "every cited source still hashes to the hash the record carries", "rules": ["G2", "G9"] },
+  { "ring": 2, "prime": 3, "lit": "the canonical source supports the claim", "rules": ["G4"] },
+  { "ring": 3, "prime": 5, "lit": "an independent source supports the claim", "rules": ["G4", "G5"] },
+  { "ring": 4, "prime": 7, "lit": "nothing contradicts the claim", "rules": ["G5"] },
+  { "ring": 5, "prime": 11, "lit": "every active checker passed every control at the write", "rules": ["G6", "G7", "G8"] },
+  { "ring": 6, "prime": 13, "lit": "no subject the claim mentions is in the training part", "rules": ["G11"] },
+  { "ring": 7, "prime": 17, "lit": "the record has not been spent", "rules": ["G12"] }
+ ],
+ "retained": 2310,
+ "grounds": 510510
+}
