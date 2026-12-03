@@ -45,3 +45,26 @@ One record per claim, and nothing else crosses between two stores:
 
 The brief describes another estate's store (546 retained, 56 outstanding of 602). Those are that store's figures. This
 repository builds its own store from nothing and claims nothing about that one.
+
+## Added after the build: the lifecycle, lined up with the shape of Gary's store (3 Dec 2026)
+
+A view of the assertion store in Gary W. Floyd's distributed-intelligence work, mid-run, showed its lifecycle: learn
+from pages, then prepare a learning manifest that fixes the sources, the index and the tasks by hash with **zero
+database writes**, then the controls, then a separate step that executes the writes. A retained assertion there is
+provisional until executed; an outstanding one is pending.
+
+This store now writes the same way, so a future bridge can read both. `kernel/manifest.mjs` prepares a write on a copy
+and fixes it in a manifest (with zero writes), then executes it only if a fresh manifest is the same, field for field.
+The field names line up with that shape; every count is this store's own, and none of that store's data is used.
+
+| field | in this store |
+|---|---|
+| `canonical_source_sha256`, `tasks_sha256`, `index_sha256` | the canonical source's bytes, the tasks offered, and every record that would be written (key, status, hash) |
+| `database_writes` | 0 when prepared; the records written when executed |
+| `original_assertions` | the new claims the tasks would add: `retained_provisional_assertions` + `outstanding_assertions` |
+| `learning_pages`, `requests` | the subjects the tasks touch (each a row of the canonical table), and the tasks offered |
+| `regression_controls`, `stage` | the controls that count; prepared, halted (a control failed), executed, or refused |
+| `store_sha256` | ours: the store the write was prepared against, so a store that moved in between is refused |
+
+Credit: Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic
+Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026.

@@ -24,6 +24,7 @@ export function state(root = '.') {
     run: run ? { proposals: run.proposals, admission: run.admission, summary: run.summary, sources: run.sources, drills: run.drills, seal: run.seal, sealHolds: run.sealHolds } : null,
     waiting: recs.filter((r) => r.status !== 'retained').map((r) => ({ label: label(r.subject), relation: r.relation, value: r.value, other: r.other, verdict: r.verdict, why: r.why })),
     trace: run ? [trace(26, 'symbol'), trace(13, 'name')] : [],
+    manifest: existsSync(join(root, 'data', 'manifest.json')) ? json(join(root, 'data', 'manifest.json')) : null,
     cost: counts && wage ? { counts, wage, seconds: ASSUMED_SECONDS, at: cost(counts, wage, ASSUMED_SECONDS) } : null,
     sim: {
       worlds: sim.seeds, healthyFalse: T.healthy.all.falseRetained, noSecond: T.healthy['no second source'].falseRetained, trueWaiting: T.healthy.all.trueOutstanding,

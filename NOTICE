@@ -7,7 +7,8 @@ Credits
   stabilise a wrong reference) draw on this paper. Published as Open Defensive Prior Art under Creative Commons.
 - Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic
   Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. The idea of a write-gated store of checked
-  assertions with regression controls and a retained/outstanding split. None of its data or code is used here.
+  assertions with regression controls and a retained/outstanding split, and the lifecycle kernel/manifest.mjs lines
+  up with (learn, prepare a hashed manifest with zero writes, then execute). None of its data or code is used here.
 - Powered by the Konomi architecture, created by Thomas Frumkin. The seven-ring record state uses the Konomi fold codec.
 
 Sources (snapshots in sources/, hashes in sources/manifest.json)

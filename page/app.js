@@ -65,6 +65,14 @@ function drillsHTML() {
     + row('5', 'The seam', `${n(d.seam.exported)} kept records exported and re-checked from scratch by a fresh store: the same set. One bent in transit was refused at the door and never stored.`);
 }
 
+function manifestHTML() {
+  const m = S.state && S.state.manifest;
+  if (!m) return 'The manifest of the batch the run wrote, prepared and then executed.';
+  const line = (k, v) => `<div class="srow"><div class="d">·</div><div class="nm"><b>${esc(k)}</b><span>${esc(typeof v === 'string' && v.length > 40 ? v.slice(0, 16) + '…' : v)}</span></div></div>`;
+  return '<p>Prepared, with nothing written yet:</p><div class="stack">' + Object.entries(m.prepared).map(([k, v]) => line(k, v)).join('') + '</div>'
+    + `<p>Then executed: the manifest still matched, so ${n(m.executed.database_writes)} records were written (${n(m.executed.retained_provisional_assertions)} kept, ${n(m.executed.outstanding_assertions)} waiting). Had any source, task, control or the store changed in between, nothing would have been. <a href="data/manifest.json">The file ↗</a></p>`;
+}
+
 function simHTML() {
   const m = S.state ? S.state.sim : null;
   if (!m) return 'The simulation\'s findings, from sim/result.json.';
@@ -91,6 +99,7 @@ function render() {
   $('trace').innerHTML = traceHTML();
   $('drillStack').innerHTML = drillsHTML();
   $('simStack').innerHTML = simHTML();
+  $('manifestBox').innerHTML = manifestHTML();
   const pass = V.filter((v) => v.pass === true).length, fail = V.filter((v) => v.pass === false).length;
   $('facet').innerHTML = st && st.run ? `${pass} claims passed · ${fail} failed and kept · point at a face` : 'The claims are sealed. The run is still to come.';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (V[i] ? (V[i].pass === true ? 1 : V[i].pass === false ? 3 : 2) : 0)));
@@ -159,8 +168,10 @@ async function rebuild() {
   await new Promise((ok) => setTimeout(ok, 30));
   const { run } = RUN.measure({ manifest: w.man, texts: w.texts, controls: w.controls, seal: seal.sha256, sealHolds: bad.length === 0 });
   const same = JSON.stringify(run.verdicts) === JSON.stringify(page.verdicts) && JSON.stringify(run.summary) === JSON.stringify(page.summary) && run.records.map((r) => r.sha256).join() === page.records.map((r) => r.sha256).join();
-  const pass = run.verdicts.filter((v) => v.pass === true).length;
-  out.innerHTML = `${bad.length === 0 ? `<span class="pass">The seal holds</span> (${Object.keys(seal.files).length} files hashed here).` : `<span class="fail">The seal does not hold:</span> ${esc(bad.join(', '))}.`} Rebuilt in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${n(run.summary.retained)} kept, ${n(run.summary.outstanding)} waiting, ${pass} of ${run.verdicts.length} claims pass. ${same ? 'Every record, count and verdict is what this page says.' : '<span class="fail">That is NOT what this page says.</span>'}`;
+  const pass = run.verdicts.filter((v) => v.pass === true).length, mf = await getJSON('data/manifest.json');
+  const prep = MANIFEST.prepare(STORE.create(w.D.id), w.D, { sources: w.sources, controls: w.controls, proposals: RUN.proposalsOf(w.sources.find((x) => x.id === 'pubchem').text) }).manifest;
+  const sameManifest = !!mf && JSON.stringify(prep) === JSON.stringify(mf.prepared);
+  out.innerHTML = `${bad.length === 0 ? `<span class="pass">The seal holds</span> (${Object.keys(seal.files).length} files hashed here).` : `<span class="fail">The seal does not hold:</span> ${esc(bad.join(', '))}.`} Rebuilt in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${n(run.summary.retained)} kept, ${n(run.summary.outstanding)} waiting, ${pass} of ${run.verdicts.length} claims pass. ${same && sameManifest ? 'Every record, count, verdict and the learning manifest is what this page says.' : '<span class="fail">That is NOT what this page says.</span>'}`;
 }
 
 const ready = (async () => {

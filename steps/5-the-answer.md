@@ -7,7 +7,7 @@ and the seal pushed (commit `ea4e631`, seal `353954ebd251`), then the run (commi
 
 ## What was built
 
-Six pure kernels, each attacked by the pinned mutation gate (witness v0.7) until every planted bug was caught, with
+Seven pure kernels, each attacked by the pinned mutation gate (witness v0.7) until every planted bug was caught, with
 nothing excused:
 
 | kernel | what it does | planted bugs caught |
@@ -17,6 +17,7 @@ nothing excused:
 | `kernel/store.mjs` | the seed's thirteen rules (G8 and G10 as amended by step 4): step, judge, ground, export, import | 108 of 108 |
 | `kernel/claims.mjs` | rules on each claim of `CLAIMS.md` from what the run measured | 102 of 102 |
 | `kernel/run.mjs` | the run: builds the store from the sources and makes the five attacks | 57 of 57 |
+| `kernel/manifest.mjs` | prepare a write with zero writes and a hashed manifest, then execute it only if the manifest still matches (added after the run) | 20 of 20 |
 | `kernel/cost.mjs` | what a person would spend on the same checks (added after the run; not a sealed claim) | 15 of 15 |
 
 Two survivors on the way were equivalent as first written (a boundary the modulus had already ruled out, a swap no
@@ -58,6 +59,15 @@ The claims were written and sealed before the run; all eleven passed.
   transit is dropped.
 - **145 records light all seven rings:** kept, held out from training, unused. Those are the ones that may check a
   model's answer.
+
+## Prepare, then execute
+
+Added after the run, beside it (the sealed kernels are untouched). The run's batch, prepared on an empty store, gives a
+learning manifest with zero writes: 354 requests over 118 subjects, 354 original assertions, 344 retained-provisional,
+10 outstanding, 20 controls (`data/manifest.json`). Executed against the same store, sources, tasks and controls, it
+writes 354 records; had anything changed in between, it would write nothing. The lifecycle and the field names line up
+with the assertion store in Gary W. Floyd's distributed-intelligence work (step 1 says how), so a future bridge can read
+both.
 
 ## What the checks would cost a person
 

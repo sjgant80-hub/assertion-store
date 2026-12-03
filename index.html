@@ -237,14 +237,17 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
     </div>
     <p class="reveal">Seven rings, one per guard, each named by a prime. A record's state is the product of the primes it lights: the first five (2310) means kept; all seven (510510) means it may check a model.</p>
+    <p class="reveal">Every write takes two moves. The store prepares on a copy and fixes every record it would write in a manifest, by hash, with zero writes. Then it executes, and only if nothing has changed since.</p>
+    <details class="honest reveal"><summary>The learning manifest, before the one write</summary><div class="in" id="manifestBox"><p>Prepared, with nothing written yet:</p><div class="stack"><div class="srow"><div class="d">·</div><div class="nm"><b>canonical_source_sha256</b><span>6abc1932a117fccc…</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>database_writes</b><span>0</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>index_sha256</b><span>34458ef9a83a1329…</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>learning_pages</b><span>118</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>original_assertions</b><span>354</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>outstanding_assertions</b><span>10</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>regression_controls</b><span>20</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>requests</b><span>354</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>retained_provisional_assertions</b><span>344</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>stage</b><span>LEARNING_PREPARED</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>store_sha256</b><span>91b6b1cd71cd4701…</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>tasks_sha256</b><span>c438df3ffdac9ed3…</span></div></div></div><p>Then executed: the manifest still matched, so 354 records were written (344 kept, 10 waiting). Had any source, task, control or the store changed in between, nothing would have been. <a href="data/manifest.json">The file ↗</a></p></div></details>
     <details class="honest reveal"><summary>Two claims, followed through the real run</summary><div class="in" id="trace"><p><b>26 Fe (Iron) · symbol · "Fe"</b></p><p>PubChem, the canonical source, backs it. Wikidata says "Fe": that backs it. Verdict PASS, kept: the canonical source and an independent one say this, and nothing contradicts it.</p><p>Rings <span class="rings"><b>2</b> <b>3</b> <b>5</b> <b>7</b> <b>11</b> <b>13</b> <b>17</b></span> = 510,510.</p><p><b>13 Al (Aluminum) · name · "Aluminum"</b></p><p>PubChem, the canonical source, backs it. Wikidata says "aluminium": that contradicts it. Verdict PENDING, waiting: the sources disagree: one contradiction blocks retention, however much supports it.</p><p>Rings <span class="rings"><b>2</b> <b>3</b> <s>5</s> <s>7</s> <b>11</b> <s>13</s> <b>17</b></span> = 1,122. Ring 13 is dark: this element is in the training part, so it may never check a model.</p></div></details>
     <details class="honest reveal"><summary>The five attacks, made on the real store</summary><div class="in" id="drillStack"><div class="srow"><div class="d">1</div><div class="nm"><b>A checker that drifts</b><span>Admitted honest, then said yes to everything. In that step: 0 written, 3 waiting, the checker retired, all 344 it backed recalled. A repaired one brought the same 344 back.</span></div></div><div class="srow"><div class="d">2</div><div class="nm"><b>One byte of a source changed</b><span>Iron's symbol, Fe to Fx, in PubChem's file. All 354 records judged again; only (26, symbol, Fe) changed. The original bytes put everything back.</span></div></div><div class="srow"><div class="d">3</div><div class="nm"><b>A poisoner</b><span>40 false claims offered: 20 judged, 20 held back unread, 0 kept.</span></div></div><div class="srow"><div class="d">4</div><div class="nm"><b>Circular grounding</b><span>Of 118 symbols offered, all 68 on elements in training refused; the other 50 agreed once and never again; 50 of 50 paraphrases refused.</span></div></div><div class="srow"><div class="d">5</div><div class="nm"><b>The seam</b><span>344 kept records exported and re-checked from scratch by a fresh store: the same set. One bent in transit was refused at the door and never stored.</span></div></div></div></details>
     <details class="honest reveal"><summary>How it is built, piece by piece</summary><div class="in">
       <p><b>The hash.</b> <a href="kernel/sha256.mjs">sha256.mjs</a>: SHA-256 in plain code, so your browser checks the same bytes CI does.</p>
       <p><b>The domain.</b> <a href="kernel/elements.mjs">elements.mjs</a> reads both sources, compares symbols letter for letter, names in any case, and weights as the ranges their digits allow.</p>
       <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
+      <p><b>Prepare, then execute.</b> <a href="kernel/manifest.mjs">manifest.mjs</a> works out a write on a copy and fixes it by hash; the write happens only if that manifest still matches.</p>
       <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
-      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 372 planted bugs across the six kernels: every one must be caught.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 392 planted bugs across the seven kernels: every one must be caught.</p>
     </div></details>
   </div>
 </section>
@@ -309,7 +312,7 @@ node tools/populate.mjs --check</pre></div>
     </div></details>
     <details class="honest reveal"><summary>Credits and sources</summary><div class="in">
       <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
-      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used.</p>
+      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used. The prepare-then-execute write and the manifest's field names line up with that store's lifecycle, so a future bridge can read both; every count is ours.</p>
       <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
       <p><b>The wage</b> is the U.S. Bureau of Labor Statistics median hourly wage for compliance officers (<a href="costs/manifest.json">OEWS, 2025</a>), held by its hash like the sources.</p>
       <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>
@@ -1285,6 +1288,61 @@ function measure(input) {
 return { dec, proposalsOf, measure };
 })();
 
+// kernel/manifest.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const MANIFEST = (() => {
+// manifest.mjs — learn, then prepare, then execute: the store's write in two moves, so that what will be written is
+// fixed by hash and shown before anything is written. The shape lines up with the learning manifest of the assertion
+// store in Gary W. Floyd's distributed-intelligence work (prepare a hashed manifest with zero writes, then a separate
+// step that writes), so a future bridge can read both. The field names follow that shape; every count here is ours.
+//   prepare(store, domain, input) → { manifest, store }: the step worked out on a copy; the store handed in comes back
+//                                    untouched and the manifest says database_writes: 0
+//   execute(store, domain, input, manifest) → { store, manifest, written, why }: prepares again and writes only when the
+//                                    new manifest is the one handed in, field for field (sources, tasks, controls and the
+//                                    store itself unchanged since), and its stage is LEARNING_PREPARED
+//   STAGES                         → LEARNING_PREPARED · LEARNING_HALTED (a control failed: nothing may be written) ·
+//                                    LEARNING_EXECUTED · LEARNING_REFUSED
+// Field meanings in this store: original_assertions = the new claims the tasks would add; retained_provisional = those
+// that would be kept (provisional until executed); outstanding = those that would wait; learning_pages = the subjects
+// the tasks touch (each a row of the canonical table); requests = the tasks offered; regression_controls = the controls
+// that count. Pure and total: garbage gives a refused manifest, never a throw, and never a write.
+const S = STORE;
+const { sha256 } = SHA256;
+
+const STAGES = { prepared: 'LEARNING_PREPARED', halted: 'LEARNING_HALTED', executed: 'LEARNING_EXECUTED', refused: 'LEARNING_REFUSED' };
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const list = (x) => (Array.isArray(x) ? x : []);
+
+function prepare(store, domain, input) {
+  const inp = isObj(input) ? input : {}, tasks = list(inp.proposals);
+  const src = list(inp.sources).find((x) => isObj(x) && x.id === domain.canonical), text = src && typeof src.text === 'string' ? src.text : '';
+  const out = S.step(store, domain, inp);
+  if (out.store === null) return { store, manifest: { stage: STAGES.refused, why: 'not a store', database_writes: 0 } };
+  const before = new Set(Object.keys(store.records)), added = Object.keys(out.store.records).filter((k) => !before.has(k)).sort();
+  const index = Object.keys(out.store.records).sort().map((k) => [k, out.store.records[k].status, out.store.records[k].sha256]);
+  const claims = tasks.map((p) => domain.claimOf(isObj(p) ? p.claim : null)).filter((c) => c !== null);
+  const manifest = {
+    canonical_source_sha256: sha256(text), database_writes: 0, index_sha256: sha256(S.canon(index)),
+    learning_pages: new Set(claims.map((c) => c.subject)).size, original_assertions: added.length,
+    outstanding_assertions: added.filter((k) => out.store.records[k].status !== 'retained').length,
+    regression_controls: list(inp.controls).filter((k) => isObj(k) && typeof k.known === 'boolean' && domain.claimOf(k.claim) !== null).length,
+    requests: tasks.length, retained_provisional_assertions: added.filter((k) => out.store.records[k].status === 'retained').length,
+    stage: out.halted ? STAGES.halted : STAGES.prepared, store_sha256: sha256(S.canon(store)), tasks_sha256: sha256(S.canon(tasks)),
+  };
+  return { store, manifest };
+}
+
+function execute(store, domain, input, manifest) {
+  const again = prepare(store, domain, input).manifest, given = isObj(manifest) ? manifest : {};
+  const differs = Object.keys(again).filter((k) => S.canon(again[k]) !== S.canon(given[k]));
+  const refuse = (why) => ({ store, manifest: { ...again, stage: STAGES.refused, why }, written: 0, why });
+  if (again.stage !== STAGES.prepared) return refuse(again.stage === STAGES.halted ? 'a control failed while preparing: nothing may be written' : 'nothing was prepared');
+  if (differs.length > 0) return refuse(`changed since it was prepared: ${differs.join(', ')}`);
+  const out = S.step(store, domain, input);
+  return { store: out.store, manifest: { ...again, database_writes: out.written, stage: STAGES.executed }, written: out.written, why: 'the manifest still matched, so it was written' };
+}
+return { STAGES, prepare, execute };
+})();
+
 // kernel/cost.mjs, inlined byte for byte (imports read the scopes above; export removed)
 const COST = (() => {
 // cost.mjs — what a person would spend doing the store's checks by hand: the look-ups counted from the sealed run,
@@ -1390,6 +1448,14 @@ function drillsHTML() {
     + row('5', 'The seam', `${n(d.seam.exported)} kept records exported and re-checked from scratch by a fresh store: the same set. One bent in transit was refused at the door and never stored.`);
 }
 
+function manifestHTML() {
+  const m = S.state && S.state.manifest;
+  if (!m) return 'The manifest of the batch the run wrote, prepared and then executed.';
+  const line = (k, v) => `<div class="srow"><div class="d">·</div><div class="nm"><b>${esc(k)}</b><span>${esc(typeof v === 'string' && v.length > 40 ? v.slice(0, 16) + '…' : v)}</span></div></div>`;
+  return '<p>Prepared, with nothing written yet:</p><div class="stack">' + Object.entries(m.prepared).map(([k, v]) => line(k, v)).join('') + '</div>'
+    + `<p>Then executed: the manifest still matched, so ${n(m.executed.database_writes)} records were written (${n(m.executed.retained_provisional_assertions)} kept, ${n(m.executed.outstanding_assertions)} waiting). Had any source, task, control or the store changed in between, nothing would have been. <a href="data/manifest.json">The file ↗</a></p>`;
+}
+
 function simHTML() {
   const m = S.state ? S.state.sim : null;
   if (!m) return 'The simulation\'s findings, from sim/result.json.';
@@ -1416,6 +1482,7 @@ function render() {
   $('trace').innerHTML = traceHTML();
   $('drillStack').innerHTML = drillsHTML();
   $('simStack').innerHTML = simHTML();
+  $('manifestBox').innerHTML = manifestHTML();
   const pass = V.filter((v) => v.pass === true).length, fail = V.filter((v) => v.pass === false).length;
   $('facet').innerHTML = st && st.run ? `${pass} claims passed · ${fail} failed and kept · point at a face` : 'The claims are sealed. The run is still to come.';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (V[i] ? (V[i].pass === true ? 1 : V[i].pass === false ? 3 : 2) : 0)));
@@ -1484,8 +1551,10 @@ async function rebuild() {
   await new Promise((ok) => setTimeout(ok, 30));
   const { run } = RUN.measure({ manifest: w.man, texts: w.texts, controls: w.controls, seal: seal.sha256, sealHolds: bad.length === 0 });
   const same = JSON.stringify(run.verdicts) === JSON.stringify(page.verdicts) && JSON.stringify(run.summary) === JSON.stringify(page.summary) && run.records.map((r) => r.sha256).join() === page.records.map((r) => r.sha256).join();
-  const pass = run.verdicts.filter((v) => v.pass === true).length;
-  out.innerHTML = `${bad.length === 0 ? `<span class="pass">The seal holds</span> (${Object.keys(seal.files).length} files hashed here).` : `<span class="fail">The seal does not hold:</span> ${esc(bad.join(', '))}.`} Rebuilt in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${n(run.summary.retained)} kept, ${n(run.summary.outstanding)} waiting, ${pass} of ${run.verdicts.length} claims pass. ${same ? 'Every record, count and verdict is what this page says.' : '<span class="fail">That is NOT what this page says.</span>'}`;
+  const pass = run.verdicts.filter((v) => v.pass === true).length, mf = await getJSON('data/manifest.json');
+  const prep = MANIFEST.prepare(STORE.create(w.D.id), w.D, { sources: w.sources, controls: w.controls, proposals: RUN.proposalsOf(w.sources.find((x) => x.id === 'pubchem').text) }).manifest;
+  const sameManifest = !!mf && JSON.stringify(prep) === JSON.stringify(mf.prepared);
+  out.innerHTML = `${bad.length === 0 ? `<span class="pass">The seal holds</span> (${Object.keys(seal.files).length} files hashed here).` : `<span class="fail">The seal does not hold:</span> ${esc(bad.join(', '))}.`} Rebuilt in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${n(run.summary.retained)} kept, ${n(run.summary.outstanding)} waiting, ${pass} of ${run.verdicts.length} claims pass. ${same && sameManifest ? 'Every record, count, verdict and the learning manifest is what this page says.' : '<span class="fail">That is NOT what this page says.</span>'}`;
 }
 
 const ready = (async () => {

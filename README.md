@@ -14,7 +14,9 @@ otherwise it waits, with its reason, and is never deleted. First domain: the 118
 The verdict rule and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division —
 ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2. The idea of a
 write-gated store of checked assertions comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck
-Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026.
+Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026; its
+prepare-then-execute write (a hashed learning manifest with zero writes, then the write) lines up with that store's
+lifecycle, so a future bridge can read both.
 
 Built by Kar. Supplied by AI Native Solutions. MIT licence, holder Simon Gant.
 

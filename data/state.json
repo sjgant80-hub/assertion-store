@@ -393,6 +393,38 @@
    ]
   }
  ],
+ "manifest": {
+  "v": "assertion-store/manifest/1",
+  "what": "the sealed run's batch, prepared with zero writes and then executed",
+  "prepared": {
+   "canonical_source_sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
+   "database_writes": 0,
+   "index_sha256": "34458ef9a83a13298ac6c6d2fbf82ee5477ad0e28391d05ab05f4129541e614c",
+   "learning_pages": 118,
+   "original_assertions": 354,
+   "outstanding_assertions": 10,
+   "regression_controls": 20,
+   "requests": 354,
+   "retained_provisional_assertions": 344,
+   "stage": "LEARNING_PREPARED",
+   "store_sha256": "91b6b1cd71cd4701d441c2b61e52f8bc2a61dd403421bc074e538b32ac420833",
+   "tasks_sha256": "c438df3ffdac9ed378f2923110a1c0ddaa9fbeedb4b91cffe46df7dd8fc14ab8"
+  },
+  "executed": {
+   "canonical_source_sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
+   "database_writes": 354,
+   "index_sha256": "34458ef9a83a13298ac6c6d2fbf82ee5477ad0e28391d05ab05f4129541e614c",
+   "learning_pages": 118,
+   "original_assertions": 354,
+   "outstanding_assertions": 10,
+   "regression_controls": 20,
+   "requests": 354,
+   "retained_provisional_assertions": 344,
+   "stage": "LEARNING_EXECUTED",
+   "store_sha256": "91b6b1cd71cd4701d441c2b61e52f8bc2a61dd403421bc074e538b32ac420833",
+   "tasks_sha256": "c438df3ffdac9ed378f2923110a1c0ddaa9fbeedb4b91cffe46df7dd8fc14ab8"
+  }
+ },
  "cost": {
   "counts": {
    "claims": 354,

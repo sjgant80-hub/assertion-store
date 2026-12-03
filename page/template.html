@@ -82,14 +82,17 @@
       <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
     </div>
     <p class="reveal">Seven rings, one per guard, each named by a prime. A record's state is the product of the primes it lights: the first five (2310) means kept; all seven (510510) means it may check a model.</p>
+    <p class="reveal">Every write takes two moves. The store prepares on a copy and fixes every record it would write in a manifest, by hash, with zero writes. Then it executes, and only if nothing has changed since.</p>
+    <details class="honest reveal"><summary>The learning manifest, before the one write</summary><div class="in" id="manifestBox">The manifest of the run's batch, prepared and then executed.</div></details>
     <details class="honest reveal"><summary>Two claims, followed through the real run</summary><div class="in" id="trace">Two records from the run, ring by ring.</div></details>
     <details class="honest reveal"><summary>The five attacks, made on the real store</summary><div class="in" id="drillStack">What each drill did to the populated store.</div></details>
     <details class="honest reveal"><summary>How it is built, piece by piece</summary><div class="in">
       <p><b>The hash.</b> <a href="kernel/sha256.mjs">sha256.mjs</a>: SHA-256 in plain code, so your browser checks the same bytes CI does.</p>
       <p><b>The domain.</b> <a href="kernel/elements.mjs">elements.mjs</a> reads both sources, compares symbols letter for letter, names in any case, and weights as the ranges their digits allow.</p>
       <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
+      <p><b>Prepare, then execute.</b> <a href="kernel/manifest.mjs">manifest.mjs</a> works out a write on a copy and fixes it by hash; the write happens only if that manifest still matches.</p>
       <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
-      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 372 planted bugs across the six kernels: every one must be caught.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 392 planted bugs across the seven kernels: every one must be caught.</p>
     </div></details>
   </div>
 </section>
@@ -154,7 +157,7 @@ node tools/populate.mjs --check</pre></div>
     </div></details>
     <details class="honest reveal"><summary>Credits and sources</summary><div class="in">
       <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
-      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used.</p>
+      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used. The prepare-then-execute write and the manifest's field names line up with that store's lifecycle, so a future bridge can read both; every count is ours.</p>
       <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
       <p><b>The wage</b> is the U.S. Bureau of Labor Statistics median hourly wage for compliance officers (<a href="costs/manifest.json">OEWS, 2025</a>), held by its hash like the sources.</p>
       <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>

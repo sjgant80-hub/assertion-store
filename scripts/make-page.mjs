@@ -17,11 +17,11 @@ export const KERNELS = [
   // the house kit (the crystal and the motion), as vendored
   ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'],
   // the store's own gated kernels, in the order they import each other
-  ['SHA256', 'kernel/sha256.mjs'], ['ELEMENTS', 'kernel/elements.mjs'], ['STORE', 'kernel/store.mjs'], ['JUDGE', 'kernel/claims.mjs'], ['RUN', 'kernel/run.mjs'], ['COST', 'kernel/cost.mjs'],
+  ['SHA256', 'kernel/sha256.mjs'], ['ELEMENTS', 'kernel/elements.mjs'], ['STORE', 'kernel/store.mjs'], ['JUDGE', 'kernel/claims.mjs'], ['RUN', 'kernel/run.mjs'], ['MANIFEST', 'kernel/manifest.mjs'], ['COST', 'kernel/cost.mjs'],
 ];
 const ALIAS = {};
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'subLine', 'provedLine', 'receipts', 'readLine', 'waiting', 'claimStack', 'sealLine', 'bars', 'trace', 'simStack', 'drillStack'];
+export const BAKED = ['facet', 'subLine', 'provedLine', 'receipts', 'readLine', 'waiting', 'claimStack', 'sealLine', 'bars', 'trace', 'simStack', 'drillStack', 'manifestBox'];
 const LF = (s) => s.split('\r\n').join('\n');
 // nsOf(spec, from) → the scope an import reads: the kernel at that exact path, else the one file of that name
 const nsOf = (spec, from) => {

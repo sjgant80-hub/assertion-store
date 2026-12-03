@@ -13,11 +13,13 @@ jobs:
         run: node tools/seal.mjs --check
       - name: data/ is the sealed run exactly (re-run on GitHub's machine)
         run: if [ -f data/run.json ]; then node tools/populate.mjs --check; else echo "the run that counts has not been made yet"; fi
+      - name: the learning manifest is this run's batch exactly
+        run: node tools/manifest.mjs --check
       - name: the page is its build exactly
         run: if [ -f scripts/make-page.mjs ]; then node scripts/make-page.mjs && git diff --exit-code -- index.html data/state.json; else echo "no page yet"; fi
       - name: witness v0.7 — try to break the tests (pinned, no baseline, nothing excused)
         run: |
           git clone --depth 1 --branch v0.7 https://github.com/sjgant80-hub/witness.git /tmp/witness
-          for k in sha256 elements store claims run cost; do
+          for k in sha256 elements store claims run manifest cost; do
             node /tmp/witness/witness.mjs mutate kernel/$k.mjs --cap 400 --timeout 120000 --test node --test test/$k.test.mjs || exit 1
           done
