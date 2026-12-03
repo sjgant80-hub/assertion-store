@@ -145,3 +145,9 @@ Had the rules produced six guards or eight, the codec would have been left out.
   each independent source once; nothing is weighted, so nothing can be outweighed.
 - **Majority vote between sources.** Two sources against one is still a conflict (PENDING), never a win.
 - **Deleting anything.** See G10.
+
+## Amended by step 4
+
+The simulation found that G8 and G10, as written above, let a drifting checker do harm: it can pass a control run by
+luck, so "since its last clean run" recalls too little and "comes back by passing every control again" lets it back
+in. Both are amended in [step 4](4-simulation.md) and in `seed.json`; the text above is left as it was first written.

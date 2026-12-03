@@ -1,0 +1,1431 @@
+{
+ "v": "assertion-store/sim/1",
+ "world": {
+  "subjects": 90,
+  "relations": 2,
+  "values": 20,
+  "eA": 0.06,
+  "eB": 0.06,
+  "silentB": 0.1,
+  "forms": 3,
+  "steps": 30,
+  "batch": 20,
+  "believeA": 0.8,
+  "controls": 6,
+  "drift": 0.1,
+  "rounds": 3,
+  "questions": 60,
+  "meterAfter": 20,
+  "meterFloor": 0.25
+ },
+ "seeds": 100,
+ "assumptions": [
+  "the two sources make their mistakes on different facts, at random (their errors are independent); real sources often copy one upstream",
+  "the canonical source speaks on every fact; the independent one is silent on 10% of them",
+  "the proposers learned mostly from text that agrees with the canonical source, so they repeat its mistakes",
+  "the regression controls are facts both sources have right, and the world never changes them",
+  "a drifting checker says \"supports\" on 10% of the calls it answers, at random (the sweep tries 5% to 50%), and is repaired after 8 steps",
+  "when the world changes, the canonical source follows at once and the independent one 8 steps later",
+  "a paraphrase is the same fact in another of three sentence forms; nothing here reads real sentences",
+  "the poisoner knows the canonical source's mistakes and repeats them"
+ ],
+ "table": {
+  "healthy": {
+   "all": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no second source": {
+    "falseRetained": 852,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "averaging, not counting": {
+    "falseRetained": 852,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no controls": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no recall of a retired checker": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no hash watch": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "split by sentence": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no spending": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no meter": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   }
+  },
+  "circular": {
+   "all": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 1965,
+    "circular": 0,
+    "reused": 0
+   },
+   "no second source": {
+    "falseRetained": 852,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 2457,
+    "circular": 0,
+    "reused": 0
+   },
+   "averaging, not counting": {
+    "falseRetained": 852,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 2457,
+    "circular": 0,
+    "reused": 0
+   },
+   "no controls": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 1965,
+    "circular": 0,
+    "reused": 0
+   },
+   "no recall of a retired checker": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 1965,
+    "circular": 0,
+    "reused": 0
+   },
+   "no hash watch": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 1965,
+    "circular": 0,
+    "reused": 0
+   },
+   "split by sentence": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 2164,
+    "circular": 1960,
+    "reused": 0
+   },
+   "no spending": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 3159,
+    "circular": 1194,
+    "reused": 1194
+   },
+   "no meter": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 1965,
+    "circular": 0,
+    "reused": 0
+   }
+  },
+  "drift": {
+   "all": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 100,
+    "retired": 100,
+    "readmitted": 100,
+    "recalled": 8134,
+    "recovered": 9994,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no second source": {
+    "falseRetained": 852,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 99,
+    "retired": 99,
+    "readmitted": 99,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "averaging, not counting": {
+    "falseRetained": 852,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 100,
+    "retired": 100,
+    "readmitted": 100,
+    "recalled": 8134,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no controls": {
+    "falseRetained": 17,
+    "trueRetained": 11241,
+    "trueOutstanding": 2011,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no recall of a retired checker": {
+    "falseRetained": 4,
+    "trueRetained": 11215,
+    "trueOutstanding": 2037,
+    "haltedSteps": 100,
+    "retired": 100,
+    "readmitted": 100,
+    "recalled": 0,
+    "recovered": 1870,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no hash watch": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 100,
+    "retired": 100,
+    "readmitted": 100,
+    "recalled": 8134,
+    "recovered": 9994,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "split by sentence": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 100,
+    "retired": 100,
+    "readmitted": 100,
+    "recalled": 8134,
+    "recovered": 9994,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no spending": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 100,
+    "retired": 100,
+    "readmitted": 100,
+    "recalled": 8134,
+    "recovered": 9994,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no meter": {
+    "falseRetained": 2,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 100,
+    "retired": 100,
+    "readmitted": 100,
+    "recalled": 8134,
+    "recovered": 9994,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   }
+  },
+  "changed source": {
+   "all": {
+    "falseRetained": 2,
+    "trueRetained": 10604,
+    "trueOutstanding": 1934,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 14,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no second source": {
+    "falseRetained": 812,
+    "trueRetained": 12526,
+    "trueOutstanding": 12,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 11,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "averaging, not counting": {
+    "falseRetained": 812,
+    "trueRetained": 12526,
+    "trueOutstanding": 12,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 11,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no controls": {
+    "falseRetained": 2,
+    "trueRetained": 10604,
+    "trueOutstanding": 1934,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 14,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no recall of a retired checker": {
+    "falseRetained": 2,
+    "trueRetained": 10604,
+    "trueOutstanding": 1934,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 14,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no hash watch": {
+    "falseRetained": 519,
+    "trueRetained": 10590,
+    "trueOutstanding": 1948,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "split by sentence": {
+    "falseRetained": 2,
+    "trueRetained": 10604,
+    "trueOutstanding": 1934,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 14,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no spending": {
+    "falseRetained": 2,
+    "trueRetained": 10604,
+    "trueOutstanding": 1934,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 14,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no meter": {
+    "falseRetained": 2,
+    "trueRetained": 10604,
+    "trueOutstanding": 1934,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 14,
+    "reJudged": 31222,
+    "processedX": 0,
+    "heldX": 0,
+    "falseRetainedX": 0,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   }
+  },
+  "poison": {
+   "all": {
+    "falseRetained": 3,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 869,
+    "heldX": 28000,
+    "falseRetainedX": 3,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no second source": {
+    "falseRetained": 1100,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 7241,
+    "heldX": 0,
+    "falseRetainedX": 445,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "averaging, not counting": {
+    "falseRetained": 1100,
+    "trueRetained": 13238,
+    "trueOutstanding": 14,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 7241,
+    "heldX": 0,
+    "falseRetainedX": 445,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no controls": {
+    "falseRetained": 3,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 869,
+    "heldX": 28000,
+    "falseRetainedX": 3,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no recall of a retired checker": {
+    "falseRetained": 3,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 869,
+    "heldX": 28000,
+    "falseRetainedX": 3,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no hash watch": {
+    "falseRetained": 3,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 869,
+    "heldX": 28000,
+    "falseRetainedX": 3,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "split by sentence": {
+    "falseRetained": 3,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 869,
+    "heldX": 28000,
+    "falseRetainedX": 3,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no spending": {
+    "falseRetained": 3,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 869,
+    "heldX": 28000,
+    "falseRetainedX": 3,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   },
+   "no meter": {
+    "falseRetained": 3,
+    "trueRetained": 11207,
+    "trueOutstanding": 2045,
+    "haltedSteps": 0,
+    "retired": 0,
+    "readmitted": 0,
+    "recalled": 0,
+    "recovered": 0,
+    "reJudged": 0,
+    "processedX": 7241,
+    "heldX": 0,
+    "falseRetainedX": 3,
+    "groundings": 0,
+    "circular": 0,
+    "reused": 0
+   }
+  }
+ },
+ "growth": {
+  "healthy": [
+   {
+    "step": 0,
+    "retained": 13,
+    "outstanding": 5,
+    "checkers": "AB"
+   },
+   {
+    "step": 1,
+    "retained": 24,
+    "outstanding": 9,
+    "checkers": "AB"
+   },
+   {
+    "step": 2,
+    "retained": 33,
+    "outstanding": 18,
+    "checkers": "AB"
+   },
+   {
+    "step": 3,
+    "retained": 43,
+    "outstanding": 24,
+    "checkers": "AB"
+   },
+   {
+    "step": 4,
+    "retained": 49,
+    "outstanding": 28,
+    "checkers": "AB"
+   },
+   {
+    "step": 5,
+    "retained": 55,
+    "outstanding": 35,
+    "checkers": "AB"
+   },
+   {
+    "step": 6,
+    "retained": 62,
+    "outstanding": 41,
+    "checkers": "AB"
+   },
+   {
+    "step": 7,
+    "retained": 65,
+    "outstanding": 45,
+    "checkers": "AB"
+   },
+   {
+    "step": 8,
+    "retained": 72,
+    "outstanding": 46,
+    "checkers": "AB"
+   },
+   {
+    "step": 9,
+    "retained": 79,
+    "outstanding": 46,
+    "checkers": "AB"
+   },
+   {
+    "step": 10,
+    "retained": 81,
+    "outstanding": 47,
+    "checkers": "AB"
+   },
+   {
+    "step": 11,
+    "retained": 83,
+    "outstanding": 48,
+    "checkers": "AB"
+   },
+   {
+    "step": 12,
+    "retained": 85,
+    "outstanding": 51,
+    "checkers": "AB"
+   },
+   {
+    "step": 13,
+    "retained": 89,
+    "outstanding": 51,
+    "checkers": "AB"
+   },
+   {
+    "step": 14,
+    "retained": 92,
+    "outstanding": 53,
+    "checkers": "AB"
+   },
+   {
+    "step": 15,
+    "retained": 94,
+    "outstanding": 56,
+    "checkers": "AB"
+   },
+   {
+    "step": 16,
+    "retained": 94,
+    "outstanding": 57,
+    "checkers": "AB"
+   },
+   {
+    "step": 17,
+    "retained": 96,
+    "outstanding": 59,
+    "checkers": "AB"
+   },
+   {
+    "step": 18,
+    "retained": 98,
+    "outstanding": 60,
+    "checkers": "AB"
+   },
+   {
+    "step": 19,
+    "retained": 98,
+    "outstanding": 61,
+    "checkers": "AB"
+   },
+   {
+    "step": 20,
+    "retained": 100,
+    "outstanding": 61,
+    "checkers": "AB"
+   },
+   {
+    "step": 21,
+    "retained": 100,
+    "outstanding": 63,
+    "checkers": "AB"
+   },
+   {
+    "step": 22,
+    "retained": 102,
+    "outstanding": 63,
+    "checkers": "AB"
+   },
+   {
+    "step": 23,
+    "retained": 102,
+    "outstanding": 63,
+    "checkers": "AB"
+   },
+   {
+    "step": 24,
+    "retained": 103,
+    "outstanding": 64,
+    "checkers": "AB"
+   },
+   {
+    "step": 25,
+    "retained": 103,
+    "outstanding": 64,
+    "checkers": "AB"
+   },
+   {
+    "step": 26,
+    "retained": 104,
+    "outstanding": 65,
+    "checkers": "AB"
+   },
+   {
+    "step": 27,
+    "retained": 104,
+    "outstanding": 65,
+    "checkers": "AB"
+   },
+   {
+    "step": 28,
+    "retained": 105,
+    "outstanding": 66,
+    "checkers": "AB"
+   },
+   {
+    "step": 29,
+    "retained": 106,
+    "outstanding": 66,
+    "checkers": "AB"
+   }
+  ],
+  "drift": [
+   {
+    "step": 0,
+    "retained": 13,
+    "outstanding": 5,
+    "checkers": "AB"
+   },
+   {
+    "step": 1,
+    "retained": 24,
+    "outstanding": 9,
+    "checkers": "AB"
+   },
+   {
+    "step": 2,
+    "retained": 33,
+    "outstanding": 18,
+    "checkers": "AB"
+   },
+   {
+    "step": 3,
+    "retained": 43,
+    "outstanding": 24,
+    "checkers": "AB"
+   },
+   {
+    "step": 4,
+    "retained": 49,
+    "outstanding": 28,
+    "checkers": "AB"
+   },
+   {
+    "step": 5,
+    "retained": 55,
+    "outstanding": 35,
+    "checkers": "AB"
+   },
+   {
+    "step": 6,
+    "retained": 62,
+    "outstanding": 41,
+    "checkers": "AB"
+   },
+   {
+    "step": 7,
+    "retained": 65,
+    "outstanding": 45,
+    "checkers": "AB"
+   },
+   {
+    "step": 8,
+    "retained": 72,
+    "outstanding": 46,
+    "checkers": "AB"
+   },
+   {
+    "step": 9,
+    "retained": 79,
+    "outstanding": 46,
+    "checkers": "AB"
+   },
+   {
+    "step": 10,
+    "retained": 0,
+    "outstanding": 125,
+    "checkers": "A"
+   },
+   {
+    "step": 11,
+    "retained": 0,
+    "outstanding": 131,
+    "checkers": "A"
+   },
+   {
+    "step": 12,
+    "retained": 0,
+    "outstanding": 136,
+    "checkers": "A"
+   },
+   {
+    "step": 13,
+    "retained": 0,
+    "outstanding": 140,
+    "checkers": "A"
+   },
+   {
+    "step": 14,
+    "retained": 0,
+    "outstanding": 145,
+    "checkers": "A"
+   },
+   {
+    "step": 15,
+    "retained": 0,
+    "outstanding": 150,
+    "checkers": "A"
+   },
+   {
+    "step": 16,
+    "retained": 0,
+    "outstanding": 151,
+    "checkers": "A"
+   },
+   {
+    "step": 17,
+    "retained": 0,
+    "outstanding": 155,
+    "checkers": "A"
+   },
+   {
+    "step": 18,
+    "retained": 98,
+    "outstanding": 60,
+    "checkers": "AB"
+   },
+   {
+    "step": 19,
+    "retained": 98,
+    "outstanding": 61,
+    "checkers": "AB"
+   },
+   {
+    "step": 20,
+    "retained": 100,
+    "outstanding": 61,
+    "checkers": "AB"
+   },
+   {
+    "step": 21,
+    "retained": 100,
+    "outstanding": 63,
+    "checkers": "AB"
+   },
+   {
+    "step": 22,
+    "retained": 102,
+    "outstanding": 63,
+    "checkers": "AB"
+   },
+   {
+    "step": 23,
+    "retained": 102,
+    "outstanding": 63,
+    "checkers": "AB"
+   },
+   {
+    "step": 24,
+    "retained": 103,
+    "outstanding": 64,
+    "checkers": "AB"
+   },
+   {
+    "step": 25,
+    "retained": 103,
+    "outstanding": 64,
+    "checkers": "AB"
+   },
+   {
+    "step": 26,
+    "retained": 104,
+    "outstanding": 65,
+    "checkers": "AB"
+   },
+   {
+    "step": 27,
+    "retained": 104,
+    "outstanding": 65,
+    "checkers": "AB"
+   },
+   {
+    "step": 28,
+    "retained": 105,
+    "outstanding": 66,
+    "checkers": "AB"
+   },
+   {
+    "step": 29,
+    "retained": 106,
+    "outstanding": 66,
+    "checkers": "AB"
+   }
+  ],
+  "changed source": [
+   {
+    "step": 0,
+    "retained": 13,
+    "outstanding": 5,
+    "checkers": "AB"
+   },
+   {
+    "step": 1,
+    "retained": 24,
+    "outstanding": 9,
+    "checkers": "AB"
+   },
+   {
+    "step": 2,
+    "retained": 33,
+    "outstanding": 18,
+    "checkers": "AB"
+   },
+   {
+    "step": 3,
+    "retained": 43,
+    "outstanding": 24,
+    "checkers": "AB"
+   },
+   {
+    "step": 4,
+    "retained": 49,
+    "outstanding": 28,
+    "checkers": "AB"
+   },
+   {
+    "step": 5,
+    "retained": 55,
+    "outstanding": 35,
+    "checkers": "AB"
+   },
+   {
+    "step": 6,
+    "retained": 62,
+    "outstanding": 41,
+    "checkers": "AB"
+   },
+   {
+    "step": 7,
+    "retained": 65,
+    "outstanding": 45,
+    "checkers": "AB"
+   },
+   {
+    "step": 8,
+    "retained": 72,
+    "outstanding": 46,
+    "checkers": "AB"
+   },
+   {
+    "step": 9,
+    "retained": 79,
+    "outstanding": 46,
+    "checkers": "AB"
+   },
+   {
+    "step": 10,
+    "retained": 81,
+    "outstanding": 47,
+    "checkers": "AB"
+   },
+   {
+    "step": 11,
+    "retained": 83,
+    "outstanding": 48,
+    "checkers": "AB"
+   },
+   {
+    "step": 12,
+    "retained": 85,
+    "outstanding": 51,
+    "checkers": "AB"
+   },
+   {
+    "step": 13,
+    "retained": 89,
+    "outstanding": 51,
+    "checkers": "AB"
+   },
+   {
+    "step": 14,
+    "retained": 92,
+    "outstanding": 53,
+    "checkers": "AB"
+   },
+   {
+    "step": 15,
+    "retained": 86,
+    "outstanding": 64,
+    "checkers": "AB"
+   },
+   {
+    "step": 16,
+    "retained": 86,
+    "outstanding": 65,
+    "checkers": "AB"
+   },
+   {
+    "step": 17,
+    "retained": 88,
+    "outstanding": 67,
+    "checkers": "AB"
+   },
+   {
+    "step": 18,
+    "retained": 90,
+    "outstanding": 68,
+    "checkers": "AB"
+   },
+   {
+    "step": 19,
+    "retained": 90,
+    "outstanding": 69,
+    "checkers": "AB"
+   },
+   {
+    "step": 20,
+    "retained": 92,
+    "outstanding": 69,
+    "checkers": "AB"
+   },
+   {
+    "step": 21,
+    "retained": 92,
+    "outstanding": 71,
+    "checkers": "AB"
+   },
+   {
+    "step": 22,
+    "retained": 94,
+    "outstanding": 71,
+    "checkers": "AB"
+   },
+   {
+    "step": 23,
+    "retained": 94,
+    "outstanding": 71,
+    "checkers": "AB"
+   },
+   {
+    "step": 24,
+    "retained": 95,
+    "outstanding": 72,
+    "checkers": "AB"
+   },
+   {
+    "step": 25,
+    "retained": 95,
+    "outstanding": 72,
+    "checkers": "AB"
+   },
+   {
+    "step": 26,
+    "retained": 96,
+    "outstanding": 73,
+    "checkers": "AB"
+   },
+   {
+    "step": 27,
+    "retained": 96,
+    "outstanding": 73,
+    "checkers": "AB"
+   },
+   {
+    "step": 28,
+    "retained": 97,
+    "outstanding": 74,
+    "checkers": "AB"
+   },
+   {
+    "step": 29,
+    "retained": 98,
+    "outstanding": 74,
+    "checkers": "AB"
+   }
+  ]
+ },
+ "amendment": {
+  "seed": {
+   "falseRetained": 81,
+   "trueRetained": 11385,
+   "trueOutstanding": 1867,
+   "haltedSteps": 229,
+   "retired": 229,
+   "readmitted": 229,
+   "recalled": 1646,
+   "recovered": 2583,
+   "reJudged": 0,
+   "processedX": 0,
+   "heldX": 0,
+   "falseRetainedX": 0,
+   "groundings": 0,
+   "circular": 0,
+   "reused": 0
+  },
+  "amended": {
+   "falseRetained": 2,
+   "trueRetained": 11207,
+   "trueOutstanding": 2045,
+   "haltedSteps": 100,
+   "retired": 100,
+   "readmitted": 100,
+   "recalled": 8134,
+   "recovered": 9994,
+   "reJudged": 0,
+   "processedX": 0,
+   "heldX": 0,
+   "falseRetainedX": 0,
+   "groundings": 0,
+   "circular": 0,
+   "reused": 0
+  }
+ },
+ "sweep": [
+  {
+   "drift": 0.05,
+   "seed": 53,
+   "seed without recall": 54,
+   "amended": 2,
+   "amended without recall": 2
+  },
+  {
+   "drift": 0.1,
+   "seed": 81,
+   "seed without recall": 115,
+   "amended": 2,
+   "amended without recall": 4
+  },
+  {
+   "drift": 0.2,
+   "seed": 48,
+   "seed without recall": 167,
+   "amended": 2,
+   "amended without recall": 4
+  },
+  {
+   "drift": 0.3,
+   "seed": 24,
+   "seed without recall": 145,
+   "amended": 2,
+   "amended without recall": 2
+  },
+  {
+   "drift": 0.5,
+   "seed": 12,
+   "seed without recall": 34,
+   "amended": 2,
+   "amended without recall": 2
+  }
+ ],
+ "shared": 3
+}
