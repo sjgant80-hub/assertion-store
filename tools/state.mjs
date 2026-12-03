@@ -1,0 +1,31 @@
+// state.mjs — everything the page says, worked out from what is on file, with no model: the sealed run's verdicts and
+// counts, the claims that wait and why, two claims followed through the real run, the simulation's findings, the seal.
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { CLAIMS, verdicts } from '../kernel/claims.mjs';
+import { ringsOf } from '../kernel/store.mjs';
+import { check as sealCheck } from './seal.mjs';
+
+const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
+
+export function state(root = '.') {
+  const runPath = join(root, 'data', 'run.json'), run = existsSync(runPath) ? json(runPath) : null;
+  const seal = existsSync(join(root, 'SEAL.json')) ? json(join(root, 'SEAL.json')) : null, wrong = seal ? sealCheck(root) : [];
+  const sim = json(join(root, 'sim', 'result.json')), T = sim.table;
+  const recs = run ? run.records : [], find = (n, rel) => recs.find((r) => r.subject === n && r.relation === rel) || null;
+  const label = (n) => { const s = find(n, 'symbol'), m = find(n, 'name'); return `${n} ${s ? s.value : ''}${m ? ` (${m.value})` : ''}`; };
+  const trace = (n, rel) => { const r = find(n, rel); return r ? { ...r, label: label(n), rings: ringsOf(r.bloom) } : null; };
+  return {
+    v: 'assertion-store/state/1', claims: CLAIMS, verdicts: run ? run.verdicts : verdicts(null),
+    seal: seal ? { sha256: seal.sha256, files: Object.keys(seal.files).length, holds: wrong.length === 0, wrong } : null,
+    run: run ? { proposals: run.proposals, admission: run.admission, summary: run.summary, sources: run.sources, drills: run.drills, seal: run.seal, sealHolds: run.sealHolds } : null,
+    waiting: recs.filter((r) => r.status !== 'retained').map((r) => ({ label: label(r.subject), relation: r.relation, value: r.value, other: r.other, verdict: r.verdict, why: r.why })),
+    trace: run ? [trace(26, 'symbol'), trace(13, 'name')] : [],
+    sim: {
+      worlds: sim.seeds, healthyFalse: T.healthy.all.falseRetained, noSecond: T.healthy['no second source'].falseRetained, trueWaiting: T.healthy.all.trueOutstanding,
+      sentence: [T.circular['split by sentence'].circular, T.circular['split by sentence'].groundings], noSpending: [T.circular['no spending'].reused, T.circular['no spending'].groundings],
+      noHash: T['changed source']['no hash watch'].falseRetained, noControls: T.drift['no controls'].falseRetained, noMeter: [T.poison.all.processedX, T.poison['no meter'].processedX],
+      seedAsWritten: sim.amendment.seed.falseRetained, amended: sim.amendment.amended.falseRetained, shared: sim.shared,
+    },
+  };
+}

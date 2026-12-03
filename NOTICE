@@ -1,0 +1,19 @@
+The Assertion Store — Copyright (c) 2026 Simon Gant. MIT licence (see LICENSE). Built by Kar.
+
+Credits
+- Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map
+  Ethical Reasoning," Derivation v0.2. The store's verdict rule (evidence counted, never averaged; one contradiction
+  blocks retention; PENDING is a real verdict) and the reason for an independent second source (a stable system can
+  stabilise a wrong reference) draw on this paper. Published as Open Defensive Prior Art under Creative Commons.
+- Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic
+  Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. The idea of a write-gated store of checked
+  assertions with regression controls and a retained/outstanding split. None of its data or code is used here.
+- Powered by the Konomi architecture, created by Thomas Frumkin. The seven-ring record state uses the Konomi fold codec.
+
+Sources (snapshots in sources/, hashes in sources/manifest.json)
+- PubChem periodic table, National Center for Biotechnology Information, U.S. National Library of Medicine.
+  NCBI places no restrictions on the use or distribution of the data in its databases; cite PubChem.
+- Wikidata, Wikimedia Foundation. Structured data released under CC0 1.0.
+
+Fonts (vendor/fonts/): Fraunces, Hanken Grotesk and JetBrains Mono, each under the SIL Open Font License 1.1
+(licence files beside them). The house kit (vendor/house/) is vendored from the estate's genesis-seed repository.

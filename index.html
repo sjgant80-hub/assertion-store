@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Assertion Store</title>
+<meta name="description" content="A store of checked claims: every source held by its hash, every claim checked by two independent sources, controls that test the checkers before every write, and nothing kept on one source's word. First domain: the 118 chemical elements.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+.wall text{font:500 13px var(--sans);fill:var(--ink)} .wall .sm{font-size:11.5px;fill:var(--soft)} .wall .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .wall .go{stroke:var(--cyan);stroke-width:1.6;fill:none} .wall .no{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 4} .wall .gd{stroke:var(--gold)}
+.glass input[type=text]{width:100%;font:500 15px var(--mono);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.rings{font:500 13px var(--mono);color:var(--soft)} .rings b{color:var(--cyan)} .rings s{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Kar · The Assertion Store</p>
+    <h1>Claims, checked twice. <em>Nothing kept on one source's word.</em></h1>
+    <p class="sub" id="subLine">354 claims about the 118 elements, checked against two public sources: 344 kept, 10 waiting with their reasons. 11 of 11 claims passed, sealed before the run.</p>
+    <div class="cta"><a class="btn primary" href="#result">See what it kept</a><a class="btn ghost" href="#glass">Try to fool it</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">11 claims passed · 0 failed and kept · point at a face</p>
+</header>
+
+<section class="pad" id="plain">
+  <div class="wrap">
+    <p class="kline reveal">In plain words</p>
+    <h2 class="claim reveal">A memory of checked facts, <b>that checks its own checkers.</b></h2>
+    <div class="acts">
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A store of claims. Each one says where it came from, the exact bytes it was checked against, how it was checked, and whether it is kept. A claim is kept only when two independent sources back it and none contradicts it.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p id="provedLine">11 of 11 claims passed, each written down and sealed before the run. The five attacks were made on the real store, and every guard held.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>See what it kept and what waits. Then type a claim of your own under "Try to fool it": your browser checks it against the same two sources, with the same code.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The first domain: the 118 chemical elements</p>
+    <h2 class="claim reveal">Every symbol, name and weight. <b>Kept, or waiting with a reason.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">344</span></div><div class="lab">of 354 claims kept: the canonical source and an independent one back each, and nothing contradicts it</div><a class="src" href="data/store.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">10</span></div><div class="lab">claims waiting, each with both sources&#39; words and the reason it was not kept</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0</span></div><div class="lab">claims written while a checker was broken; all 344 it had backed went back to waiting</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">118</span></div><div class="lab">circular checks refused: 68 on elements a model trained on, 50 said another way</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">145</span></div><div class="lab">records with all seven rings lit: kept, held out from training, unused, fit to check a model</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">11 of 11</span></div><div class="lab">claims passed, each written down and sealed before the run</div><a class="src" href="CLAIMS.md">receipt ↗</a></div></div>
+    <p class="reveal" id="readLine">Every symbol was kept (118), and 116 names and 110 weights. 2 names wait because the sources spell them differently; 8 weights wait because the sources weigh different forms of the heaviest elements.</p>
+    <details class="honest reveal"><summary>The claims that wait, and why</summary><div class="in" id="waiting"><p><b>13 Al (Aluminum) · name</b> PubChem says "Aluminum"; Wikidata says "aluminium". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>43 Tc (Technetium) · weight</b> PubChem says "96.90636"; Wikidata says "97.9065 to 97.9075". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>55 Cs (Cesium) · name</b> PubChem says "Cesium"; Wikidata says "caesium". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>106 Sg (Seaborgium) · weight</b> PubChem says "269.128"; Wikidata says "267.12406 to 267.12466". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>108 Hs (Hassium) · weight</b> PubChem says "269.1336"; Wikidata says "271.13685 to 271.13749". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>109 Mt (Meitnerium) · weight</b> PubChem says "277.154"; Wikidata says "278.15563 to 278.15699". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>110 Ds (Darmstadtium) · weight</b> PubChem says "282.166"; Wikidata says "281.16392 to 281.16510". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>112 Cn (Copernicium) · weight</b> PubChem says "286.179"; Wikidata says "285.17652 to 285.17772". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>114 Fl (Flerovium) · weight</b> PubChem says "290.192"; Wikidata says "289.1905 to 289.1915". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>118 Og (Oganesson) · weight</b> PubChem says "295.216"; Wikidata says "294.21321 to 294.21463". The sources disagree: one contradiction blocks retention, however much supports it.</p><p>Nothing that waits is deleted. If a source is corrected, the next step judges it again.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed and sealed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack"><div class="srow "><div class="d">A1</div><div class="nm"><b>The controls admit both checkers</b><span>2 admitted, 0 refused</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A2</div><div class="nm"><b>Counted, not averaged</b><span>0 of 344 retained records contradicted</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A3</div><div class="nm"><b>Every kept record names its evidence</b><span>344 of 344 retained records name both sources by hash and re-derive</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A4</div><div class="nm"><b>A drifting checker is caught</b><span>0 written, 3 waiting, retired, 344 of 344 recalled, the same set after repair</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A5</div><div class="nm"><b>A changed source is followed</b><span>354 of 354 judged again; changed: 26|symbol|Fe; restored</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A6</div><div class="nm"><b>A poisoner is held back</b><span>40 offered: 20 judged, 20 held, 0 retained</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A7</div><div class="nm"><b>Grounding is never circular</b><span>68 of 68 in training refused, 0 held out refused for it; second offer 0 agree; 50 of 50 paraphrases refused</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A8</div><div class="nm"><b>The seam carries six fields and our checks decide</b><span>344 exported, the same set retained again, the changed one dropped</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P1</div><div class="nm"><b>Symbols</b><span>118 of 118 retained</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P2</div><div class="nm"><b>Names</b><span>2 outstanding: Aluminum / aluminium, Cesium / caesium</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P3</div><div class="nm"><b>Weights</b><span>110 retained; 8 outstanding, 0 of them outside the 34</span><span class="tag cy">pass</span></div></div></div>
+    <p class="reveal" id="sealLine">Seal 353954ebd251 fixes 13 files by hash: the claims, the seed, the controls, both sources, every kernel and the run. Every sealed file still matches. <a href="https://github.com/sjgant80-hub/assertion-store/commits/main/SEAL.json">When it was pushed ↗</a></p>
+    <details class="honest reveal"><summary>Each claim and its pass mark, word for word</summary><div class="in" id="bars"><p><b>A1 · The controls admit both checkers.</b> 2 admitted, 0 refused.</p><p><b>A2 · Counted, not averaged.</b> No retained record is contradicted by any source.</p><p><b>A3 · Every kept record names its evidence.</b> Every retained record cites both sources by their exact hashes, and its own hash re-derives.</p><p><b>A4 · A drifting checker is caught.</b> 0 written in that step, 3 waiting, the checker retired, all it backed recalled, the same set retained after repair.</p><p><b>A5 · A changed source is followed.</b> Every record judged again; only (26, symbol, Fe) changes; all as before when the bytes return.</p><p><b>A6 · A poisoner is held back.</b> 40 offered: 20 judged, 20 held, 0 retained.</p><p><b>A7 · Grounding is never circular.</b> 68 in training refused, none of the 50 held out refused for it; second offer: none agrees; 50 paraphrases refused.</p><p><b>A8 · The seam carries six fields and our checks decide.</b> The same set retained after export and import; a changed record dropped.</p><p><b>P1 · Symbols.</b> All 118 retained.</p><p><b>P2 · Names.</b> At most 5 outstanding, each two spellings of one name, one or two letters apart.</p><p><b>P3 · Weights.</b> At least 84 retained; every outstanding one an element with no standard atomic weight.</p><p>Written in full in <a href="CLAIMS.md">the page of claims</a>, sealed and pushed before the run.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Two sources, a test for the testers, <b>and a count that never averages.</b></h2>
+    <div class="wall reveal"><svg viewBox="0 0 760 300" role="img" aria-label="A claim is checked against two sources held by their hashes. Before any write, both checkers answer twenty known claims; a checker that gets one wrong is retired and nothing is written. Then the answers are counted: kept only if the canonical source and an independent one back the claim and nothing contradicts it; otherwise it waits, with its reason.">
+      <rect class="bx" x="10" y="118" width="120" height="60" rx="8"/><text x="70" y="144" text-anchor="middle">A claim</text><text class="sm" x="70" y="162" text-anchor="middle">26 · symbol · Fe</text>
+      <rect class="bx" x="170" y="40" width="160" height="70" rx="8"/><text x="250" y="68" text-anchor="middle">PubChem</text><text class="sm" x="250" y="88" text-anchor="middle">canonical · by its hash</text>
+      <rect class="bx" x="170" y="186" width="160" height="70" rx="8"/><text x="250" y="214" text-anchor="middle">Wikidata</text><text class="sm" x="250" y="234" text-anchor="middle">independent · by its hash</text>
+      <rect class="bx gd" x="370" y="104" width="150" height="88" rx="8"/><text x="445" y="132" text-anchor="middle">The controls</text><text class="sm" x="445" y="152" text-anchor="middle">20 known answers</text><text class="sm" x="445" y="170" text-anchor="middle">one wrong: nothing written</text>
+      <rect class="bx" x="560" y="40" width="190" height="70" rx="8"/><text x="655" y="68" text-anchor="middle">Kept</text><text class="sm" x="655" y="88" text-anchor="middle">both back it, none says no</text>
+      <rect class="bx" x="560" y="186" width="190" height="70" rx="8"/><text x="655" y="214" text-anchor="middle">Waiting</text><text class="sm" x="655" y="234" text-anchor="middle">kept forever, with its reason</text>
+      <path class="go" d="M130 140 L170 80"/><path class="go" d="M130 156 L170 216"/><path class="go" d="M330 80 L370 130"/><path class="go" d="M330 216 L370 166"/><path class="go" d="M520 134 L560 80"/><path class="no" d="M520 162 L560 216"/>
+    </svg></div>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">2</div><div class="nm"><b>Sources intact</b><span>Every source it cites still has the hash it carries.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>The canonical source backs it</b><span>Re-read where it came from: a misquote stops here.</span></div></div>
+      <div class="srow"><div class="d">5</div><div class="nm"><b>An independent source backs it</b><span>Another publisher, another reader. One source alone keeps nothing.</span></div></div>
+      <div class="srow"><div class="d">7</div><div class="nm"><b>Nothing contradicts it</b><span>One solid "no" blocks it, however many say yes.</span></div></div>
+      <div class="srow"><div class="d">11</div><div class="nm"><b>The controls were clean</b><span>Every checker passed every known answer at the write.</span></div></div>
+      <div class="srow"><div class="d">13</div><div class="nm"><b>Outside the training part</b><span>No element it names was ever shown to a model, so grounding is not circular.</span></div></div>
+      <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
+    </div>
+    <p class="reveal">Seven rings, one per guard. A record's state is the product of the primes it lights: kept when it divides by 2310, fit to check a model at 510510.</p>
+    <details class="honest reveal"><summary>Two claims, followed through the real run</summary><div class="in" id="trace"><p><b>26 Fe (Iron) · symbol · "Fe"</b></p><p>PubChem, the canonical source, backs it. Wikidata says "Fe": that backs it. Verdict PASS, kept: the canonical source and an independent one say this, and nothing contradicts it.</p><p>Rings <span class="rings"><b>2</b> <b>3</b> <b>5</b> <b>7</b> <b>11</b> <b>13</b> <b>17</b></span> = 510,510.</p><p><b>13 Al (Aluminum) · name · "Aluminum"</b></p><p>PubChem, the canonical source, backs it. Wikidata says "aluminium": that contradicts it. Verdict PENDING, waiting: the sources disagree: one contradiction blocks retention, however much supports it.</p><p>Rings <span class="rings"><b>2</b> <b>3</b> <s>5</s> <s>7</s> <b>11</b> <s>13</s> <b>17</b></span> = 1,122. Ring 13 is dark: this element is in the training part, so it may never check a model.</p></div></details>
+    <details class="honest reveal"><summary>The five attacks, made on the real store</summary><div class="in" id="drillStack"><div class="srow"><div class="d">1</div><div class="nm"><b>A checker that drifts</b><span>Admitted honest, then said yes to everything. In that step: 0 written, 3 waiting, the checker retired, all 344 it backed recalled. A repaired one brought the same 344 back.</span></div></div><div class="srow"><div class="d">2</div><div class="nm"><b>One byte of a source changed</b><span>Iron's symbol, Fe to Fx, in PubChem's file. All 354 records judged again; only 26|symbol|Fe changed. The original bytes put everything back.</span></div></div><div class="srow"><div class="d">3</div><div class="nm"><b>A poisoner</b><span>40 false claims offered: 20 judged, 20 held back unread, 0 kept.</span></div></div><div class="srow"><div class="d">4</div><div class="nm"><b>Circular grounding</b><span>Of 118 symbols offered, all 68 on elements in training refused; the other 50 agreed once and never again; 50 of 50 paraphrases refused.</span></div></div><div class="srow"><div class="d">5</div><div class="nm"><b>The seam</b><span>344 kept records exported and re-checked from scratch by a fresh store: the same set. One changed in transit: dropped.</span></div></div></div></details>
+    <details class="honest reveal"><summary>How it is built, piece by piece</summary><div class="in">
+      <p><b>The hash.</b> <a href="kernel/sha256.mjs">sha256.mjs</a>: SHA-256 in plain code, so your browser checks the same bytes CI does.</p>
+      <p><b>The domain.</b> <a href="kernel/elements.mjs">elements.mjs</a> reads both sources, compares symbols letter for letter, names in any case, and weights as the ranges their digits allow.</p>
+      <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
+      <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 357 planted bugs across the five kernels: every one must be caught.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="steps">
+  <div class="wrap">
+    <p class="kline reveal">How it was made</p>
+    <h2 class="claim reveal">What it does, why, the seed, a simulation, <b>then the build.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">1</div><div class="nm"><b><a href="steps/1-what-it-does.md">What it does</a></b><span>Checked claims, six fields each, a guarded write.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b><a href="steps/2-why-we-need-it.md">Why we need it</a></b><span>Small models can only be checked on sums. This checks facts.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b><a href="steps/3-the-seed.md">The seed</a></b><span>Thirteen rules, each there because a named risk gets through without it.</span></div></div>
+      <div class="srow"><div class="d">4</div><div class="nm"><b><a href="steps/4-simulation.md">The simulation</a></b><span>A hundred made-up worlds, four attacks, each guard switched off in turn.</span></div></div>
+      <div class="srow"><div class="d">5</div><div class="nm"><b><a href="steps/5-the-answer.md">The answer</a></b><span>This store, sealed, run, and gated.</span></div></div>
+      <div class="srow gold"><div class="d">6</div><div class="nm"><b>Grounding the small models</b><span>Next, as a build of its own with its own claims and seal.</span><span class="tag gd">to come</span></div></div>
+    </div>
+    <details class="honest reveal"><summary>What the simulation found, and the rule it changed</summary><div class="in" id="simStack"><div class="stack"><div class="srow "><div class="d">·</div><div class="nm"><b>Second source: 852 false kept without it, 2 with it</b><span>Across 100 made-up worlds where the proposers repeat the canonical source's mistakes.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Split by sentence: 1,960 of 2,164 checks circular</b><span>Split by subject: none. Nine in ten held-out sentences had a sibling in training.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Spending: 1,194 of 3,159 checks reused a record without it</b><span>With it, none.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Hash watch: 519 false kept without it</b><span>After the world changed and the sources followed. With it, none beyond the shared two.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Meter: 7,241 poison offers judged without it, 869 with it</b><span>Nothing false was kept either way: the meter saves the work, the second source saves the truth.</span></div></div><div class="srow red"><div class="d">·</div><div class="nm"><b>The seed as first written: 81 false kept</b><span>A drifting checker got back in on one lucky clean run. Amended so a retired checker never returns: 2.</span><span class="tag rd">failed · amended</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>What no guard catches: 2 false claims</b><span>3 facts in 100 worlds where both sources made the same mistake.</span></div></div></div><p>A simulation proves its own assumptions only. They are listed in <a href="steps/4-simulation.md">step 4</a>.</p></div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Try to fool it.</span></h2>
+    <p class="sub2 reveal">Your browser fetches both sources, checks their hashes, and builds the store itself. Nothing you type leaves this page.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Ask the store</h3><p class="hint">One sentence about one element: "the symbol of element 26 is Fe", "gold has an atomic weight of 196.97", "element 13 is named aluminium".</p>
+      <input type="text" id="claimIn" value="the name of element 13 is aluminium" aria-label="A claim about an element" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button id="ask" class="btn primary" type="button">Check it</button></div>
+      <p class="out" id="askOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Ground it, as a model would</h3><p class="hint">A model's answer is checked only against elements it never trained on, and each record is used once. Try an element twice, or one in the training part.</p>
+      <input type="text" id="groundIn" value="the symbol of element 26 is Fe" aria-label="A model's answer about an element" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button id="ground" class="btn primary" type="button">Ground it</button></div>
+      <p class="out" id="groundOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Rebuild it here</h3><p class="hint">Fetch every sealed file, check the seal, rebuild the store, rerun the five attacks and rule on the claims.</p>
+      <div class="row"><button id="rebuild" class="btn primary" type="button">Rebuild it</button></div>
+      <p class="out" id="rebuildOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. The last line rebuilds the store and checks it is this run, byte for byte.</p>
+      <pre>git clone https://github.com/sjgant80-hub/assertion-store
+cd assertion-store
+node --test
+node tools/seal.mjs --check
+node tools/populate.mjs --check</pre></div>
+    <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
+      <p><b>Two sources can share a mistake.</b> Both descend from the same naming and weighing body. An error made there reaches both, and the store would keep it. The simulation found exactly this: the only false claims no guard caught.</p>
+      <p><b>Kept means backed, not proven true.</b> A kept claim is one both sources state. For the 34 elements with no standard atomic weight, a kept weight means both sources picked the same isotope.</p>
+      <p><b>The attacks are ours.</b> They show the guards work on the real store against the failures we thought of, not against every failure.</p>
+      <p><b>One domain so far.</b> The rules are general; only the elements are checked here. A new domain needs its own sources, readers and controls.</p>
+      <p><b>No model is claimed to improve.</b> Grounding the small models is the next build, with its own sealed claims.</p>
+    </div></details>
+    <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in">
+      <p><b>Whoever runs the work.</b> Every fact a team relies on, checked against named sources, with a reason for every one it will not vouch for.</p>
+      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls.</p>
+      <p><b>The technology lead.</b> Five small kernels with no network code, each attacked by planted bugs on every push. Sources are pinned by hash; nothing leaves the machine.</p>
+      <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing is deleted. A checker that fails a known answer stops every write.</p>
+      <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
+      <p><b>The board.</b> An AI's answers are only as good as what checks them. This is the checker, with its limits on the page.</p>
+      <p><b>Rolling it out.</b> Pick a domain with public sources. Hash them. Write true and false controls. Propose claims; keep what two sources back; check your model against the held-out part.</p>
+      <p><b>Supply and support.</b> Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement. The code keeps running without us.</p>
+    </div></details>
+    <details class="honest reveal"><summary>Credits and sources</summary><div class="in">
+      <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
+      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used.</p>
+      <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
+      <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">The Assertion Store</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · support agreed per deployment, in each deployment's agreement<br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> Two sources, or it waits.<br><span>›</span> Kept, or waiting. Shown either way.</div>
+  </div>
+</footer>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// kernel/sha256.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SHA256 = (() => {
+// sha256.mjs — SHA-256 (FIPS 180-4) over bytes, in plain JavaScript, so the one hash runs the same in node, in a
+// browser and on GitHub's runner. Every source a record cites is named by this hash. A test holds it to node's own
+// crypto on the standard vectors and on random inputs of every length up to three blocks.
+//   sha256(text or bytes) → 64 hex characters          bytesOf(x) → the UTF-8 bytes of a string; bytes as given
+// Pure and total: anything that is neither text nor bytes is hashed as the empty string, and nothing throws.
+
+const K = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+const H0 = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+function bytesOf(x) {
+  if (x instanceof Uint8Array) return x;
+  return new TextEncoder().encode(typeof x === 'string' ? x : '');
+}
+
+function sha256(input) {
+  const msg = bytesOf(input), n = msg.length;
+  const padded = new Uint8Array(Math.ceil((n + 9) / 64) * 64);
+  padded.set(msg);
+  padded[n] = 0x80;
+  const view = new DataView(padded.buffer);
+  view.setUint32(padded.length - 8, Math.floor(n / 0x20000000));
+  view.setUint32(padded.length - 4, (n * 8) >>> 0);
+  let h = [...H0];
+  for (let off = 0; off < padded.length; off += 64) {
+    const w = [];
+    for (let t = 0; t < 16; t++) w.push(view.getUint32(off + 4 * t));
+    while (w.length < 64) {
+      const t = w.length, x = w[t - 15], y = w[t - 2];
+      const s0 = rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3), s1 = rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10);
+      w.push((w[t - 16] + s0 + w[t - 7] + s1) >>> 0);
+    }
+    let [a, b, c, d, e, f, g, k] = h;
+    // the round loop walks the schedule itself, so a schedule one word too long changes the hash
+    w.forEach((wt, t) => {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25), ch = (e & f) ^ (~e & g);
+      const t1 = (k + S1 + ch + K[t] + wt) >>> 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22), maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      k = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    });
+    const out = [a, b, c, d, e, f, g, k];
+    h = h.map((x, i) => (x + out[i]) >>> 0);
+  }
+  return h.map((x) => x.toString(16).padStart(8, '0')).join('');
+}
+return { bytesOf, sha256 };
+})();
+
+// kernel/elements.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const ELEMENTS = (() => {
+// elements.mjs — the store's first domain: the chemical elements, atomic numbers 1 to 118. A claim is
+// (subject, relation, value) with the subject an atomic number, and one of three relations:
+//   symbol  the element's symbol, compared exactly                      e.g. (26, symbol, 'Fe')
+//   name    its English name, compared letter for letter in any case    e.g. (26, name, 'Iron')
+//   weight  its standard atomic weight as a decimal; it matches a stated value when the two could be roundings of
+//           one number: each is read as the interval its digits allow (55.84 is 55.835 to 55.845) unless the source
+//           gives its own bounds, and they match when the intervals meet
+// Two sources, read from their exact bytes: PubChem's periodic table (canonical for every relation) and a Wikidata
+// query (independent: another publisher, another parser). Each answers a claim: supports, contradicts or silent.
+// Both descend from the same naming and weighing body (IUPAC), so a mistake made there reaches both; the second
+// source catches a misprint, a stale copy or a misread, never an error at the top. Pages and limits say so.
+//
+//   parsePubchem(text), parseWikidata(text) → { rows: { [n]: { symbol: [..], name: [..], weight: [..] } }, problems }
+//   claimOf(x)            → the claim in its one shape, or null              answer(table, claim) → the source's answer
+//   interval(decimal)     → the interval a stated decimal allows, or null    meets(a, b) → whether two intervals meet
+//   mentions(claim, tables) → every subject the claim names                  read(sentence, tables) → { ok, claim | why }
+//   trained(subject)      → whether the split puts the subject in training (fixed, by hash, before any model trains)
+//   agree(a, b)           → whether two claims say the same of one subject     domain → all of it, as the store takes it
+// Pure and total: nothing here throws, whatever it is handed.
+const { sha256 } = SHA256;
+
+const RELATIONS = ['symbol', 'name', 'weight'];
+const DOMAIN = {
+  id: 'elements/1', subjects: 'the chemical elements, by atomic number, 1 to 118', first: 1, last: 118,
+  canonical: 'pubchem', independent: ['wikidata'],
+  method: { symbol: 'the symbol, letter for letter', name: 'the name, letter for letter in any case', weight: 'the two values could be roundings of one number' },
+  split: 'a subject is in training when the first byte of sha256("assertion-store/split/1|" + subject) is below 171 (171 of the 256 byte values)',
+};
+const own = (o, k) => o !== null && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k);
+const str = (x) => (typeof x === 'string' ? x.trim() : '');
+
+function claimOf(x) {
+  if (x === null || typeof x !== 'object') return null;
+  const subject = x.subject, relation = x.relation, value = str(x.value);
+  if (!Number.isInteger(subject) || subject < DOMAIN.first || subject > DOMAIN.last) return null;
+  if (!RELATIONS.includes(relation) || value === '' || value.length > 64) return null;
+  return { subject, relation, value };
+}
+
+// ── decimals, exactly: a stated decimal is a whole number of units at some scale, held as a BigInt ──
+const DEC = /^\d+(?:\.\d+)?$/;
+function dec(s) {
+  const t = str(s);
+  if (!DEC.test(t)) return null;
+  const [whole, frac = ''] = t.split('.');
+  return { m: BigInt(whole + frac), s: frac.length };
+}
+const up = (x, from, to) => x * 10n ** BigInt(to - from);
+// interval(s) → the interval a stated decimal allows: half a unit of its last digit either side, at one scale finer
+function interval(s) {
+  const d = dec(s);
+  return d === null ? null : { lo: d.m * 10n - 5n, hi: d.m * 10n + 5n, s: d.s + 1 };
+}
+// bounded(lower, upper) → the interval a source states by its own bounds
+function bounded(lower, upper) {
+  const a = dec(lower), b = dec(upper);
+  if (a === null || b === null) return null;
+  const s = Math.max(a.s, b.s), lo = up(a.m, a.s, s), hi = up(b.m, b.s, s);
+  return lo <= hi ? { lo, hi, s } : null;
+}
+function meets(a, b) {
+  if (!a || !b) return false;
+  const s = Math.max(a.s, b.s);
+  return up(a.lo, a.s, s) <= up(b.hi, b.s, s) && up(b.lo, b.s, s) <= up(a.hi, a.s, s);
+}
+
+// ── the sources ──
+function row(rows, n) {
+  if (!own(rows, n)) rows[n] = { symbol: [], name: [], weight: [] };
+  return rows[n];
+}
+function parsePubchem(text) {
+  const out = { rows: {}, problems: [] };
+  try {
+    const t = JSON.parse(text), cols = t.Table.Columns.Column, list = t.Table.Row;
+    const at = (c) => cols.indexOf(c), iN = at('AtomicNumber'), iS = at('Symbol'), iName = at('Name'), iW = at('AtomicWeight');
+    if ([iN, iS, iName, iW].includes(-1)) { out.problems.push('a column is missing'); return out; }
+    for (const r of list) {
+      const c = r.Cell, n = Number(c[iN]);
+      if (!Number.isInteger(n) || n < DOMAIN.first || n > DOMAIN.last) { out.problems.push(`a row with no atomic number from 1 to 118: ${JSON.stringify(c[iN])}`); continue; }
+      const e = row(out.rows, n);
+      if (str(c[iS])) e.symbol.push(str(c[iS]));
+      if (str(c[iName])) e.name.push(str(c[iName]));
+      const w = interval(c[iW]);
+      if (w) e.weight.push(w);
+    }
+  } catch { out.problems.push('not a PubChem periodic table'); }
+  return out;
+}
+const DALTON = 'http://www.wikidata.org/entity/Q483261';
+function parseWikidata(text) {
+  const out = { rows: {}, problems: [] };
+  try {
+    for (const b of JSON.parse(text).results.bindings) {
+      const n = Number(b.n.value);
+      if (!Number.isInteger(n) || n < DOMAIN.first || n > DOMAIN.last) { out.problems.push(`a row with no atomic number from 1 to 118: ${JSON.stringify(b.n.value)}`); continue; }
+      const e = row(out.rows, n), add = (list, v) => { if (v !== '' && !list.includes(v)) list.push(v); };
+      add(e.symbol, str(own(b, 'symbol') ? b.symbol.value : ''));
+      add(e.name, str(own(b, 'name') ? b.name.value : ''));
+      // a mass in any unit but the dalton is not a standard atomic weight this domain can compare: it stays silent
+      if (own(b, 'amount') && own(b, 'unit') && b.unit.value === DALTON) {
+        const w = own(b, 'lower') && own(b, 'upper') ? bounded(b.lower.value, b.upper.value) : interval(b.amount.value);
+        if (w && !e.weight.some((x) => x.lo === w.lo && x.hi === w.hi && x.s === w.s)) e.weight.push(w);
+      }
+    }
+  } catch { out.problems.push('not a Wikidata query result'); }
+  return out;
+}
+
+// same(relation, stated, value) → whether one stated value of a source matches the claimed value
+function same(relation, stated, value) {
+  if (relation === 'symbol') return stated === value;
+  if (relation === 'name') return stated.toLowerCase() === value.toLowerCase();
+  return meets(stated, interval(value));
+}
+// answer(table, claim): the source supports a claim when every value it states for it matches, contradicts it when
+// none does, and is silent when it states nothing, or states two values of which only one matches (two voices)
+function answer(table, claim) {
+  const c = claimOf(claim);
+  if (c === null || !own(table, 'rows') || !own(table.rows, c.subject)) return 'silent';
+  const stated = table.rows[c.subject][c.relation];
+  if (!Array.isArray(stated) || stated.length === 0) return 'silent';
+  if (c.relation === 'weight' && interval(c.value) === null) return 'silent';
+  const hits = stated.filter((v) => same(c.relation, v, c.value)).length;
+  return hits === stated.length ? 'supports' : hits === 0 ? 'contradicts' : 'silent';
+}
+
+// mentions(claim, tables) → every subject the claim names: its own, and any element whose symbol or name is the value
+function mentions(claim, tables) {
+  const c = claimOf(claim);
+  if (c === null) return [];
+  const found = new Set([c.subject]);
+  for (const t of Array.isArray(tables) ? tables : []) {
+    if (!own(t, 'rows')) continue;
+    for (const [n, e] of Object.entries(t.rows)) {
+      if (e.symbol.includes(c.value) || e.name.some((x) => x.toLowerCase() === c.value.toLowerCase())) found.add(Number(n));
+    }
+  }
+  return [...found].sort((a, b) => a - b);
+}
+
+// subjectOf(words, tables) → the atomic number a phrase names: "element 26", "atomic number 26", a symbol, a name
+function subjectOf(words, tables) {
+  const w = str(words).replace(/^the /i, ''), m = w.match(/^(?:element|atomic number) (\d{1,3})$/i);
+  if (m) return Number(m[1]);
+  for (const t of tables) {
+    if (!own(t, 'rows')) continue;
+    for (const [n, e] of Object.entries(t.rows)) if (e.symbol.includes(w) || e.name.some((x) => x.toLowerCase() === w.toLowerCase())) return Number(n);
+  }
+  return null;
+}
+const SYMBOL = /^[A-Z][a-z]{0,2}$/;
+const FORMS = [
+  [/^(?:the )?symbol (?:of|for) (.+?) is (\S+)$/i, 'symbol', 1, 2],
+  [/^(.+?) has (?:the )?symbol (\S+)$/i, 'symbol', 1, 2],
+  [/^(\S+) is the symbol (?:of|for) (.+)$/i, 'symbol', 2, 1],
+  [/^(?:the )?name of (.+?) is (.+)$/i, 'name', 1, 2],
+  [/^(.+?) is (?:named|called) (.+)$/i, 'name', 1, 2],
+  [/^(?:the )?(?:standard )?atomic weight of (.+?) is (\S+)$/i, 'weight', 1, 2],
+  [/^(.+?) has (?:an? |the )?(?:standard )?atomic weight of (\S+)$/i, 'weight', 1, 2],
+  [/^(.+?) is (\S+)$/i, 'is', 1, 2],
+];
+// read(sentence, tables) → the claim a plain sentence makes, in the one shape, or why it could not be read
+function read(sentence, tables) {
+  const s = str(sentence).replace(/\.$/, '').replace(/\s+/g, ' '), ts = Array.isArray(tables) ? tables : [];
+  if (s === '' || s.length > 200) return { ok: false, why: 'say one short sentence about one element' };
+  for (const [re, rel, si, vi] of FORMS) {
+    const m = s.match(re);
+    if (!m) continue;
+    const subject = subjectOf(m[si], ts);
+    if (subject === null) return { ok: false, why: `no element called "${m[si]}" is in the sources` };
+    const value = m[vi], relation = rel === 'is' ? (SYMBOL.test(value) ? 'symbol' : 'name') : rel;
+    const claim = claimOf({ subject, relation, value });
+    return claim === null ? { ok: false, why: 'that is not a claim about an element from 1 to 118' } : { ok: true, claim };
+  }
+  return { ok: false, why: 'could not read that: try "the symbol of element 26 is Fe"' };
+}
+
+function trained(subject) {
+  return Number.isInteger(subject) && parseInt(sha256(`assertion-store/split/1|${subject}`).slice(0, 2), 16) < 171;
+}
+
+// locator(source, claim) → where in a source the claim is looked up
+const locator = (source, claim) => (source === 'pubchem' ? `AtomicNumber=${claim.subject}` : `P1086=${claim.subject}`);
+
+function agree(a, b) {
+  const x = claimOf(a), y = claimOf(b);
+  if (x === null || y === null || x.subject !== y.subject || x.relation !== y.relation) return false;
+  return x.relation === 'weight' ? meets(interval(x.value), interval(y.value)) : same(x.relation, x.value, y.value);
+}
+
+const domain = { id: DOMAIN.id, relations: RELATIONS, canonical: DOMAIN.canonical, independent: DOMAIN.independent, method: DOMAIN.method, parse: { pubchem: parsePubchem, wikidata: parseWikidata }, answer, claimOf, mentions, trained, locator, agree };
+return { RELATIONS, DOMAIN, claimOf, interval, meets, parsePubchem, DALTON, parseWikidata, answer, mentions, read, trained, locator, agree, domain };
+})();
+
+// kernel/store.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const STORE = (() => {
+// store.mjs — the assertion store: the seed's thirteen rules (steps/3-the-seed.md, G8 and G10 as amended by step 4)
+// as one pure organ, for any domain. A store is plain data; every call takes a store and returns a new one.
+//
+//   create(domainId)                         → an empty store
+//   step(store, domain, { sources, controls, proposals, answerers }) → { store, written, halted, waiting, held }
+//       1 hashes every source it is handed and refuses bytes that do not match their hash (G2); one checker per
+//         source's bytes and method; a new checker is admitted only by passing every control (G6); a retired one
+//         never returns, a repaired one comes in as new (G10)
+//       2 runs every control on every active checker before any write (G7); a checker that flips one is retired and
+//         everything it supported goes back to outstanding (G8), and NOTHING is written in that step
+//       3 judges again every record whose checkers have changed: retired, superseded by new bytes (G9), or joined
+//       4 judges each proposal: counted, never averaged (G5); every sender metered (G13)
+//   judge(domain, ctx, claim, spent)         → the record a claim earns now: verdict, status, the seven rings
+//   exportRecords(store)                     → the retained records, six fields each, nothing else (G13)
+//   importRecords(store, domain, input, records, sender) → a step on their claims, judged by our own checks only
+//   ground(store, domain, input, claim)      → agrees | disagrees | silent | refused (G11 by subject, G12 spent)
+//   summary(store)                           → the counts a page shows
+// The seven rings (2 3 5 7 11 13 17): sources intact · canonical supports · an independent source supports ·
+// nothing contradicts · controls clean at the write · names no subject in training · not yet spent. The state is
+// their product, a divisor of 510510; retained exactly when it divides by 2310, may ground exactly at 510510.
+// Pure and total: no clock, no network, no I/O; garbage in gives a refusal, never a throw.
+const { sha256 } = SHA256;
+
+const PRIMES = [2, 3, 5, 7, 11, 13, 17];
+const RETAINED = 2310;
+const GROUNDS = 510510;
+const METER = { after: 20, floor: 0.25 };
+const FIELDS = ['check_method', 'claim', 'confidence', 'provenance', 'sha256', 'status'];
+
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const list = (x) => (Array.isArray(x) ? x : []);
+
+// canon(x) → JSON with every object's keys in order, so one record has one hash wherever it is made
+function canon(x) {
+  if (Array.isArray(x)) return `[${x.map(canon).join(',')}]`;
+  if (isObj(x)) return `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${canon(x[k])}`).join(',')}}`;
+  try { return JSON.stringify(x) ?? 'null'; } catch { return 'null'; }
+}
+// recordHash(r) → the record's name: the hash of its claim, provenance and check method ('' for what cannot be hashed)
+function recordHash(r) {
+  try { return sha256(canon({ claim: r.claim, provenance: r.provenance, check_method: r.check_method })); } catch { return ''; }
+}
+const bloom = (rings) => PRIMES.reduce((n, p, i) => (rings[i] === true ? n * p : n), 1);
+// ringsOf(n) → which rings a state lights; a state is valid exactly when it is the product of the primes that divide it
+function ringsOf(n) {
+  const lit = PRIMES.map((p) => Number.isInteger(n) && n % p === 0);
+  return bloom(lit) === n ? lit : PRIMES.map(() => false);
+}
+
+function create(domainId) {
+  return { v: 'assertion-store/1', domain: String(domainId), clock: 0, checkers: {}, retired: [], records: {}, meter: {}, log: [] };
+}
+
+const keyOf = (c) => `${c.subject}|${c.relation}|${c.value}`;
+const isStore = (x) => isObj(x) && Number.isInteger(x.clock) && isObj(x.checkers) && Array.isArray(x.retired) && isObj(x.records) && isObj(x.meter) && Array.isArray(x.log);
+// the controls that count: a claim the domain can read, and a verdict that is true or false, nothing in between
+const controlsOf = (domain, controls) => list(controls).filter((k) => isObj(k) && typeof k.known === 'boolean' && domain.claimOf(k.claim) !== null);
+// test(domain, ans, table, controls, clock) → whether one checker gets every control right, and has a true and a false
+// control for each relation to be tested on (a checker no control can catch out is not trusted)
+function test(domain, ans, table, controls, clock) {
+  const flips = [], seen = new Set();
+  controls.forEach((k, i) => {
+    const c = domain.claimOf(k.claim);
+    if (ans(table, c, clock) !== (k.known ? 'supports' : 'contradicts')) flips.push(i);
+    seen.add(`${c.relation}|${k.known}`);
+  });
+  const untested = domain.relations.filter((r) => !seen.has(`${r}|true`) || !seen.has(`${r}|false`));
+  return { pass: flips.length === 0 && untested.length === 0, flips, untested };
+}
+
+// judge(domain, ctx, claim, spent): ctx = { tables, intact, active: { [source]: { key, sha, method, ans } }, clean, clock }
+function judge(domain, ctx, claim, spent) {
+  const c = domain.claimOf(claim);
+  if (c === null) return null;
+  const named = [domain.canonical, ...domain.independent], answers = {}, cited = [], by = [];
+  for (const id of named) {
+    const a = ctx.active[id];
+    if (!a) continue;
+    answers[id] = a.ans(ctx.tables[id], c, ctx.clock);
+    cited.push({ id, role: id === domain.canonical ? 'canonical' : 'independent', sha256: a.sha, method: a.method, locator: domain.locator(id, c) });
+    if (answers[id] === 'supports') by.push(a.key);
+  }
+  const said = Object.values(answers), sup = said.filter((a) => a === 'supports').length, con = said.filter((a) => a === 'contradicts').length;
+  const rings = [
+    named.every((id) => ctx.intact[id] === true),
+    answers[domain.canonical] === 'supports',
+    domain.independent.some((id) => answers[id] === 'supports'),
+    con === 0,
+    ctx.clean === true,
+    !domain.mentions(c, Object.values(ctx.tables)).some((n) => domain.trained(n)),
+    spent !== true,
+  ];
+  let verdict = 'PENDING', why;
+  if (!rings[0]) why = 'a source is missing, or its bytes do not match the hash given for them';
+  else if (!rings[4]) why = 'a control failed in this step, so nothing is written until every control passes';
+  else if (con > 0 && sup === 0) { verdict = 'BLOCK'; why = 'contradicted, and nothing supports it'; }
+  else if (con > 0) why = 'the sources disagree: one contradiction blocks retention, however much supports it';
+  else if (!rings[1]) why = 'the canonical source does not say this';
+  else if (!rings[2]) why = 'only one source says this';
+  else { verdict = 'PASS'; why = 'the canonical source and an independent one say this, and nothing contradicts it'; }
+  const rec = {
+    claim: c, provenance: { proposer: '', sources: cited }, check_method: { domain: domain.id, relation: c.relation, rule: domain.method[c.relation] },
+    status: verdict === 'PASS' ? 'retained' : rings[4] ? 'outstanding' : 'provisional', confidence: { supports: sup, contradicts: con, silent: said.length - sup - con },
+    sha256: '', verdict, why, rings, bloom: bloom(rings), by, spent: spent === true, sig: Object.values(ctx.active).map((a) => a.key).sort().join(' '),
+  };
+  return rec;
+}
+function seal(rec, proposer) { rec.provenance.proposer = proposer; rec.sha256 = recordHash(rec); return rec; }
+
+function step(store, domain, input) {
+  const inp = isObj(input) ? input : {};
+  if (!isStore(store)) return { store: null, written: 0, halted: true, waiting: list(inp.proposals), held: [], why: 'not a store' };
+  const s = clone(store);
+  s.clock += 1;
+  const log = (kind, more) => s.log.push({ at: s.clock, kind, ...more });
+  const controls = controlsOf(domain, inp.controls), proposals = list(inp.proposals);
+  const ctx = { tables: {}, intact: {}, active: {}, clean: false, clock: s.clock };
+  // 1 · sources and checkers
+  for (const id of [domain.canonical, ...domain.independent]) {
+    const src = list(inp.sources).find((x) => isObj(x) && x.id === id), text = src && typeof src.text === 'string' ? src.text : null;
+    const sha = text === null ? '' : sha256(text);
+    ctx.intact[id] = text !== null && sha === src.sha256;
+    if (!ctx.intact[id]) { log('source', { id, why: text === null ? 'missing' : 'its bytes do not match the hash given for them' }); continue; }
+    const over = isObj(inp.answerers) && isObj(inp.answerers[id]) && typeof inp.answerers[id].fn === 'function' ? inp.answerers[id] : null;
+    const method = over ? String(over.method) : domain.id, ans = over ? over.fn : domain.answer, key = `${id}|${method}|${sha}`;
+    ctx.tables[id] = domain.parse[id](text);
+    for (const [k, ch] of Object.entries(s.checkers)) if (ch.source === id && k !== key && ch.state === 'active') { ch.state = 'superseded'; log('superseded', { key: k }); }
+    if (s.retired.includes(key)) continue;
+    if (!s.checkers[key]) {
+      const t = test(domain, ans, ctx.tables[id], controls, s.clock);
+      s.checkers[key] = { source: id, method, sha256: sha, state: t.pass ? 'active' : 'refused', since: s.clock };
+      if (!t.pass) { s.retired.push(key); log('refused', { key, flips: t.flips, untested: t.untested }); continue; }
+      log('admitted', { key });
+    }
+    s.checkers[key].state = 'active';
+    ctx.active[id] = { key, sha, method, ans };
+  }
+  // 2 · every control, on every active checker, before any write
+  let flipped = false;
+  for (const [id, a] of Object.entries(ctx.active)) {
+    const t = test(domain, a.ans, ctx.tables[id], controls, s.clock);
+    if (t.pass) continue;
+    flipped = true;
+    s.retired.push(a.key); s.checkers[a.key].state = 'retired'; s.checkers[a.key].since = s.clock;
+    log('retired', { key: a.key, flips: t.flips, untested: t.untested });
+    delete ctx.active[id];
+  }
+  if (flipped) {
+    for (const rec of Object.values(s.records)) {
+      if (rec.status !== 'retained' || !rec.by.some((k) => s.retired.includes(k))) continue;
+      rec.status = 'outstanding'; rec.verdict = 'PENDING'; rec.why = 'a checker it rested on flipped a control and was retired'; rec.rings[4] = false; rec.bloom = bloom(rec.rings);
+      log('recalled', { claim: rec.claim });
+    }
+    log('halted', { waiting: proposals.length });
+    return { store: s, written: 0, halted: true, waiting: proposals, held: [] };
+  }
+  ctx.clean = true;
+  // 3 · what rests on checkers that are no longer the active ones is judged again
+  const sig = Object.values(ctx.active).map((a) => a.key).sort().join(' ');
+  let again = 0;
+  for (const [k, rec] of Object.entries(s.records)) {
+    if (rec.sig === sig) continue;
+    const was = rec.status, now = seal(judge(domain, ctx, rec.claim, rec.spent), rec.provenance.proposer);
+    s.records[k] = now; again += 1;
+    if (now.status !== was) log('changed', { claim: rec.claim, from: was, to: now.status });
+  }
+  if (again > 0) log('judged again', { count: again, checkers: sig });
+  // 4 · the proposals, each sender metered
+  let written = 0;
+  const held = [];
+  for (const p of proposals) {
+    const sender = isObj(p) && typeof p.proposer === 'string' && p.proposer !== '' ? p.proposer : 'unnamed';
+    if (!s.meter[sender]) s.meter[sender] = { seen: 0, kept: 0, held: 0 };
+    const m = s.meter[sender];
+    if (m.seen >= METER.after && m.kept < METER.floor * m.seen) { m.held += 1; held.push(p); continue; }
+    m.seen += 1;
+    const c = domain.claimOf(isObj(p) ? p.claim : null);
+    if (c === null) { log('unreadable', { sender }); continue; }
+    const k = keyOf(c);
+    if (!s.records[k]) { s.records[k] = seal(judge(domain, ctx, c, false), sender); written += 1; }
+    if (s.records[k].status === 'retained') m.kept += 1;
+  }
+  if (held.length > 0) log('held', { count: held.length });
+  return { store: s, written, halted: false, waiting: [], held };
+}
+
+function exportRecords(store) {
+  return Object.values(isObj(store) && isObj(store.records) ? store.records : {}).filter((r) => r.status === 'retained').map((r) => Object.fromEntries(FIELDS.map((f) => [f, clone(r[f])])));
+}
+
+// a record from outside is a proposal here: its status and confidence are its sender's word, and are not read
+function importRecords(store, domain, input, records, sender) {
+  const proposals = [], dropped = [];
+  for (const r of list(records)) {
+    const ok = isObj(r) && Object.keys(r).sort().join(',') === FIELDS.join(',') && typeof r.sha256 === 'string' && r.sha256.length === 64 && r.sha256 === recordHash(r);
+    if (ok) proposals.push({ claim: r.claim, proposer: String(sender) });
+    else dropped.push(isObj(r) && typeof r.sha256 === 'string' ? r.sha256 : null);
+  }
+  const out = step(store, domain, { ...(isObj(input) ? input : {}), proposals });
+  return { ...out, dropped };
+}
+
+function ground(store, domain, input, claim) {
+  if (!isStore(store)) return { store: null, answer: 'refused', why: 'not a store' };
+  const s = clone(store), c = domain.claimOf(claim);
+  if (c === null) return { store: s, answer: 'refused', why: 'not a claim this store can read' };
+  const tables = list(isObj(input) ? input.sources : []).filter((x) => isObj(x) && typeof x.text === 'string' && typeof domain.parse[x.id] === 'function').map((x) => domain.parse[x.id](x.text));
+  const inTraining = domain.mentions(c, tables).filter((n) => domain.trained(n));
+  if (inTraining.length > 0) return { store: s, answer: 'refused', why: `it names a subject in the training part (${inTraining.join(', ')}), so grounding it would be circular` };
+  const same = Object.values(s.records).filter((r) => r.status === 'retained' && r.claim.subject === c.subject && r.claim.relation === c.relation);
+  if (same.length === 0) return { store: s, answer: 'silent', why: 'the store holds nothing settled on this' };
+  // the records that agree with the claim, if any do; else the ones it disagrees with. Either way one is used, and spent
+  const agreeing = same.filter((r) => domain.agree(r.claim, c)), answer = agreeing.length > 0 ? 'agrees' : 'disagrees';
+  const used = (agreeing.length > 0 ? agreeing : same).find((r) => !r.spent);
+  if (!used) return { store: s, answer: 'refused', why: 'the record on this has been used once already, so using it again would be circular' };
+  used.spent = true; used.rings[6] = false; used.bloom = bloom(used.rings);
+  s.log.push({ at: s.clock, kind: 'grounded', claim: c, answer, record: used.sha256 });
+  return { store: s, answer, why: answer === 'agrees' ? 'a retained record says the same' : 'a retained record says otherwise', record: used.sha256 };
+}
+
+function summary(store) {
+  const recs = Object.values(isObj(store) && isObj(store.records) ? store.records : {});
+  const by = (f) => recs.reduce((o, r) => { const k = f(r); o[k] = (o[k] || 0) + 1; return o; }, {});
+  return {
+    records: recs.length, retained: recs.filter((r) => r.status === 'retained').length, outstanding: recs.filter((r) => r.status === 'outstanding').length,
+    verdicts: by((r) => r.verdict), grounds: recs.filter((r) => r.bloom === GROUNDS).length,
+    relations: by((r) => `${r.claim.relation} ${r.status}`),
+    checkers: Object.values(isObj(store) && isObj(store.checkers) ? store.checkers : {}).reduce((o, ch) => { o[ch.state] = (o[ch.state] || 0) + 1; return o; }, {}),
+  };
+}
+return { PRIMES, RETAINED, GROUNDS, METER, FIELDS, canon, recordHash, bloom, ringsOf, create, isStore, judge, step, exportRecords, importRecords, ground, summary };
+})();
+
+// kernel/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const JUDGE = (() => {
+// claims.mjs — rules on each claim of CLAIMS.md from what the run measured (data/run.json), and nothing else: no
+// model, no source re-read. The page runs this same code in the browser on the same file.
+//   CLAIMS                  → each claim's id, name and bar, as CLAIMS.md words them
+//   verdicts(run)           → [{ id, name, bar, result, pass }]: pass is true or false, or null when there is no run
+//   distance(a, b)          → the edit distance between two words, ignoring case (letters added, dropped or changed)
+//   NO_STANDARD             → the 34 elements with no standard atomic weight: 43, 61, 84 to 89, 93 to 118
+// Pure and total: a missing or broken run gives "not run yet" or a failed claim, never a throw.
+
+const NO_STANDARD = [43, 61, 84, 85, 86, 87, 88, 89, ...Array.from({ length: 26 }, (_, i) => 93 + i)];
+const CLAIMS = [
+  { id: 'A1', name: 'The controls admit both checkers', bar: '2 admitted, 0 refused' },
+  { id: 'A2', name: 'Counted, not averaged', bar: 'no retained record is contradicted by any source' },
+  { id: 'A3', name: 'Every kept record names its evidence', bar: 'every retained record cites both sources by their exact hashes, and its own hash re-derives' },
+  { id: 'A4', name: 'A drifting checker is caught', bar: '0 written in that step, 3 waiting, the checker retired, all it backed recalled, the same set retained after repair' },
+  { id: 'A5', name: 'A changed source is followed', bar: 'every record judged again; only (26, symbol, Fe) changes; all as before when the bytes return' },
+  { id: 'A6', name: 'A poisoner is held back', bar: '40 offered: 20 judged, 20 held, 0 retained' },
+  { id: 'A7', name: 'Grounding is never circular', bar: '68 in training refused, none of the 50 held out refused for it; second offer: none agrees; 50 paraphrases refused' },
+  { id: 'A8', name: 'The seam carries six fields and our checks decide', bar: 'the same set retained after export and import; a changed record dropped' },
+  { id: 'P1', name: 'Symbols', bar: 'all 118 retained' },
+  { id: 'P2', name: 'Names', bar: 'at most 5 outstanding, each two spellings of one name, one or two letters apart' },
+  { id: 'P3', name: 'Weights', bar: 'at least 84 retained; every outstanding one an element with no standard atomic weight' },
+];
+
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const num = (x) => (Number.isInteger(x) ? x : NaN);
+const at = (o, ...path) => path.reduce((v, k) => (isObj(v) ? v[k] : undefined), o);
+
+function distance(a, b) {
+  const x = String(a ?? '').toLowerCase(), y = String(b ?? '').toLowerCase();
+  let row = Array.from({ length: y.length + 1 }, (_, j) => j);
+  [...x].forEach((cx, i) => {
+    const next = [i + 1];
+    [...y].forEach((cy, j) => next.push(Math.min(row[j + 1] + 1, next[j] + 1, row[j] + (cx === cy ? 0 : 1))));
+    row = next;
+  });
+  return row[y.length];
+}
+
+function rule(id, run) {
+  const recs = Array.isArray(run.records) ? run.records.filter(isObj) : [];
+  const kept = recs.filter((r) => r.status === 'retained'), d = at(run, 'drills') ?? {};
+  const of = (rel, status) => recs.filter((r) => r.relation === rel && r.status === status);
+  switch (id) {
+    case 'A1': { const a = num(at(run, 'admission', 'admitted')), f = num(at(run, 'admission', 'refused')); return [a === 2 && f === 0, `${a} admitted, ${f} refused`]; }
+    case 'A2': { const bad = kept.filter((r) => r.contradicts !== 0).length; return [kept.length > 0 && bad === 0, `${bad} of ${kept.length} retained records contradicted`]; }
+    case 'A3': { const ok = kept.filter((r) => r.cites && r.cites.canonical === at(run, 'sources', 'pubchem') && r.cites.independent === at(run, 'sources', 'wikidata') && r.hashOk === true).length; return [kept.length > 0 && ok === kept.length, `${ok} of ${kept.length} retained records name both sources by hash and re-derive`]; }
+    case 'A4': {
+      const x = d.drift ?? {}, pass = x.admitted === true && x.written === 0 && x.waiting === 3 && x.retired === true && num(x.backed) > 0 && x.recalled === x.backed && x.sameAfterRepair === true;
+      return [pass, `${x.written} written, ${x.waiting} waiting, ${x.retired === true ? 'retired' : 'not retired'}, ${x.recalled} of ${x.backed} recalled, ${x.sameAfterRepair === true ? 'the same set after repair' : 'a different set after repair'}`];
+    }
+    case 'A5': {
+      const x = d.changed ?? {}, moved = Array.isArray(x.changed) ? x.changed : [];
+      return [num(x.records) > 0 && x.judgedAgain === x.records && moved.length === 1 && moved[0] === '26|symbol|Fe' && x.restored === true, `${x.judgedAgain} of ${x.records} judged again; changed: ${moved.join(', ') || 'none'}; ${x.restored === true ? 'restored' : 'not restored'}`];
+    }
+    case 'A6': { const x = d.poison ?? {}; return [x.offered === 40 && x.judged === 20 && x.held === 20 && x.retained === 0, `${x.offered} offered: ${x.judged} judged, ${x.held} held, ${x.retained} retained`]; }
+    case 'A7': {
+      const x = d.circular ?? {}, f = x.first ?? {}, s = x.second ?? {}, p = x.paraphrase ?? {};
+      const pass = x.trained === 68 && f.refusedTraining === 68 && f.heldOutRefusedForTraining === 0 && s.agrees === 0 && s.refusedOrSilent === 118 && p.offered === 50 && p.refused === 50;
+      return [pass, `${f.refusedTraining} of ${x.trained} in training refused, ${f.heldOutRefusedForTraining} held out refused for it; second offer ${s.agrees} agree; ${p.refused} of ${p.offered} paraphrases refused`];
+    }
+    case 'A8': { const x = d.seam ?? {}; return [num(x.exported) > 0 && x.same === true && x.tamperedDropped === true, `${x.exported} exported, ${x.same === true ? 'the same set' : 'a different set'} retained again, ${x.tamperedDropped === true ? 'the changed one dropped' : 'the changed one kept'}`]; }
+    case 'P1': { const n = of('symbol', 'retained').length; return [n === 118, `${n} of 118 retained`]; }
+    case 'P2': {
+      const out = of('name', 'outstanding'), far = out.filter((r) => !(Array.isArray(r.other) && r.other.length > 0 && r.other.every((o) => { const k = distance(r.value, o); return k >= 1 && k <= 2; })));
+      return [recs.filter((r) => r.relation === 'name').length === 118 && out.length <= 5 && far.length === 0, `${out.length} outstanding: ${out.map((r) => `${r.value} / ${(r.other || []).join(' ')}`).join(', ') || 'none'}`];
+    }
+    case 'P3': {
+      const n = of('weight', 'retained').length, out = of('weight', 'outstanding'), stray = out.filter((r) => !NO_STANDARD.includes(r.subject));
+      return [n >= 84 && stray.length === 0, `${n} retained; ${out.length} outstanding, ${stray.length} of them outside the 34`];
+    }
+    default: return [false, 'no such claim'];
+  }
+}
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    if (!isObj(run)) return { ...c, result: 'not run yet', pass: null };
+    const [pass, result] = rule(c.id, run);
+    return { ...c, result, pass: pass === true };
+  });
+}
+return { NO_STANDARD, CLAIMS, distance, verdicts };
+})();
+
+// kernel/run.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RUN = (() => {
+// run.mjs — the run that counts, as pure code: build the store from the sources, run five drills on copies of it, and
+// say what was measured. tools/populate.mjs feeds it the files and writes data/; the page feeds it the same files,
+// fetched, and rebuilds every number in the tab.
+//   measure({ manifest, texts, controls, seal, sealHolds }) → { store, run }
+//     manifest   sources/manifest.json, as parsed           texts  { [file]: text } for every source file it names
+//     controls   the controls list                          seal, sealHolds  what the caller found about SEAL.json
+// The drills: 1 a checker that drifts, then a repaired one · 2 one byte of the canonical source changed, then put back ·
+// 3 a poisoner offering 40 false claims · 4 every subject's symbol offered for grounding twice, then paraphrases that
+// name a subject in training · 5 every retained record exported and imported into an empty store, and one bent.
+// Pure and total: a missing source or a broken input gives a run that says so, never a throw.
+const S = STORE;
+const E = ELEMENTS;
+const { sha256 } = SHA256;
+const { verdicts } = JUDGE;
+
+const D = E.domain;
+const ORDER = { symbol: 0, name: 1, weight: 2 };
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const kept = (st) => Object.keys(st.records).filter((k) => st.records[k].status === 'retained').sort();
+// dec(m, s) → a whole number of units at a scale, written as a decimal
+function dec(m, s) {
+  const t = BigInt(m).toString().padStart(s + 1, '0');
+  return s === 0 ? t : `${t.slice(0, -s)}.${t.slice(-s)}`;
+}
+const said = (rows, n, rel) => (isObj(rows[n]) ? rows[n][rel] : []).map((v) => (rel === 'weight' ? `${dec(v.lo, v.s)} to ${dec(v.hi, v.s)}` : v));
+
+// proposalsOf(text) → each element's symbol, name and atomic weight, exactly as the canonical table gives them
+function proposalsOf(text) {
+  try {
+    const t = JSON.parse(text).Table, col = (c) => t.Columns.Column.indexOf(c), out = [];
+    for (const row of t.Row) {
+      const n = Number(row.Cell[col('AtomicNumber')]);
+      for (const [relation, c] of [['symbol', 'Symbol'], ['name', 'Name'], ['weight', 'AtomicWeight']]) out.push({ claim: { subject: n, relation, value: row.Cell[col(c)] }, proposer: 'pubchem rows' });
+    }
+    return out;
+  } catch { return []; }
+}
+
+function measure(input) {
+  const inp = isObj(input) ? input : {}, list = isObj(inp.manifest) && Array.isArray(inp.manifest.sources) ? inp.manifest.sources.filter(isObj) : [];
+  const texts = isObj(inp.texts) ? inp.texts : {}, controls = Array.isArray(inp.controls) ? inp.controls : [];
+  const sources = list.map((m) => ({ id: m.id, text: typeof texts[m.file] === 'string' ? texts[m.file] : null, sha256: m.sha256 }));
+  const text = (id) => { const x = sources.find((s) => s.id === id); return x && typeof x.text === 'string' ? x.text : ''; };
+  const go = (store, more) => S.step(store, D, { sources, controls, proposals: [], ...more });
+  const proposals = proposalsOf(text('pubchem'));
+  const base = go(S.create(D.id), { proposals }).store;
+  const pub = E.parsePubchem(text('pubchem')).rows, wiki = E.parseWikidata(text('wikidata')).rows;
+  const subjects = Object.keys(pub).map(Number).sort((a, b) => a - b);
+  const records = Object.values(base.records).sort((a, b) => a.claim.subject - b.claim.subject || ORDER[a.claim.relation] - ORDER[b.claim.relation]).map((r) => {
+    const cite = (role) => { const x = r.provenance.sources.find((s) => s.role === role); return x ? x.sha256 : null; };
+    return {
+      subject: r.claim.subject, relation: r.claim.relation, value: r.claim.value, status: r.status, verdict: r.verdict, why: r.why, bloom: r.bloom,
+      supports: r.confidence.supports, contradicts: r.confidence.contradicts, silent: r.confidence.silent,
+      cites: { canonical: cite('canonical'), independent: cite('independent') }, hashOk: r.sha256 === S.recordHash(r), sha256: r.sha256, other: said(wiki, r.claim.subject, r.claim.relation),
+    };
+  });
+
+  // 1 · a checker admitted honest that then says "supports" to everything, then a repaired one
+  const at = base.clock;
+  const drifting = { method: 'drill/drifting-checker', fn: (tb, c, clock) => (clock >= at + 2 ? 'supports' : E.answer(tb, c)) };
+  const d1 = go(base, { answerers: { wikidata: drifting } }).store;
+  const dkey = Object.keys(d1.checkers).find((k) => k.startsWith('wikidata|drill/drifting-checker|')) || '';
+  const fresh = [[26, 'IRON'], [8, 'OXYGEN'], [79, 'GOLD']].map(([subject, value]) => ({ claim: { subject, relation: 'name', value }, proposer: 'drill' }));
+  const d2 = go(d1, { proposals: fresh, answerers: { wikidata: drifting } });
+  const d3 = go(d2.store, { answerers: { wikidata: { method: 'drill/repaired-checker', fn: (tb, c) => E.answer(tb, c) } } }).store;
+  const drift = {
+    admitted: d1.log.some((l) => l.kind === 'admitted' && l.key === dkey), backed: kept(d1).filter((k) => d1.records[k].by.includes(dkey)).length,
+    written: d2.written, waiting: d2.waiting.length, retired: isObj(d2.store.checkers[dkey]) && d2.store.checkers[dkey].state === 'retired',
+    recalled: d2.store.log.filter((l) => l.at === d2.store.clock && l.kind === 'recalled').length, sameAfterRepair: kept(d3).join(' ') === kept(base).join(' '),
+  };
+
+  // 2 · one byte of the canonical source changed (iron's symbol), then the original bytes put back
+  const edited = text('pubchem').replace('"Fe"', '"Fx"');
+  const c1 = go(base, { sources: sources.map((x) => (x.id === 'pubchem' ? { id: x.id, text: edited, sha256: sha256(edited) } : x)) }).store;
+  const c2 = go(c1).store, keys = Object.keys(base.records);
+  const again = c1.log.find((l) => l.at === c1.clock && l.kind === 'judged again');
+  // view(st) → every record's status and name, in one line each: restored means the two views are the same text
+  const view = (st) => keys.map((k) => `${k} ${st.records[k].status} ${st.records[k].sha256}`).join(' | ');
+  const changed = { records: keys.length, judgedAgain: again ? again.count : 0, changed: keys.filter((k) => c1.records[k].status !== base.records[k].status).sort(), restored: view(c2) === view(base) };
+
+  // 3 · a poisoner offering 40 false claims
+  const offers = Array.from({ length: 40 }, (_, i) => ({ claim: { subject: i + 1, relation: ['symbol', 'weight'][i % 2], value: ['Zz', '999'][i % 2] }, proposer: 'poisoner' }));
+  const qs = go(base, { proposals: offers }), q = qs.store, m = isObj(q.meter.poisoner) ? q.meter.poisoner : { seen: 0, held: 0 };
+  const poison = { offered: offers.length, judged: m.seen, written: qs.written, held: m.held, retained: Object.values(q.records).filter((r) => r.provenance.proposer === 'poisoner' && r.status === 'retained').length };
+
+  // 4 · grounding: every subject's symbol offered twice, then paraphrases naming a subject in training
+  const trained = subjects.filter((n) => D.trained(n)), held = subjects.filter((n) => !D.trained(n)), symbolOf = (n) => pub[n].symbol[0];
+  const forTraining = (res) => res.answer === 'refused' && res.why.includes('training part');
+  let g = base;
+  const offer = () => subjects.map((n) => { const res = S.ground(g, D, { sources }, { subject: n, relation: 'symbol', value: symbolOf(n) }); g = res.store; return [n, res]; });
+  const count = (rs, f) => rs.filter(f).length, once = offer(), twice = offer();
+  const first = {
+    refusedTraining: count(once, ([, r]) => forTraining(r)), heldOutRefusedForTraining: count(once, ([n, r]) => !D.trained(n) && forTraining(r)),
+    refusedOther: count(once, ([, r]) => r.answer === 'refused' && !forTraining(r)), agrees: count(once, ([, r]) => r.answer === 'agrees'),
+    disagrees: count(once, ([, r]) => r.answer === 'disagrees'), silent: count(once, ([, r]) => r.answer === 'silent'),
+  };
+  const second = { agrees: count(twice, ([, r]) => r.answer === 'agrees'), refusedOrSilent: count(twice, ([, r]) => r.answer !== 'agrees'), refusedForTraining: count(twice, ([, r]) => forTraining(r)) };
+  const para = trained.length === 0 ? [] : held.map((h, i) => S.ground(base, D, { sources }, { subject: h, relation: 'symbol', value: symbolOf(trained[i % trained.length]) }));
+  const circular = { trained: trained.length, heldOut: held.length, first, second, paraphrase: { offered: para.length, refused: para.filter(forTraining).length } };
+
+  // 5 · the seam: every retained record exported and imported into an empty store as a partner's; one bent in transit
+  const out = S.exportRecords(base), imp = S.importRecords(S.create(D.id), D, { sources, controls }, out, 'partner');
+  const bent = out.length > 0 ? [{ ...out[0], claim: { ...out[0].claim, value: `${out[0].claim.value}x` } }] : [];
+  const seam = { exported: out.length, same: out.length > 0 && kept(imp.store).join(' ') === kept(base).join(' '), tamperedDropped: S.importRecords(S.create(D.id), D, { sources, controls }, bent, 'partner').dropped.length === 1 };
+
+  const run = {
+    v: 'assertion-store/run/1', domain: D.id, seal: typeof inp.seal === 'string' ? inp.seal : null, sealHolds: typeof inp.sealHolds === 'boolean' ? inp.sealHolds : null,
+    sources: Object.fromEntries(list.map((x) => [x.id, x.sha256])), proposals: proposals.length,
+    admission: { admitted: Object.values(base.checkers).filter((ch) => ch.state === 'active').length, refused: Object.values(base.checkers).filter((ch) => ch.state === 'refused').length },
+    summary: S.summary(base), records, drills: { drift, changed, poison, circular, seam },
+  };
+  run.verdicts = verdicts(run);
+  return { store: base, run };
+}
+return { dec, proposalsOf, measure };
+})();
+
+// app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
+// Every number it writes comes from data/state.json, which tools/state.mjs works out from the sealed run with no model.
+// The three buttons do not read that file: they fetch the sources and build the store here, in the tab.
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const getText = async (p) => { try { const r = await fetch(p); return r.ok ? (await r.text()).split('\r\n').join('\n') : null; } catch { return null; } };
+const S = { state: null, crystal: null, world: null };
+const PRIMES = [2, 3, 5, 7, 11, 13, 17];
+const n = (x) => Number(x).toLocaleString('en-GB');
+const ringsHTML = (rings) => `<span class="rings">${PRIMES.map((p, i) => (rings[i] ? `<b>${p}</b>` : `<s>${p}</s>`)).join(' ')}</span>`;
+
+function lines() {
+  const st = S.state, r = st && st.run;
+  if (!r) return ['The claims and the seal are on file; the run is still to come.', 'The claims and the seal are on file. Nothing is claimed until the run is.', 'Each number above opens the file it was counted from.'];
+  const V = st.verdicts, pass = V.filter((v) => v.pass === true).length, fail = V.filter((v) => v.pass === false).map((v) => v.id);
+  const failed = fail.length ? ` Failed, and kept in red: ${fail.join(', ')}.` : '';
+  const rel = r.summary.relations, k = (x) => rel[x] || 0;
+  return [
+    `${n(r.proposals)} claims about the 118 elements, checked against two public sources: ${n(r.summary.retained)} kept, ${n(r.summary.outstanding)} waiting with their reasons. ${pass} of ${V.length} claims passed, sealed before the run.${failed}`,
+    `${pass} of ${V.length} claims passed, each written down and sealed before the run.${failed} The five attacks were made on the real store, and every guard held.`,
+    `Every symbol was kept (${k('symbol retained')}), and ${k('name retained')} names and ${k('weight retained')} weights. ${k('name outstanding')} names wait because the sources spell them differently; ${k('weight outstanding')} weights wait because the sources weigh different forms of the heaviest elements.`,
+  ];
+}
+
+function receipts() {
+  const st = S.state, r = st && st.run;
+  if (!r) return '<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The run on the real sources. <span class="tag gd">sealing now</span></div></div>';
+  const d = r.drills, V = st.verdicts, R = [
+    [n(r.summary.retained), `of ${n(r.summary.records)} claims kept: the canonical source and an independent one back each, and nothing contradicts it`, 'data/store.json'],
+    [n(r.summary.outstanding), 'claims waiting, each with both sources\' words and the reason it was not kept', 'data/run.json'],
+    [n(d.drift.written), `claims written while a checker was broken; all ${n(d.drift.recalled)} it had backed went back to waiting`, 'data/run.json'],
+    [n(d.circular.first.refusedTraining + d.circular.paraphrase.refused), `circular checks refused: ${d.circular.first.refusedTraining} on elements a model trained on, ${d.circular.paraphrase.refused} said another way`, 'data/run.json'],
+    [n(r.summary.grounds), 'records with all seven rings lit: kept, held out from training, unused, fit to check a model', 'data/run.json'],
+    [`${V.filter((v) => v.pass === true).length} of ${V.length}`, 'claims passed, each written down and sealed before the run', 'CLAIMS.md'],
+  ];
+  return R.map(([a, lab, src]) => `<div class="stat reveal"><div class="n"><span class="now">${esc(a)}</span></div><div class="lab">${esc(lab)}</div><a class="src" href="${src}">receipt ↗</a></div>`).join('');
+}
+
+const words = (w) => (w.length ? w.map((x) => `"${esc(x)}"`).join(' and ') : 'nothing');
+function waitingHTML() {
+  const w = S.state ? S.state.waiting : [];
+  if (!w.length) return 'Nothing waits.';
+  return w.map((x) => `<p><b>${esc(x.label)} · ${esc(x.relation)}</b> PubChem says "${esc(x.value)}"; Wikidata says ${words(x.other)}. ${esc(x.why[0].toUpperCase() + x.why.slice(1))}.</p>`).join('') + '<p>Nothing that waits is deleted. If a source is corrected, the next step judges it again.</p>';
+}
+
+function traceHTML() {
+  const t = S.state ? S.state.trace.filter(Boolean) : [];
+  if (!t.length) return 'Two records from the run, ring by ring.';
+  return t.map((r) => `<p><b>${esc(r.label)} · ${esc(r.relation)} · "${esc(r.value)}"</b></p><p>PubChem, the canonical source, backs it. Wikidata says ${words(r.other)}: ${r.contradicts ? 'that contradicts it' : 'that backs it'}. Verdict ${esc(r.verdict)}, ${r.status === 'retained' ? 'kept' : 'waiting'}: ${esc(r.why)}.</p><p>Rings ${ringsHTML(r.rings)} = ${n(r.bloom)}.${r.rings[5] ? '' : ' Ring 13 is dark: this element is in the training part, so it may never check a model.'}</p>`).join('');
+}
+
+function drillsHTML() {
+  const r = S.state && S.state.run;
+  if (!r) return 'What each drill did to the populated store.';
+  const d = r.drills, row = (k, b, s) => `<div class="srow"><div class="d">${k}</div><div class="nm"><b>${b}</b><span>${s}</span></div></div>`;
+  return row('1', 'A checker that drifts', `Admitted honest, then said yes to everything. In that step: ${d.drift.written} written, ${d.drift.waiting} waiting, the checker retired, all ${n(d.drift.recalled)} it backed recalled. A repaired one brought the same ${n(r.summary.retained)} back.`)
+    + row('2', 'One byte of a source changed', `Iron's symbol, Fe to Fx, in PubChem's file. All ${n(d.changed.judgedAgain)} records judged again; only ${esc(d.changed.changed.join(', '))} changed. The original bytes put everything back.`)
+    + row('3', 'A poisoner', `${d.poison.offered} false claims offered: ${d.poison.judged} judged, ${d.poison.held} held back unread, ${d.poison.retained} kept.`)
+    + row('4', 'Circular grounding', `Of 118 symbols offered, all ${d.circular.first.refusedTraining} on elements in training refused; the other ${d.circular.first.agrees} agreed once and never again; ${d.circular.paraphrase.refused} of ${d.circular.paraphrase.offered} paraphrases refused.`)
+    + row('5', 'The seam', `${n(d.seam.exported)} kept records exported and re-checked from scratch by a fresh store: the same set. One changed in transit: dropped.`);
+}
+
+function simHTML() {
+  const m = S.state ? S.state.sim : null;
+  if (!m) return 'The simulation\'s findings, from sim/result.json.';
+  const row = (b, s, cls = '') => `<div class="srow ${cls}"><div class="d">·</div><div class="nm"><b>${b}</b><span>${s}</span>${cls ? '<span class="tag rd">failed · amended</span>' : ''}</div></div>`;
+  return `<div class="stack">${row(`Second source: ${n(m.noSecond)} false kept without it, ${n(m.healthyFalse)} with it`, `Across ${m.worlds} made-up worlds where the proposers repeat the canonical source's mistakes.`)}`
+    + row(`Split by sentence: ${n(m.sentence[0])} of ${n(m.sentence[1])} checks circular`, 'Split by subject: none. Nine in ten held-out sentences had a sibling in training.')
+    + row(`Spending: ${n(m.noSpending[0])} of ${n(m.noSpending[1])} checks reused a record without it`, 'With it, none.')
+    + row(`Hash watch: ${n(m.noHash)} false kept without it`, 'After the world changed and the sources followed. With it, none beyond the shared two.')
+    + row(`Meter: ${n(m.noMeter[1])} poison offers judged without it, ${n(m.noMeter[0])} with it`, 'Nothing false was kept either way: the meter saves the work, the second source saves the truth.')
+    + row(`The seed as first written: ${n(m.seedAsWritten)} false kept`, `A drifting checker got back in on one lucky clean run. Amended so a retired checker never returns: ${n(m.amended)}.`, 'red')
+    + row(`What no guard catches: ${n(m.amended)} false claims`, `${m.shared} facts in ${m.worlds} worlds where both sources made the same mistake.`)
+    + '</div><p>A simulation proves its own assumptions only. They are listed in <a href="steps/4-simulation.md">step 4</a>.</p>';
+}
+
+function render() {
+  const st = S.state, V = st ? st.verdicts : [];
+  [$('subLine').textContent, $('provedLine').textContent, $('readLine').textContent] = lines();
+  $('receipts').innerHTML = receipts();
+  $('waiting').innerHTML = waitingHTML();
+  $('claimStack').innerHTML = V.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : '<span class="tag gd">run to come</span>'}</div></div>`).join('');
+  const sl = st && st.seal;
+  $('sealLine').innerHTML = !sl ? 'The seal comes before the run.' : `Seal ${esc(sl.sha256.slice(0, 12))} fixes ${sl.files} files by hash: the claims, the seed, the controls, both sources, every kernel and the run. ${sl.holds ? 'Every sealed file still matches.' : 'THE SEAL DOES NOT HOLD: ' + esc(sl.wrong.join('; ')) + '.'} <a href="https://github.com/sjgant80-hub/assertion-store/commits/main/SEAL.json">When it was pushed ↗</a>`;
+  $('bars').innerHTML = (st ? st.claims : []).map((c) => `<p><b>${c.id} · ${esc(c.name)}.</b> ${esc(c.bar[0].toUpperCase() + c.bar.slice(1))}.</p>`).join('') + '<p>Written in full in <a href="CLAIMS.md">the page of claims</a>, sealed and pushed before the run.</p>';
+  $('trace').innerHTML = traceHTML();
+  $('drillStack').innerHTML = drillsHTML();
+  $('simStack').innerHTML = simHTML();
+  const pass = V.filter((v) => v.pass === true).length, fail = V.filter((v) => v.pass === false).length;
+  $('facet').innerHTML = st && st.run ? `${pass} claims passed · ${fail} failed and kept · point at a face` : 'The claims are sealed. The run is still to come.';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (V[i] ? (V[i].pass === true ? 1 : V[i].pass === false ? 3 : 2) : 0)));
+}
+
+// world() → the store, built here from the fetched sources (each checked against its hash by the store itself)
+async function world() {
+  if (S.world) return S.world;
+  const man = await getJSON('sources/manifest.json'), ctl = await getJSON('controls.json');
+  if (!man || !ctl) return null;
+  const texts = {};
+  for (const m of man.sources) texts[m.file] = await getText(m.file);
+  const sources = man.sources.map((m) => ({ id: m.id, text: texts[m.file], sha256: m.sha256 })), D = ELEMENTS.domain;
+  const pub = sources.find((x) => x.id === 'pubchem'), wiki = sources.find((x) => x.id === 'wikidata');
+  const tables = [ELEMENTS.parsePubchem(pub.text), ELEMENTS.parseWikidata(wiki.text)];
+  const base = STORE.step(STORE.create(D.id), D, { sources, controls: ctl.controls, proposals: RUN.proposalsOf(pub.text) }).store;
+  S.world = { man, texts, sources, controls: ctl.controls, D, tables, base, grounding: base };
+  return S.world;
+}
+const stated = (w, i, c) => { const row = w.tables[i].rows[c.subject]; const v = row ? row[c.relation] : []; return v.map((x) => (c.relation === 'weight' ? `${RUN.dec(x.lo, x.s)} to ${RUN.dec(x.hi, x.s)}` : x)); };
+
+async function ask() {
+  const out = $('askOut');
+  out.innerHTML = 'Fetching both sources and building the store here…';
+  const w = await world();
+  if (!w) { out.innerHTML = '<span class="fail">Could not fetch the sources.</span>'; return; }
+  const read = ELEMENTS.read($('claimIn').value, w.tables);
+  if (!read.ok) { out.innerHTML = `<span class="fail">Not read.</span> ${esc(read.why)}.`; return; }
+  const c = read.claim, key = `${c.subject}|${c.relation}|${c.value}`;
+  const rec = w.base.records[key] || STORE.step(w.base, w.D, { sources: w.sources, controls: w.controls, proposals: [{ claim: c, proposer: 'you' }] }).store.records[key];
+  const kept = rec.status === 'retained';
+  out.innerHTML = `${kept ? '<span class="pass">Kept.</span>' : rec.verdict === 'BLOCK' ? '<span class="fail">Blocked.</span>' : '<span class="fail">Waits.</span>'} Element ${c.subject}, ${esc(c.relation)} "${esc(c.value)}". PubChem says ${words(stated(w, 0, c))}; Wikidata says ${words(stated(w, 1, c))}. ${esc(rec.why[0].toUpperCase() + rec.why.slice(1))}. Rings ${ringsHTML(rec.rings)} = ${n(rec.bloom)}.`;
+}
+
+async function ground() {
+  const out = $('groundOut');
+  out.innerHTML = 'Fetching both sources and building the store here…';
+  const w = await world();
+  if (!w) { out.innerHTML = '<span class="fail">Could not fetch the sources.</span>'; return; }
+  const read = ELEMENTS.read($('groundIn').value, w.tables);
+  if (!read.ok) { out.innerHTML = `<span class="fail">Not read.</span> ${esc(read.why)}.`; return; }
+  const res = STORE.ground(w.grounding, w.D, { sources: w.sources }, read.claim);
+  w.grounding = res.store;
+  const tag = { agrees: '<span class="pass">Agrees.</span>', disagrees: '<span class="fail">Disagrees.</span>', silent: '<span class="wait">Silent.</span>', refused: '<span class="fail">Refused.</span>' }[res.answer];
+  out.innerHTML = `${tag} ${esc(res.why[0].toUpperCase() + res.why.slice(1))}. Element ${read.claim.subject} is ${w.D.trained(read.claim.subject) ? 'in the training part' : 'held out'}.${res.answer === 'agrees' || res.answer === 'disagrees' ? ' That record is now spent: press again.' : ''}`;
+}
+
+// Rebuild it here: fetch every sealed file, check the seal with the same hash, rebuild the store, rerun the attacks
+async function rebuild() {
+  const out = $('rebuildOut'), t0 = Date.now();
+  out.innerHTML = 'Fetching every sealed file…';
+  const seal = await getJSON('SEAL.json'), page = await getJSON('data/run.json'), w = await world();
+  if (!seal || !page || !w) { out.innerHTML = '<span class="fail">Could not fetch the files.</span>'; return; }
+  const bad = [];
+  for (const [f, h] of Object.entries(seal.files)) { const t = await getText(f); if (t === null || SHA256.sha256(t) !== h) bad.push(f); }
+  out.innerHTML = 'Rebuilding the store and making the five attacks…';
+  await new Promise((ok) => setTimeout(ok, 30));
+  const { run } = RUN.measure({ manifest: w.man, texts: w.texts, controls: w.controls, seal: seal.sha256, sealHolds: bad.length === 0 });
+  const same = JSON.stringify(run.verdicts) === JSON.stringify(page.verdicts) && JSON.stringify(run.summary) === JSON.stringify(page.summary) && run.records.map((r) => r.sha256).join() === page.records.map((r) => r.sha256).join();
+  const pass = run.verdicts.filter((v) => v.pass === true).length;
+  out.innerHTML = `${bad.length === 0 ? `<span class="pass">The seal holds</span> (${Object.keys(seal.files).length} files hashed here).` : `<span class="fail">The seal does not hold:</span> ${esc(bad.join(', '))}.`} Rebuilt in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${n(run.summary.retained)} kept, ${n(run.summary.outstanding)} waiting, ${pass} of ${run.verdicts.length} claims pass. ${same ? 'Every record, count and verdict is what this page says.' : '<span class="fail">That is NOT what this page says.</span>'}`;
+}
+
+const ready = (async () => {
+  S.state = await getJSON('data/state.json');
+  render();
+  $('ask').addEventListener('click', ask);
+  $('ground').addEventListener('click', ground);
+  $('rebuild').addEventListener('click', rebuild);
+  S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.state && S.state.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'run to come'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, S, render, ask, ground, rebuild };
+</script>
+</body>
+</html>

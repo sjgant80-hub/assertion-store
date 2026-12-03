@@ -71,7 +71,8 @@ Across drift rates from 5% to 50% the amended seed held at 2 every time; the see
 **What the amendment costs.** When the only independent checker is retired, everything it vouched for goes back to
 outstanding, and the store retains nothing until a repaired checker is admitted (in the traced world: 79 retained,
 then 0 for eight steps, then 98). The store goes dark rather than vouch on one source. A store with two independent
-sources degrades less: the real build has two for the relation where it can.
+sources degrades less. (Corrected after step 5: this sentence first said the real build would have two where it
+could. It has one per relation; [step 5](5-the-answer.md) says why.)
 
 ## How the store grows
 

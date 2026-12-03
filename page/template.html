@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Assertion Store</title>
+<meta name="description" content="A store of checked claims: every source held by its hash, every claim checked by two independent sources, controls that test the checkers before every write, and nothing kept on one source's word. First domain: the 118 chemical elements.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+.wall text{font:500 13px var(--sans);fill:var(--ink)} .wall .sm{font-size:11.5px;fill:var(--soft)} .wall .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .wall .go{stroke:var(--cyan);stroke-width:1.6;fill:none} .wall .no{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 4} .wall .gd{stroke:var(--gold)}
+.glass input[type=text]{width:100%;font:500 15px var(--mono);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.rings{font:500 13px var(--mono);color:var(--soft)} .rings b{color:var(--cyan)} .rings s{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Kar · The Assertion Store</p>
+    <h1>Claims, checked twice. <em>Nothing kept on one source's word.</em></h1>
+    <p class="sub" id="subLine">The store is built from the sources on file.</p>
+    <div class="cta"><a class="btn primary" href="#result">See what it kept</a><a class="btn ghost" href="#glass">Try to fool it</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Point at a face of the crystal.</p>
+</header>
+
+<section class="pad" id="plain">
+  <div class="wrap">
+    <p class="kline reveal">In plain words</p>
+    <h2 class="claim reveal">A memory of checked facts, <b>that checks its own checkers.</b></h2>
+    <div class="acts">
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A store of claims. Each one says where it came from, the exact bytes it was checked against, how it was checked, and whether it is kept. A claim is kept only when two independent sources back it and none contradicts it.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p id="provedLine">The claims and the seal are on file.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>See what it kept and what waits. Then type a claim of your own under "Try to fool it": your browser checks it against the same two sources, with the same code.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The first domain: the 118 chemical elements</p>
+    <h2 class="claim reveal">Every symbol, name and weight. <b>Kept, or waiting with a reason.</b></h2>
+    <div class="stats" id="receipts">The receipts come from the run on file.</div>
+    <p class="reveal" id="readLine">Each number above opens the file it was counted from.</p>
+    <details class="honest reveal"><summary>The claims that wait, and why</summary><div class="in" id="waiting">Each claim the store would not keep is listed here with both sources' words.</div></details>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed and sealed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack">Each claim and its result is listed here.</div>
+    <p class="reveal" id="sealLine">The seal is on file.</p>
+    <details class="honest reveal"><summary>Each claim and its pass mark, word for word</summary><div class="in" id="bars">Each bar, as CLAIMS.md words it.</div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Two sources, a test for the testers, <b>and a count that never averages.</b></h2>
+    <div class="wall reveal"><svg viewBox="0 0 760 300" role="img" aria-label="A claim is checked against two sources held by their hashes. Before any write, both checkers answer twenty known claims; a checker that gets one wrong is retired and nothing is written. Then the answers are counted: kept only if the canonical source and an independent one back the claim and nothing contradicts it; otherwise it waits, with its reason.">
+      <rect class="bx" x="10" y="118" width="120" height="60" rx="8"/><text x="70" y="144" text-anchor="middle">A claim</text><text class="sm" x="70" y="162" text-anchor="middle">26 · symbol · Fe</text>
+      <rect class="bx" x="170" y="40" width="160" height="70" rx="8"/><text x="250" y="68" text-anchor="middle">PubChem</text><text class="sm" x="250" y="88" text-anchor="middle">canonical · by its hash</text>
+      <rect class="bx" x="170" y="186" width="160" height="70" rx="8"/><text x="250" y="214" text-anchor="middle">Wikidata</text><text class="sm" x="250" y="234" text-anchor="middle">independent · by its hash</text>
+      <rect class="bx gd" x="370" y="104" width="150" height="88" rx="8"/><text x="445" y="132" text-anchor="middle">The controls</text><text class="sm" x="445" y="152" text-anchor="middle">20 known answers</text><text class="sm" x="445" y="170" text-anchor="middle">one wrong: nothing written</text>
+      <rect class="bx" x="560" y="40" width="190" height="70" rx="8"/><text x="655" y="68" text-anchor="middle">Kept</text><text class="sm" x="655" y="88" text-anchor="middle">both back it, none says no</text>
+      <rect class="bx" x="560" y="186" width="190" height="70" rx="8"/><text x="655" y="214" text-anchor="middle">Waiting</text><text class="sm" x="655" y="234" text-anchor="middle">kept forever, with its reason</text>
+      <path class="go" d="M130 140 L170 80"/><path class="go" d="M130 156 L170 216"/><path class="go" d="M330 80 L370 130"/><path class="go" d="M330 216 L370 166"/><path class="go" d="M520 134 L560 80"/><path class="no" d="M520 162 L560 216"/>
+    </svg></div>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">2</div><div class="nm"><b>Sources intact</b><span>Every source it cites still has the hash it carries.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>The canonical source backs it</b><span>Re-read where it came from: a misquote stops here.</span></div></div>
+      <div class="srow"><div class="d">5</div><div class="nm"><b>An independent source backs it</b><span>Another publisher, another reader. One source alone keeps nothing.</span></div></div>
+      <div class="srow"><div class="d">7</div><div class="nm"><b>Nothing contradicts it</b><span>One solid "no" blocks it, however many say yes.</span></div></div>
+      <div class="srow"><div class="d">11</div><div class="nm"><b>The controls were clean</b><span>Every checker passed every known answer at the write.</span></div></div>
+      <div class="srow"><div class="d">13</div><div class="nm"><b>Outside the training part</b><span>No element it names was ever shown to a model, so grounding is not circular.</span></div></div>
+      <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
+    </div>
+    <p class="reveal">Seven rings, one per guard. A record's state is the product of the primes it lights: kept when it divides by 2310, fit to check a model at 510510.</p>
+    <details class="honest reveal"><summary>Two claims, followed through the real run</summary><div class="in" id="trace">Two records from the run, ring by ring.</div></details>
+    <details class="honest reveal"><summary>The five attacks, made on the real store</summary><div class="in" id="drillStack">What each drill did to the populated store.</div></details>
+    <details class="honest reveal"><summary>How it is built, piece by piece</summary><div class="in">
+      <p><b>The hash.</b> <a href="kernel/sha256.mjs">sha256.mjs</a>: SHA-256 in plain code, so your browser checks the same bytes CI does.</p>
+      <p><b>The domain.</b> <a href="kernel/elements.mjs">elements.mjs</a> reads both sources, compares symbols letter for letter, names in any case, and weights as the ranges their digits allow.</p>
+      <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
+      <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 357 planted bugs across the five kernels: every one must be caught.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad" id="steps">
+  <div class="wrap">
+    <p class="kline reveal">How it was made</p>
+    <h2 class="claim reveal">What it does, why, the seed, a simulation, <b>then the build.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">1</div><div class="nm"><b><a href="steps/1-what-it-does.md">What it does</a></b><span>Checked claims, six fields each, a guarded write.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b><a href="steps/2-why-we-need-it.md">Why we need it</a></b><span>Small models can only be checked on sums. This checks facts.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b><a href="steps/3-the-seed.md">The seed</a></b><span>Thirteen rules, each there because a named risk gets through without it.</span></div></div>
+      <div class="srow"><div class="d">4</div><div class="nm"><b><a href="steps/4-simulation.md">The simulation</a></b><span>A hundred made-up worlds, four attacks, each guard switched off in turn.</span></div></div>
+      <div class="srow"><div class="d">5</div><div class="nm"><b><a href="steps/5-the-answer.md">The answer</a></b><span>This store, sealed, run, and gated.</span></div></div>
+      <div class="srow gold"><div class="d">6</div><div class="nm"><b>Grounding the small models</b><span>Next, as a build of its own with its own claims and seal.</span><span class="tag gd">to come</span></div></div>
+    </div>
+    <details class="honest reveal"><summary>What the simulation found, and the rule it changed</summary><div class="in" id="simStack">The simulation's findings, from sim/result.json.</div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Try to fool it.</span></h2>
+    <p class="sub2 reveal">Your browser fetches both sources, checks their hashes, and builds the store itself. Nothing you type leaves this page.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Ask the store</h3><p class="hint">One sentence about one element: "the symbol of element 26 is Fe", "gold has an atomic weight of 196.97", "element 13 is named aluminium".</p>
+      <input type="text" id="claimIn" value="the name of element 13 is aluminium" aria-label="A claim about an element" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button id="ask" class="btn primary" type="button">Check it</button></div>
+      <p class="out" id="askOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Ground it, as a model would</h3><p class="hint">A model's answer is checked only against elements it never trained on, and each record is used once. Try an element twice, or one in the training part.</p>
+      <input type="text" id="groundIn" value="the symbol of element 26 is Fe" aria-label="A model's answer about an element" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button id="ground" class="btn primary" type="button">Ground it</button></div>
+      <p class="out" id="groundOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Rebuild it here</h3><p class="hint">Fetch every sealed file, check the seal, rebuild the store, rerun the five attacks and rule on the claims.</p>
+      <div class="row"><button id="rebuild" class="btn primary" type="button">Rebuild it</button></div>
+      <p class="out" id="rebuildOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. The last line rebuilds the store and checks it is this run, byte for byte.</p>
+      <pre>git clone https://github.com/sjgant80-hub/assertion-store
+cd assertion-store
+node --test
+node tools/seal.mjs --check
+node tools/populate.mjs --check</pre></div>
+    <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
+      <p><b>Two sources can share a mistake.</b> Both descend from the same naming and weighing body. An error made there reaches both, and the store would keep it. The simulation found exactly this: the only false claims no guard caught.</p>
+      <p><b>Kept means backed, not proven true.</b> A kept claim is one both sources state. For the 34 elements with no standard atomic weight, a kept weight means both sources picked the same isotope.</p>
+      <p><b>The attacks are ours.</b> They show the guards work on the real store against the failures we thought of, not against every failure.</p>
+      <p><b>One domain so far.</b> The rules are general; only the elements are checked here. A new domain needs its own sources, readers and controls.</p>
+      <p><b>No model is claimed to improve.</b> Grounding the small models is the next build, with its own sealed claims.</p>
+    </div></details>
+    <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in">
+      <p><b>Whoever runs the work.</b> Every fact a team relies on, checked against named sources, with a reason for every one it will not vouch for.</p>
+      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls.</p>
+      <p><b>The technology lead.</b> Five small kernels with no network code, each attacked by planted bugs on every push. Sources are pinned by hash; nothing leaves the machine.</p>
+      <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing is deleted. A checker that fails a known answer stops every write.</p>
+      <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
+      <p><b>The board.</b> An AI's answers are only as good as what checks them. This is the checker, with its limits on the page.</p>
+      <p><b>Rolling it out.</b> Pick a domain with public sources. Hash them. Write true and false controls. Propose claims; keep what two sources back; check your model against the held-out part.</p>
+      <p><b>Supply and support.</b> Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement. The code keeps running without us.</p>
+    </div></details>
+    <details class="honest reveal"><summary>Credits and sources</summary><div class="in">
+      <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
+      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used.</p>
+      <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
+      <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">The Assertion Store</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · support agreed per deployment, in each deployment's agreement<br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> Two sources, or it waits.<br><span>›</span> Kept, or waiting. Shown either way.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>
