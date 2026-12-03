@@ -19,7 +19,7 @@ function lines() {
   return [
     `${n(r.proposals)} claims about the 118 elements, checked against two public sources: ${n(r.summary.retained)} kept, ${n(r.summary.outstanding)} waiting with their reasons. ${pass} of ${V.length} claims passed, sealed before the run.${failed}`,
     `${pass} of ${V.length} claims passed, each written down and sealed before the run.${failed} The five attacks were made on the real store, and every guard held.`,
-    `Every symbol was kept (${k('symbol retained')}), and ${k('name retained')} names and ${k('weight retained')} weights. ${k('name outstanding')} names wait because the sources spell them differently; ${k('weight outstanding')} weights wait because the sources weigh different forms of the heaviest elements.`,
+    `Kept: all ${k('symbol retained')} symbols, ${k('name retained')} names, ${k('weight retained')} weights. ${k('name outstanding')} names wait: the sources spell them differently. ${k('weight outstanding')} weights wait: for technetium and seven superheavy elements, which have no standard atomic weight, the sources give different isotopes' masses.`,
   ];
 }
 
@@ -30,8 +30,8 @@ function receipts() {
     [n(r.summary.retained), `of ${n(r.summary.records)} claims kept: the canonical source and an independent one back each, and nothing contradicts it`, 'data/store.json'],
     [n(r.summary.outstanding), 'claims waiting, each with both sources\' words and the reason it was not kept', 'data/run.json'],
     [n(d.drift.written), `claims written while a checker was broken; all ${n(d.drift.recalled)} it had backed went back to waiting`, 'data/run.json'],
-    [n(d.circular.first.refusedTraining + d.circular.paraphrase.refused), `circular checks refused: ${d.circular.first.refusedTraining} on elements a model trained on, ${d.circular.paraphrase.refused} said another way`, 'data/run.json'],
-    [n(r.summary.grounds), 'records with all seven rings lit: kept, held out from training, unused, fit to check a model', 'data/run.json'],
+    [n(d.circular.first.refusedTraining + d.circular.paraphrase.refused), `attempts to check a model circularly, all refused: ${d.circular.first.refusedTraining} on elements in the training part, ${d.circular.paraphrase.refused} naming one in other words`, 'data/run.json'],
+    [n(r.summary.grounds), `of the ${n(r.summary.retained)} kept records are about the ${d.circular.heldOut} elements held out from training: the only ones fit to check a model, each once`, 'data/run.json'],
     [`${V.filter((v) => v.pass === true).length} of ${V.length}`, 'claims passed, each written down and sealed before the run', 'CLAIMS.md'],
   ];
   return R.map(([a, lab, src]) => `<div class="stat reveal"><div class="n"><span class="now">${esc(a)}</span></div><div class="lab">${esc(lab)}</div><a class="src" href="${src}">receipt ↗</a></div>`).join('');
@@ -55,10 +55,10 @@ function drillsHTML() {
   if (!r) return 'What each drill did to the populated store.';
   const d = r.drills, row = (k, b, s) => `<div class="srow"><div class="d">${k}</div><div class="nm"><b>${b}</b><span>${s}</span></div></div>`;
   return row('1', 'A checker that drifts', `Admitted honest, then said yes to everything. In that step: ${d.drift.written} written, ${d.drift.waiting} waiting, the checker retired, all ${n(d.drift.recalled)} it backed recalled. A repaired one brought the same ${n(r.summary.retained)} back.`)
-    + row('2', 'One byte of a source changed', `Iron's symbol, Fe to Fx, in PubChem's file. All ${n(d.changed.judgedAgain)} records judged again; only ${esc(d.changed.changed.join(', '))} changed. The original bytes put everything back.`)
+    + row('2', 'One byte of a source changed', `Iron's symbol, Fe to Fx, in PubChem's file. All ${n(d.changed.judgedAgain)} records judged again; only ${esc(d.changed.changed.map((k) => `(${k.split('|').join(', ')})`).join(', '))} changed. The original bytes put everything back.`)
     + row('3', 'A poisoner', `${d.poison.offered} false claims offered: ${d.poison.judged} judged, ${d.poison.held} held back unread, ${d.poison.retained} kept.`)
     + row('4', 'Circular grounding', `Of 118 symbols offered, all ${d.circular.first.refusedTraining} on elements in training refused; the other ${d.circular.first.agrees} agreed once and never again; ${d.circular.paraphrase.refused} of ${d.circular.paraphrase.offered} paraphrases refused.`)
-    + row('5', 'The seam', `${n(d.seam.exported)} kept records exported and re-checked from scratch by a fresh store: the same set. One changed in transit: dropped.`);
+    + row('5', 'The seam', `${n(d.seam.exported)} kept records exported and re-checked from scratch by a fresh store: the same set. One bent in transit was refused at the door and never stored.`);
 }
 
 function simHTML() {

@@ -81,7 +81,7 @@
       <div class="srow"><div class="d">13</div><div class="nm"><b>Outside the training part</b><span>No element it names was ever shown to a model, so grounding is not circular.</span></div></div>
       <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
     </div>
-    <p class="reveal">Seven rings, one per guard. A record's state is the product of the primes it lights: kept when it divides by 2310, fit to check a model at 510510.</p>
+    <p class="reveal">Seven rings, one per guard, each named by a prime. A record's state is the product of the primes it lights: the first five (2310) means kept; all seven (510510) means it may check a model.</p>
     <details class="honest reveal"><summary>Two claims, followed through the real run</summary><div class="in" id="trace">Two records from the run, ring by ring.</div></details>
     <details class="honest reveal"><summary>The five attacks, made on the real store</summary><div class="in" id="drillStack">What each drill did to the populated store.</div></details>
     <details class="honest reveal"><summary>How it is built, piece by piece</summary><div class="in">
@@ -140,9 +140,9 @@ node tools/populate.mjs --check</pre></div>
     </div></details>
     <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in">
       <p><b>Whoever runs the work.</b> Every fact a team relies on, checked against named sources, with a reason for every one it will not vouch for.</p>
-      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls.</p>
+      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. No saving figure is claimed: no deployment has been measured yet.</p>
       <p><b>The technology lead.</b> Five small kernels with no network code, each attacked by planted bugs on every push. Sources are pinned by hash; nothing leaves the machine.</p>
-      <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing is deleted. A checker that fails a known answer stops every write.</p>
+      <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing kept or waiting is ever deleted; a record that arrives bent is refused at the door, never stored. A checker that fails a known answer stops every write.</p>
       <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
       <p><b>The board.</b> An AI's answers are only as good as what checks them. This is the checker, with its limits on the page.</p>
       <p><b>Rolling it out.</b> Pick a domain with public sources. Hash them. Write true and false controls. Propose claims; keep what two sources back; check your model against the held-out part.</p>
