@@ -14,6 +14,8 @@ Sources (snapshots in sources/, hashes in sources/manifest.json)
 - PubChem periodic table, National Center for Biotechnology Information, U.S. National Library of Medicine.
   NCBI places no restrictions on the use or distribution of the data in its databases; cite PubChem.
 - Wikidata, Wikimedia Foundation. Structured data released under CC0 1.0.
+- U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics: the median hourly wage for compliance
+  officers used in the page's cost case (costs/, hashed in costs/manifest.json). BLS data are in the public domain.
 
 Fonts (vendor/fonts/): Fraunces, Hanken Grotesk and JetBrains Mono, each under the SIL Open Font License 1.1
 (licence files beside them). The house kit (vendor/house/) is vendored from the estate's genesis-seed repository.

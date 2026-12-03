@@ -198,7 +198,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
   <div class="wrap">
     <p class="kline reveal">The first domain: the 118 chemical elements</p>
     <h2 class="claim reveal">Every symbol, name and weight. <b>Kept, or waiting with a reason.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">344</span></div><div class="lab">of 354 claims kept: the canonical source and an independent one back each, and nothing contradicts it</div><a class="src" href="data/store.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">10</span></div><div class="lab">claims waiting, each with both sources&#39; words and the reason it was not kept</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0</span></div><div class="lab">claims written while a checker was broken; all 344 it had backed went back to waiting</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">118</span></div><div class="lab">attempts to check a model circularly, all refused: 68 on elements in the training part, 50 naming one in other words</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">145</span></div><div class="lab">of the 344 kept records are about the 50 elements held out from training: the only ones fit to check a model, each once</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">11 of 11</span></div><div class="lab">claims passed, each written down and sealed before the run</div><a class="src" href="CLAIMS.md">receipt ↗</a></div></div>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">344</span></div><div class="lab">of 354 claims kept: the canonical source and an independent one back each, and nothing contradicts it</div><a class="src" href="data/store.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">10</span></div><div class="lab">claims waiting, each with both sources&#39; words and the reason it was not kept</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0</span></div><div class="lab">claims written while a checker was broken; all 344 it had backed went back to waiting</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">118</span></div><div class="lab">attempts to check a model circularly, all refused: 68 on elements in the training part, 50 naming one in other words</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">145</span></div><div class="lab">of the 344 kept records are about the 50 elements held out from training: the only ones fit to check a model, each once</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">11 of 11</span></div><div class="lab">claims passed, each written down and sealed before the run</div><a class="src" href="CLAIMS.md">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">6 h 14 min</span></div><div class="lab">of a compliance officer&#39;s checking to fill this table by hand (748 look-ups, 30 s each, assumed): $241.92 at the BLS median wage. The store takes about a second</div><a class="src" href="costs/manifest.json">receipt ↗</a></div></div>
     <p class="reveal" id="readLine">Kept: all 118 symbols, 116 names, 110 weights. 2 names wait: the sources spell them differently. 8 weights wait: for technetium and seven superheavy elements, which have no standard atomic weight, the sources give different isotopes' masses.</p>
     <details class="honest reveal"><summary>The claims that wait, and why</summary><div class="in" id="waiting"><p><b>13 Al (Aluminum) · name</b> PubChem says "Aluminum"; Wikidata says "aluminium". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>43 Tc (Technetium) · weight</b> PubChem says "96.90636"; Wikidata says "97.9065 to 97.9075". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>55 Cs (Cesium) · name</b> PubChem says "Cesium"; Wikidata says "caesium". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>106 Sg (Seaborgium) · weight</b> PubChem says "269.128"; Wikidata says "267.12406 to 267.12466". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>108 Hs (Hassium) · weight</b> PubChem says "269.1336"; Wikidata says "271.13685 to 271.13749". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>109 Mt (Meitnerium) · weight</b> PubChem says "277.154"; Wikidata says "278.15563 to 278.15699". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>110 Ds (Darmstadtium) · weight</b> PubChem says "282.166"; Wikidata says "281.16392 to 281.16510". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>112 Cn (Copernicium) · weight</b> PubChem says "286.179"; Wikidata says "285.17652 to 285.17772". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>114 Fl (Flerovium) · weight</b> PubChem says "290.192"; Wikidata says "289.1905 to 289.1915". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>118 Og (Oganesson) · weight</b> PubChem says "295.216"; Wikidata says "294.21321 to 294.21463". The sources disagree: one contradiction blocks retention, however much supports it.</p><p>Nothing that waits is deleted. If a source is corrected, the next step judges it again.</p></div></details>
   </div>
@@ -244,7 +244,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <p><b>The domain.</b> <a href="kernel/elements.mjs">elements.mjs</a> reads both sources, compares symbols letter for letter, names in any case, and weights as the ranges their digits allow.</p>
       <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
       <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
-      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 357 planted bugs across the five kernels: every one must be caught.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 372 planted bugs across the six kernels: every one must be caught.</p>
     </div></details>
   </div>
 </section>
@@ -280,6 +280,10 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
     <div class="glass reveal" style="text-align:left"><h3>Rebuild it here</h3><p class="hint">Fetch every sealed file, check the seal, rebuild the store, rerun the five attacks and rule on the claims.</p>
       <div class="row"><button id="rebuild" class="btn primary" type="button">Rebuild it</button></div>
       <p class="out" id="rebuildOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>What it would cost a person</h3><p class="hint">The look-ups are counted from the run; the wage is the BLS median for compliance officers. The seconds per look-up are yours to set.</p>
+      <input type="text" id="secs" value="30" inputmode="numeric" aria-label="Seconds a person takes per look-up" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button id="costBtn" class="btn primary" type="button">Work it out</button></div>
+      <p class="out" id="costOut" aria-live="polite">Press the button.</p></div>
     <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. The last line rebuilds the store and checks it is this run, byte for byte.</p>
       <pre>git clone https://github.com/sjgant80-hub/assertion-store
 cd assertion-store
@@ -295,7 +299,7 @@ node tools/populate.mjs --check</pre></div>
     </div></details>
     <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in">
       <p><b>Whoever runs the work.</b> Every fact a team relies on, checked against named sources, with a reason for every one it will not vouch for.</p>
-      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. No saving figure is claimed: no deployment has been measured yet.</p>
+      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. What a person would spend on the same checks is worked out on this page from the run and a published wage; no deployment's own saving has been measured yet.</p>
       <p><b>The technology lead.</b> Five small kernels with no network code, each attacked by planted bugs on every push. Sources are pinned by hash; nothing leaves the machine.</p>
       <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing kept or waiting is ever deleted; a record that arrives bent is refused at the door, never stored. A checker that fails a known answer stops every write.</p>
       <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
@@ -307,6 +311,7 @@ node tools/populate.mjs --check</pre></div>
       <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
       <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used.</p>
       <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
+      <p><b>The wage</b> is the U.S. Bureau of Labor Statistics median hourly wage for compliance officers (<a href="costs/manifest.json">OEWS, 2025</a>), held by its hash like the sources.</p>
       <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>
     </div></details>
   </div>
@@ -1280,6 +1285,44 @@ function measure(input) {
 return { dec, proposalsOf, measure };
 })();
 
+// kernel/cost.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const COST = (() => {
+// cost.mjs — what a person would spend doing the store's checks by hand: the look-ups counted from the sealed run,
+// a published wage, and one assumption, said as one (how many seconds a person takes to look one claim up in one
+// source and compare it). Added after the run; not one of the sealed claims. No price of ours is anywhere here.
+//   wageOf(text)                 → the median hourly wage in a BLS API reply: { cents, year, series }, or null
+//   lookups({ claims, sources, controls, rejudged }) → { fill, update }: look-ups for one fill of the table, and for
+//                                  one source changing (every record re-checked against it, then the controls again)
+//   cost(counts, wage, seconds)  → { seconds, fill: { lookups, minutes, cents }, update: { ... } }, or null
+// Whole numbers throughout (cents, seconds), so no rounding drifts. Pure and total: garbage gives null, never a throw.
+const ASSUMED_SECONDS = 30;
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const whole = (x) => Number.isInteger(x) && x >= 0;
+
+function wageOf(text) {
+  try {
+    const s = JSON.parse(text).Results.series[0], d = s.data.find((x) => x.latest === 'true') || s.data[0];
+    const m = String(d.value).match(/^(\d+)\.(\d\d)$/);
+    return m ? { cents: Number(m[1]) * 100 + Number(m[2]), year: String(d.year), series: String(s.seriesID) } : null;
+  } catch { return null; }
+}
+
+function lookups(c) {
+  if (!isObj(c) || ![c.claims, c.sources, c.controls, c.rejudged].every(whole)) return null;
+  const controls = c.controls * c.sources;
+  return { fill: c.claims * c.sources + controls, update: c.rejudged + controls };
+}
+
+// one(n, wage, seconds) → n look-ups at so many seconds each: minutes (rounded to the nearest), and cents at the wage
+const one = (n, wage, seconds) => ({ lookups: n, minutes: Math.round((n * seconds) / 60), cents: Math.round((n * seconds * wage.cents) / 3600) });
+function cost(counts, wage, seconds) {
+  const L = lookups(counts);
+  if (L === null || !isObj(wage) || !whole(wage.cents) || !Number.isInteger(seconds) || seconds < 1) return null;
+  return { seconds, fill: one(L.fill, wage, seconds), update: one(L.update, wage, seconds) };
+}
+return { ASSUMED_SECONDS, wageOf, lookups, cost };
+})();
+
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
 // Every number it writes comes from data/state.json, which tools/state.mjs works out from the sealed run with no model.
 // The three buttons do not read that file: they fetch the sources and build the store here, in the tab.
@@ -1316,9 +1359,13 @@ function receipts() {
     [n(r.summary.grounds), `of the ${n(r.summary.retained)} kept records are about the ${d.circular.heldOut} elements held out from training: the only ones fit to check a model, each once`, 'data/run.json'],
     [`${V.filter((v) => v.pass === true).length} of ${V.length}`, 'claims passed, each written down and sealed before the run', 'CLAIMS.md'],
   ];
+  const c = st.cost;
+  if (c && c.at) R.push([hm(c.at.fill.minutes), `of a compliance officer's checking to fill this table by hand (${c.at.fill.lookups} look-ups, ${c.seconds} s each, assumed): ${usd(c.at.fill.cents)} at the BLS median wage. The store takes about a second`, 'costs/manifest.json']);
   return R.map(([a, lab, src]) => `<div class="stat reveal"><div class="n"><span class="now">${esc(a)}</span></div><div class="lab">${esc(lab)}</div><a class="src" href="${src}">receipt ↗</a></div>`).join('');
 }
 
+const hm = (m) => `${Math.floor(m / 60)} h ${m % 60} min`;
+const usd = (cents) => `$${Math.floor(cents / 100).toLocaleString('en-GB')}.${String(cents % 100).padStart(2, '0')}`;
 const words = (w) => (w.length ? w.map((x) => `"${esc(x)}"`).join(' and ') : 'nothing');
 function waitingHTML() {
   const w = S.state ? S.state.waiting : [];
@@ -1416,6 +1463,15 @@ async function ground() {
   out.innerHTML = `${tag} ${esc(res.why[0].toUpperCase() + res.why.slice(1))}. Element ${read.claim.subject} is ${w.D.trained(read.claim.subject) ? 'in the training part' : 'held out'}.${res.answer === 'agrees' || res.answer === 'disagrees' ? ' That record is now spent: press again.' : ''}`;
 }
 
+// What a person would spend: the run's look-ups, the published wage, and your seconds per look-up
+function priceIt() {
+  const c = S.state && S.state.cost, out = $('costOut'), s = Number($('secs').value);
+  if (!c) { out.innerHTML = 'There is no run on file to count.'; return; }
+  const r = COST.cost(c.counts, c.wage, Number.isInteger(s) ? s : NaN);
+  if (!r) { out.innerHTML = '<span class="fail">Give a whole number of seconds, 1 or more.</span>'; return; }
+  out.innerHTML = `At ${r.seconds} s a look-up and ${usd(c.wage.cents)} an hour (BLS median for compliance officers, ${esc(c.wage.year)}): filling this table by hand is ${r.fill.lookups} look-ups, ${hm(r.fill.minutes)}, ${usd(r.fill.cents)}. Each time one source changes: ${r.update.lookups} look-ups, ${hm(r.update.minutes)}, ${usd(r.update.cents)}. The store does either in about a second, and writes down every one.`;
+}
+
 // Rebuild it here: fetch every sealed file, check the seal with the same hash, rebuild the store, rerun the attacks
 async function rebuild() {
   const out = $('rebuildOut'), t0 = Date.now();
@@ -1438,11 +1494,12 @@ const ready = (async () => {
   $('ask').addEventListener('click', ask);
   $('ground').addEventListener('click', ground);
   $('rebuild').addEventListener('click', rebuild);
+  $('costBtn').addEventListener('click', priceIt);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.state && S.state.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'run to come'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, render, ask, ground, rebuild };
+window.__build = { ready, S, render, ask, ground, rebuild, priceIt };
 </script>
 </body>
 </html>

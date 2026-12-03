@@ -1,0 +1,16 @@
+{
+ "v": "assertion-store/costs/1",
+ "sources": [
+  {
+   "id": "bls-oews",
+   "file": "costs/bls-oews-compliance-officers.json",
+   "publisher": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (public API v1)",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUN000000000000013104108",
+   "series": "OEUN000000000000013104108: national, all industries, compliance officers (13-1041), median hourly wage",
+   "fetched": "2026-12-03T01:39:02.913Z",
+   "bytes": 374,
+   "sha256": "4ce009a0f5f6a240fceb6fa26a54ccf804b6cc14952713bd0af76f9af520cbc6",
+   "terms": "BLS data are in the public domain; cite the Bureau of Labor Statistics."
+  }
+ ]
+}

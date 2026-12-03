@@ -393,6 +393,33 @@
    ]
   }
  ],
+ "cost": {
+  "counts": {
+   "claims": 354,
+   "sources": 2,
+   "controls": 20,
+   "rejudged": 354
+  },
+  "wage": {
+   "cents": 3881,
+   "year": "2025",
+   "series": "OEUN000000000000013104108"
+  },
+  "seconds": 30,
+  "at": {
+   "seconds": 30,
+   "fill": {
+    "lookups": 748,
+    "minutes": 374,
+    "cents": 24192
+   },
+   "update": {
+    "lookups": 394,
+    "minutes": 197,
+    "cents": 12743
+   }
+  }
+ },
  "sim": {
   "worlds": 100,
   "healthyFalse": 2,

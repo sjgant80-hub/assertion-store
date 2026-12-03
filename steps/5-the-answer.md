@@ -7,7 +7,7 @@ and the seal pushed (commit `ea4e631`, seal `353954ebd251`), then the run (commi
 
 ## What was built
 
-Five pure kernels, each attacked by the pinned mutation gate (witness v0.7) until every planted bug was caught, with
+Six pure kernels, each attacked by the pinned mutation gate (witness v0.7) until every planted bug was caught, with
 nothing excused:
 
 | kernel | what it does | planted bugs caught |
@@ -17,6 +17,7 @@ nothing excused:
 | `kernel/store.mjs` | the seed's thirteen rules (G8 and G10 as amended by step 4): step, judge, ground, export, import | 108 of 108 |
 | `kernel/claims.mjs` | rules on each claim of `CLAIMS.md` from what the run measured | 102 of 102 |
 | `kernel/run.mjs` | the run: builds the store from the sources and makes the five attacks | 57 of 57 |
+| `kernel/cost.mjs` | what a person would spend on the same checks (added after the run; not a sealed claim) | 15 of 15 |
 
 Two survivors on the way were equivalent as first written (a boundary the modulus had already ruled out, a swap no
 measured number could see). Each was reshaped so that every mutant can be caught, rather than excused.
@@ -57,6 +58,16 @@ The claims were written and sealed before the run; all eleven passed.
   transit is dropped.
 - **145 records light all seven rings:** kept, held out from training, unused. Those are the ones that may check a
   model's answer.
+
+## What the checks would cost a person
+
+Added after the run, and not one of the sealed claims. The run's own counts give the work: 748 look-ups to fill this
+table (354 claims in two sources, plus the 20 controls in each), and 394 each time one source changes (every record
+re-checked against it, then the controls). The wage is the U.S. Bureau of Labor Statistics median hourly wage for
+compliance officers, $38.81 (OEWS, 2025), snapshotted and hashed in `costs/`. The one assumption, said as one: 30
+seconds for a person to look up one claim in one source. At that, filling the table by hand is 6 h 14 min ($241.92),
+and each source update 3 h 17 min ($127.43). The page lets a visitor set their own seconds. No deployment's own saving
+has been measured.
 
 ## What it does not show
 

@@ -89,7 +89,7 @@
       <p><b>The domain.</b> <a href="kernel/elements.mjs">elements.mjs</a> reads both sources, compares symbols letter for letter, names in any case, and weights as the ranges their digits allow.</p>
       <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
       <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
-      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 357 planted bugs across the five kernels: every one must be caught.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 372 planted bugs across the six kernels: every one must be caught.</p>
     </div></details>
   </div>
 </section>
@@ -125,6 +125,10 @@
     <div class="glass reveal" style="text-align:left"><h3>Rebuild it here</h3><p class="hint">Fetch every sealed file, check the seal, rebuild the store, rerun the five attacks and rule on the claims.</p>
       <div class="row"><button id="rebuild" class="btn primary" type="button">Rebuild it</button></div>
       <p class="out" id="rebuildOut" aria-live="polite">Press the button.</p></div>
+    <div class="glass reveal" style="text-align:left"><h3>What it would cost a person</h3><p class="hint">The look-ups are counted from the run; the wage is the BLS median for compliance officers. The seconds per look-up are yours to set.</p>
+      <input type="text" id="secs" value="30" inputmode="numeric" aria-label="Seconds a person takes per look-up" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button id="costBtn" class="btn primary" type="button">Work it out</button></div>
+      <p class="out" id="costOut" aria-live="polite">Press the button.</p></div>
     <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. The last line rebuilds the store and checks it is this run, byte for byte.</p>
       <pre>git clone https://github.com/sjgant80-hub/assertion-store
 cd assertion-store
@@ -140,7 +144,7 @@ node tools/populate.mjs --check</pre></div>
     </div></details>
     <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in">
       <p><b>Whoever runs the work.</b> Every fact a team relies on, checked against named sources, with a reason for every one it will not vouch for.</p>
-      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. No saving figure is claimed: no deployment has been measured yet.</p>
+      <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. What a person would spend on the same checks is worked out on this page from the run and a published wage; no deployment's own saving has been measured yet.</p>
       <p><b>The technology lead.</b> Five small kernels with no network code, each attacked by planted bugs on every push. Sources are pinned by hash; nothing leaves the machine.</p>
       <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing kept or waiting is ever deleted; a record that arrives bent is refused at the door, never stored. A checker that fails a known answer stops every write.</p>
       <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
@@ -152,6 +156,7 @@ node tools/populate.mjs --check</pre></div>
       <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
       <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used.</p>
       <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
+      <p><b>The wage</b> is the U.S. Bureau of Labor Statistics median hourly wage for compliance officers (<a href="costs/manifest.json">OEWS, 2025</a>), held by its hash like the sources.</p>
       <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>
     </div></details>
   </div>

@@ -34,9 +34,13 @@ function receipts() {
     [n(r.summary.grounds), `of the ${n(r.summary.retained)} kept records are about the ${d.circular.heldOut} elements held out from training: the only ones fit to check a model, each once`, 'data/run.json'],
     [`${V.filter((v) => v.pass === true).length} of ${V.length}`, 'claims passed, each written down and sealed before the run', 'CLAIMS.md'],
   ];
+  const c = st.cost;
+  if (c && c.at) R.push([hm(c.at.fill.minutes), `of a compliance officer's checking to fill this table by hand (${c.at.fill.lookups} look-ups, ${c.seconds} s each, assumed): ${usd(c.at.fill.cents)} at the BLS median wage. The store takes about a second`, 'costs/manifest.json']);
   return R.map(([a, lab, src]) => `<div class="stat reveal"><div class="n"><span class="now">${esc(a)}</span></div><div class="lab">${esc(lab)}</div><a class="src" href="${src}">receipt ↗</a></div>`).join('');
 }
 
+const hm = (m) => `${Math.floor(m / 60)} h ${m % 60} min`;
+const usd = (cents) => `$${Math.floor(cents / 100).toLocaleString('en-GB')}.${String(cents % 100).padStart(2, '0')}`;
 const words = (w) => (w.length ? w.map((x) => `"${esc(x)}"`).join(' and ') : 'nothing');
 function waitingHTML() {
   const w = S.state ? S.state.waiting : [];
@@ -134,6 +138,15 @@ async function ground() {
   out.innerHTML = `${tag} ${esc(res.why[0].toUpperCase() + res.why.slice(1))}. Element ${read.claim.subject} is ${w.D.trained(read.claim.subject) ? 'in the training part' : 'held out'}.${res.answer === 'agrees' || res.answer === 'disagrees' ? ' That record is now spent: press again.' : ''}`;
 }
 
+// What a person would spend: the run's look-ups, the published wage, and your seconds per look-up
+function priceIt() {
+  const c = S.state && S.state.cost, out = $('costOut'), s = Number($('secs').value);
+  if (!c) { out.innerHTML = 'There is no run on file to count.'; return; }
+  const r = COST.cost(c.counts, c.wage, Number.isInteger(s) ? s : NaN);
+  if (!r) { out.innerHTML = '<span class="fail">Give a whole number of seconds, 1 or more.</span>'; return; }
+  out.innerHTML = `At ${r.seconds} s a look-up and ${usd(c.wage.cents)} an hour (BLS median for compliance officers, ${esc(c.wage.year)}): filling this table by hand is ${r.fill.lookups} look-ups, ${hm(r.fill.minutes)}, ${usd(r.fill.cents)}. Each time one source changes: ${r.update.lookups} look-ups, ${hm(r.update.minutes)}, ${usd(r.update.cents)}. The store does either in about a second, and writes down every one.`;
+}
+
 // Rebuild it here: fetch every sealed file, check the seal with the same hash, rebuild the store, rerun the attacks
 async function rebuild() {
   const out = $('rebuildOut'), t0 = Date.now();
@@ -156,8 +169,9 @@ const ready = (async () => {
   $('ask').addEventListener('click', ask);
   $('ground').addEventListener('click', ground);
   $('rebuild').addEventListener('click', rebuild);
+  $('costBtn').addEventListener('click', priceIt);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.state && S.state.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'run to come'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, render, ask, ground, rebuild };
+window.__build = { ready, S, render, ask, ground, rebuild, priceIt };

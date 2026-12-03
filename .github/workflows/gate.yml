@@ -18,6 +18,6 @@ jobs:
       - name: witness v0.7 — try to break the tests (pinned, no baseline, nothing excused)
         run: |
           git clone --depth 1 --branch v0.7 https://github.com/sjgant80-hub/witness.git /tmp/witness
-          for k in sha256 elements store claims run; do
+          for k in sha256 elements store claims run cost; do
             node /tmp/witness/witness.mjs mutate kernel/$k.mjs --cap 400 --timeout 120000 --test node --test test/$k.test.mjs || exit 1
           done

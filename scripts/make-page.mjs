@@ -17,7 +17,7 @@ export const KERNELS = [
   // the house kit (the crystal and the motion), as vendored
   ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'],
   // the store's own gated kernels, in the order they import each other
-  ['SHA256', 'kernel/sha256.mjs'], ['ELEMENTS', 'kernel/elements.mjs'], ['STORE', 'kernel/store.mjs'], ['JUDGE', 'kernel/claims.mjs'], ['RUN', 'kernel/run.mjs'],
+  ['SHA256', 'kernel/sha256.mjs'], ['ELEMENTS', 'kernel/elements.mjs'], ['STORE', 'kernel/store.mjs'], ['JUDGE', 'kernel/claims.mjs'], ['RUN', 'kernel/run.mjs'], ['COST', 'kernel/cost.mjs'],
 ];
 const ALIAS = {};
 // what bake() writes into the page: these ids, and every data-bind

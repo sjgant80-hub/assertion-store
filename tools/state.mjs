@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { CLAIMS, verdicts } from '../kernel/claims.mjs';
 import { ringsOf } from '../kernel/store.mjs';
+import { wageOf, cost, ASSUMED_SECONDS } from '../kernel/cost.mjs';
 import { check as sealCheck } from './seal.mjs';
 
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -15,12 +16,15 @@ export function state(root = '.') {
   const recs = run ? run.records : [], find = (n, rel) => recs.find((r) => r.subject === n && r.relation === rel) || null;
   const label = (n) => { const s = find(n, 'symbol'), m = find(n, 'name'); return `${n} ${s ? s.value : ''}${m ? ` (${m.value})` : ''}`; };
   const trace = (n, rel) => { const r = find(n, rel); return r ? { ...r, label: label(n), rings: ringsOf(r.bloom) } : null; };
+  const wage = wageOf(readFileSync(join(root, 'costs', 'bls-oews-compliance-officers.json'), 'utf8'));
+  const counts = run ? { claims: run.proposals, sources: Object.keys(run.sources).length, controls: json(join(root, 'controls.json')).controls.length, rejudged: run.drills.changed.judgedAgain } : null;
   return {
     v: 'assertion-store/state/1', claims: CLAIMS, verdicts: run ? run.verdicts : verdicts(null),
     seal: seal ? { sha256: seal.sha256, files: Object.keys(seal.files).length, holds: wrong.length === 0, wrong } : null,
     run: run ? { proposals: run.proposals, admission: run.admission, summary: run.summary, sources: run.sources, drills: run.drills, seal: run.seal, sealHolds: run.sealHolds } : null,
     waiting: recs.filter((r) => r.status !== 'retained').map((r) => ({ label: label(r.subject), relation: r.relation, value: r.value, other: r.other, verdict: r.verdict, why: r.why })),
     trace: run ? [trace(26, 'symbol'), trace(13, 'name')] : [],
+    cost: counts && wage ? { counts, wage, seconds: ASSUMED_SECONDS, at: cost(counts, wage, ASSUMED_SECONDS) } : null,
     sim: {
       worlds: sim.seeds, healthyFalse: T.healthy.all.falseRetained, noSecond: T.healthy['no second source'].falseRetained, trueWaiting: T.healthy.all.trueOutstanding,
       sentence: [T.circular['split by sentence'].circular, T.circular['split by sentence'].groundings], noSpending: [T.circular['no spending'].reused, T.circular['no spending'].groundings],
