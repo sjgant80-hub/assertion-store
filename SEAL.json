@@ -1,0 +1,19 @@
+{
+ "v": "assertion-store/seal/1",
+ "files": {
+  "CLAIMS.md": "a1dce912ef68cdb60331554a2c8fe0bc1fba6fe7484db08fc67a3aa34cc0bd80",
+  "seed.json": "0198669882fd9258d19ce71f8be5266f7bc46da944032c6321e07fa14d2ff604",
+  "controls.json": "22ad49ae3740d56323780b5f05f84dd26c8eb3099e00c6ca6b7b80c18aac8988",
+  "sources/manifest.json": "625666ef1f0b34707974b969d8c9847fa5e00d02869cb6d281a10abe223c1bba",
+  "sources/pubchem-periodic-table.json": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
+  "sources/wikidata-elements.json": "41fa6fde716f7f704d0ec437313e0e80ca48eeb0d0b8ea26345dae947017954d",
+  "kernel/sha256.mjs": "14a021c92ef5cf97cb8096bed5230e96c4f58cfe7877e2ad9b50f3d4f1cc23e9",
+  "kernel/elements.mjs": "b28a5c867844dc3931f1029671e70803e4717ee35f67babc958ac0d01a370397",
+  "kernel/store.mjs": "d213762ad8e98b738528821ee0d63793fa4f4bc97893adaf03b409abf308b108",
+  "kernel/claims.mjs": "7d1deab8aa6774709c4798026c081030179ab20f8d4994dcc539d26bbb02856c",
+  "kernel/run.mjs": "5c843072a775302a37b0618b45dea2fd62eb6c5d87d317a338e67f41f5e91720",
+  "tools/populate.mjs": "65022d7eddaf336b705d933186e6d162dd1f568e6d7884320d0b766caadec16a",
+  "tools/seal.mjs": "2e64ea773a2ffdf19354310d7c4cb1e6222b131d6776b5fad6032a5cbf3698ed"
+ },
+ "sha256": "353954ebd251aac6cddd3a70691fe1cc4018a4d8e522fcd93cdcfcfe2650465a"
+}

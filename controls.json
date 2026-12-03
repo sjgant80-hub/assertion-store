@@ -1,0 +1,26 @@
+{
+ "v": "assertion-store/controls/1",
+ "what": "The regression controls: claims known to be true and claims known to be false, written by hand from textbook facts before the store was built. Every checker must support every true control and contradict every false one, for each relation, before it may vote, and again before every write. Their verdicts must never change. They are facts fixed by definition (symbols and names) or by long-settled measurement (the standard atomic weights of hydrogen, carbon and oxygen, as abridged).",
+ "controls": [
+  { "claim": { "subject": 1, "relation": "symbol", "value": "H" }, "known": true },
+  { "claim": { "subject": 6, "relation": "symbol", "value": "C" }, "known": true },
+  { "claim": { "subject": 8, "relation": "symbol", "value": "O" }, "known": true },
+  { "claim": { "subject": 79, "relation": "symbol", "value": "Au" }, "known": true },
+  { "claim": { "subject": 1, "relation": "symbol", "value": "He" }, "known": false },
+  { "claim": { "subject": 6, "relation": "symbol", "value": "N" }, "known": false },
+  { "claim": { "subject": 79, "relation": "symbol", "value": "Ag" }, "known": false },
+  { "claim": { "subject": 8, "relation": "symbol", "value": "Os" }, "known": false },
+  { "claim": { "subject": 1, "relation": "name", "value": "hydrogen" }, "known": true },
+  { "claim": { "subject": 8, "relation": "name", "value": "oxygen" }, "known": true },
+  { "claim": { "subject": 79, "relation": "name", "value": "gold" }, "known": true },
+  { "claim": { "subject": 79, "relation": "name", "value": "silver" }, "known": false },
+  { "claim": { "subject": 8, "relation": "name", "value": "nitrogen" }, "known": false },
+  { "claim": { "subject": 6, "relation": "name", "value": "boron" }, "known": false },
+  { "claim": { "subject": 1, "relation": "weight", "value": "1.008" }, "known": true },
+  { "claim": { "subject": 6, "relation": "weight", "value": "12.011" }, "known": true },
+  { "claim": { "subject": 8, "relation": "weight", "value": "15.999" }, "known": true },
+  { "claim": { "subject": 6, "relation": "weight", "value": "14.007" }, "known": false },
+  { "claim": { "subject": 8, "relation": "weight", "value": "12.011" }, "known": false },
+  { "claim": { "subject": 1, "relation": "weight", "value": "4.0026" }, "known": false }
+ ]
+}

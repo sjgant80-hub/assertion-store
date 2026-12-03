@@ -155,3 +155,16 @@ test('where each source is looked up', () => {
   assert.equal(E.locator('pubchem', c(26, 'symbol', 'Fe')), 'AtomicNumber=26');
   assert.equal(E.locator('wikidata', c(26, 'symbol', 'Fe')), 'P1086=26');
 });
+
+test('two claims agree when they say the same of one subject, by the rule of the relation', () => {
+  assert.equal(E.agree(c(26, 'symbol', 'Fe'), c(26, 'symbol', 'Fe')), true);
+  assert.equal(E.agree(c(26, 'symbol', 'Fe'), c(26, 'symbol', 'FE')), false);
+  assert.equal(E.agree(c(26, 'name', 'Iron'), c(26, 'name', 'iron')), true);
+  assert.equal(E.agree(c(26, 'weight', '55.84'), c(26, 'weight', '55.845')), true);
+  assert.equal(E.agree(c(26, 'weight', '55.7'), c(26, 'weight', '55.9')), false);
+  assert.equal(E.agree(c(26, 'symbol', 'Fe'), c(27, 'symbol', 'Fe')), false, 'another subject');
+  assert.equal(E.agree(c(26, 'symbol', 'Fe'), c(26, 'name', 'Fe')), false, 'another relation');
+  assert.equal(E.agree(null, c(26, 'symbol', 'Fe')), false); assert.equal(E.agree(c(26, 'symbol', 'Fe'), null), false);
+  assert.deepEqual(Object.keys(E.domain).sort(), ['agree', 'answer', 'canonical', 'claimOf', 'id', 'independent', 'locator', 'mentions', 'method', 'parse', 'relations', 'trained']);
+  assert.deepEqual([E.domain.canonical, E.domain.independent, E.domain.id], ['pubchem', ['wikidata'], 'elements/1']);
+});

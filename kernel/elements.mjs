@@ -15,6 +15,7 @@
 //   interval(decimal)     → the interval a stated decimal allows, or null    meets(a, b) → whether two intervals meet
 //   mentions(claim, tables) → every subject the claim names                  read(sentence, tables) → { ok, claim | why }
 //   trained(subject)      → whether the split puts the subject in training (fixed, by hash, before any model trains)
+//   agree(a, b)           → whether two claims say the same of one subject     domain → all of it, as the store takes it
 // Pure and total: nothing here throws, whatever it is handed.
 import { sha256 } from './sha256.mjs';
 
@@ -182,4 +183,12 @@ export function trained(subject) {
 // locator(source, claim) → where in a source the claim is looked up
 export const locator = (source, claim) => (source === 'pubchem' ? `AtomicNumber=${claim.subject}` : `P1086=${claim.subject}`);
 
-export default { RELATIONS, DOMAIN, DALTON, claimOf, interval, meets, parsePubchem, parseWikidata, answer, mentions, read, trained, locator };
+export function agree(a, b) {
+  const x = claimOf(a), y = claimOf(b);
+  if (x === null || y === null || x.subject !== y.subject || x.relation !== y.relation) return false;
+  return x.relation === 'weight' ? meets(interval(x.value), interval(y.value)) : same(x.relation, x.value, y.value);
+}
+
+export const domain = { id: DOMAIN.id, relations: RELATIONS, canonical: DOMAIN.canonical, independent: DOMAIN.independent, method: DOMAIN.method, parse: { pubchem: parsePubchem, wikidata: parseWikidata }, answer, claimOf, mentions, trained, locator, agree };
+
+export default { RELATIONS, DOMAIN, DALTON, claimOf, interval, meets, parsePubchem, parseWikidata, answer, mentions, read, trained, locator, agree, domain };
