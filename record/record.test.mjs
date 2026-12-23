@@ -142,6 +142,13 @@ test('whose record: the name follows the files in hand, and a typed name lasts o
   assert.deepEqual(R.named(' bolt ', 'Acme', ['Acme', 'Bolt']), { from: 'Bolt', name: ' bolt ', typedFor: 'Bolt' });
 });
 
+test('recheck: the text of a page no saved line names is never read', () => {
+  const e = R.prove({ product: 'P', about: 'A', says: 'says', quote: 'one line', source: 'one line', where: 'a.txt, page 1' }).entry, asked = [];
+  const page = (where, text) => ({ where, get text() { asked.push(where); return text; } });
+  const r = R.recheck(R.add(R.newBook('A'), [e]).book, [page('a.txt, page 1', 'one line'), page('a.txt, page 2', 'another'), page('b.txt, page 1', 'third')]);
+  assert.deepEqual([r.same, r.changed, r.absent, asked], [1, 0, 0, ['a.txt, page 1']]);
+});
+
 test('forget and tally', () => {
   const e = good(), b = bookWith(e, second(), { ...good({ where: 'o.txt, page 1' }), status: 'provisional' });
   assert.deepEqual(R.tally(b), { total: 3, retained: 2, waiting: 1, products: { 'Sovereign Compliance': 2, 'Sovereign Law': 1 } });

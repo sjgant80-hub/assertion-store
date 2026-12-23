@@ -92,12 +92,13 @@ export function ask(book, question) {
 }
 
 export function recheck(book, pages) {
-  const b = bookOf(book), now = new Map(arr(pages).filter(isObj).map((p) => [tidy(p.where), p.text]));
+  // a page's text is read only when a saved line names that page: a bundle may hold a hundred thousand of them
+  const b = bookOf(book), now = new Map(arr(pages).filter(isObj).map((p) => [tidy(p.where), p]));
   let same = 0, changed = 0, absent = 0;
   const entries = b.entries.map((e) => {
     const { where } = placeOf(e);
     if (!now.has(where)) { absent++; return e; }
-    const ok = readBack(e, now.get(where)).ok;
+    const ok = readBack(e, now.get(where).text).ok;
     if (ok) same++; else changed++;
     return { ...e, status: ok ? 'retained' : 'outstanding' };
   });

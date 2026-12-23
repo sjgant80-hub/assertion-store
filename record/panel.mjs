@@ -57,7 +57,7 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
   const run = (f) => async (...a) => { try { await f(...a); } catch (e) { trouble(e); } };
   const names = () => [...new Set([owner()].flat().filter(Boolean))];
   let box = { from: '', name: '', typedFor: null };   // whose lines, whose record: the rule is record.mjs settle()
-  const unnamed = () => pages('').length > 0 || lines('').length > 0;
+  const unnamed = () => names().length === 0 && (lines('').length > 0 || pages('').length > 0);
   const from = () => box.from;
   const quoted = (words) => words.slice(0, 8).map((w) => `“${esc(w.length > 40 ? `${w.slice(0, 40)}…` : w)}”`).join(' and ') + (words.length > 8 ? ` and ${words.length - 8} more words` : '');
   // a run can cite one line twice; it is offered, counted and saved once
