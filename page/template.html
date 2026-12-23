@@ -9,6 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 /*HOUSE_CSS*/
+.wall rect{cursor:default} .wall rect:hover{opacity:1} .wall.seamflow svg{max-width:560px;margin:0 auto} .wall .ah{fill:var(--cyan)}
 .wall text{font:500 13px var(--sans);fill:var(--ink)} .wall .sm{font-size:11.5px;fill:var(--soft)} .wall .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .wall .go{stroke:var(--cyan);stroke-width:1.6;fill:none} .wall .no{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 4} .wall .gd{stroke:var(--gold)}
 .glass input[type=text]{width:100%;font:500 15px var(--mono);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
 .rings{font:500 13px var(--mono);color:var(--soft)} .rings b{color:var(--cyan)} .rings s{color:var(--muted)}
@@ -76,6 +77,7 @@
       <details class="more"><summary>Cite a source, or load your file</summary>
         <label>Source text<textarea id="csource" spellcheck="false"></textarea></label>
         <label>The line that says it<input type="text" id="cquote" autocomplete="off"></label>
+        <p class="hint">The line must be in the source word for word and say the object, or nothing is sealed.</p>
         <label>A claim, witness file or receipt<input type="file" id="cfile" accept=".json,application/json"></label>
         <p class="hint" id="cfileNote">Nothing loaded.</p>
       </details>
@@ -120,6 +122,18 @@
     <details class="more reveal"><summary>The bytes that crossed, and the reply</summary><pre id="wire">Press Cross first.</pre></details>
     <div class="stats" id="seamStats">The seam's receipts.</div>
 
+    <details class="honest reveal" id="seamHow"><summary>How a claim crosses, step by step</summary><div class="in">
+      <div class="wall seamflow"><svg viewBox="0 0 400 456" role="img" aria-label="Here, your claim is checked and sealed into one record with one hash. It crosses one way. The far end computes the hash again, holds the record as a proposal, checks it with its own rules and signs a receipt. Here the receipt is settled, by key, hash and bytes, then kept."><text class="sm" x="95" y="20" text-anchor="middle">HERE, IN YOUR BROWSER</text><text class="sm" x="305" y="20" text-anchor="middle">THE FAR END</text><path class="no" d="M200 30 L200 448"/><rect class="bx" x="10" y="34" width="170" height="52" rx="8"/><text x="95" y="56" text-anchor="middle">1 · Your claim</text><text class="sm" x="95" y="74" text-anchor="middle">or a witness verdict</text><rect class="bx gd" x="10" y="106" width="170" height="52" rx="8"/><text x="95" y="128" text-anchor="middle">2 · Checked, sealed</text><text class="sm" x="95" y="146" text-anchor="middle">six fields, one hash</text><rect class="bx" x="220" y="106" width="170" height="52" rx="8"/><text x="305" y="128" text-anchor="middle">3 · Hashes it again</text><text class="sm" x="305" y="146" text-anchor="middle">with its own code</text><rect class="bx" x="220" y="178" width="170" height="52" rx="8"/><text x="305" y="200" text-anchor="middle">4 · Holds a proposal</text><text class="sm" x="305" y="218" text-anchor="middle">it cannot promote itself</text><rect class="bx" x="220" y="250" width="170" height="52" rx="8"/><text x="305" y="272" text-anchor="middle">5 · Checks it itself</text><text class="sm" x="305" y="290" text-anchor="middle">keeps, waits or holds</text><rect class="bx" x="220" y="322" width="170" height="52" rx="8"/><text x="305" y="344" text-anchor="middle">6 · Signs a receipt</text><text class="sm" x="305" y="362" text-anchor="middle">Ed25519</text><rect class="bx gd" x="10" y="322" width="170" height="52" rx="8"/><text x="95" y="344" text-anchor="middle">7 · Settled here</text><text class="sm" x="95" y="362" text-anchor="middle">key, hash and bytes</text><rect class="bx" x="10" y="394" width="170" height="52" rx="8"/><text x="95" y="416" text-anchor="middle">8 · Kept</text><text class="sm" x="95" y="434" text-anchor="middle">export it, re-run it</text><path class="go" d="M95 86 L95 106"/><path class="go" d="M180 132 L220 132"/><path class="go" d="M305 158 L305 178"/><path class="go" d="M305 230 L305 250"/><path class="go" d="M305 302 L305 322"/><path class="go" d="M220 348 L180 348"/><path class="go" d="M95 374 L95 394"/><path class="ah" d="M212 127 L220 132 L212 137 Z"/><path class="ah" d="M188 343 L180 348 L188 353 Z"/><path class="no" d="M95 158 L95 322"/><text class="sm" x="105" y="244">waits here</text></svg></div>
+      <p>Press Cross and the lists above are these steps, traced from your own claim.</p>
+    </div></details>
+    <details class="honest reveal"><summary>Why the seam is built this way</summary><div class="in">
+      <p><b>One record, not a connection.</b> The far end gets six fields and a hash. It reads nothing else of yours, and its reply is only checked and kept.</p>
+      <p><b>A sender cannot promote itself.</b> Whatever status arrives, it is held as a proposal. Only the far end's own check can retain it.</p>
+      <p><b>Two codebases, one hash.</b> Each side writes its own canonical text and hashes it with its own code. When they agree, that agreement is a test.</p>
+      <p><b>Bytes as well as fields.</b> The record hash ignores capitals and status by design, so the receipt also carries the hash of every byte sent.</p>
+      <p><b>A key, pinned.</b> The first signed reply fixes the far end's key. After that, a reply without that key is refused.</p>
+      <p><b>What can cross.</b> A typed claim, a policy line cited word for word, or a mutation-gate verdict whose anchor is recomputed first.</p>
+    </div></details>
     <details class="honest reveal" id="checkBox"><summary>Check a receipt someone sends you</summary><div class="in seamform">
       <p>Load the file or paste it. It is settled again here from its own parts.</p>
       <label>The receipt file<input type="file" id="vfile" accept=".json,application/json"></label>
@@ -140,13 +154,16 @@
       <div id="ledgerOut" class="out" aria-live="polite"></div>
     </div></details>
     <details class="honest reveal"><summary>Run the attacks here</summary><div class="in seamform">
-      <p>Change every character of your claim on the wire and of the reply, one at a time, and count what gets through.</p>
+      <p>At every character of the wire and of the reply: replace, delete, insert, turn a letter's case or move a digit on. One change at a time, counting what gets through.</p>
+      <p>Then a swapped claim, another key, a stripped signature and a record claiming to be kept already.</p>
       <div class="row"><button id="drillBtn" class="btn primary" type="button">Attack it</button></div>
       <div id="drillOut" class="out" aria-live="polite"></div>
     </div></details>
     <details class="honest reveal"><summary>Point it at your own endpoint</summary><div class="in">
       <p><b>The contract.</b> <a href="seam/CONTRACT.md">seam/1</a>: POST one envelope, answer one receipt carrying the record hash you computed yourself. Test vectors are in it.</p>
+      <p><b>Your end, in four steps.</b> Take one POST. Compute the record hash yourself and hold the record as a proposal. Reply with it, your hash, the hash of the bytes and a receipt hash.</p>
       <p><b>The swap.</b> Change the far end address above to your endpoint. Nothing else on this side changes.</p>
+      <p><b>Test it.</b> <code>node tools/seam-roundtrip.mjs --to &lt;url&gt;</code> exits 0 only if your end verifies. From this page it must be <code>https</code>, or <code>http</code> on this machine, and allow this origin.</p>
       <p><b>A mirror to read.</b> <a href="tools/seam-server.mjs">tools/seam-server.mjs</a> is the same far end over HTTP: run it with Node and point the page at it.</p>
     </div></details>
   </div>
@@ -250,7 +267,7 @@
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Try to fool it.</span></h2>
-    <p class="sub2 reveal">Your browser fetches both sources, checks their hashes, and builds the store itself. Nothing you type leaves this page.</p>
+    <p class="sub2 reveal">Your browser fetches both sources, checks their hashes, and builds the store itself. Nothing you type in these boxes leaves this page.</p>
     <div class="glass reveal" style="text-align:left"><h3>Ask the store</h3><p class="hint">One sentence about one element: "the symbol of element 26 is Fe", "gold has an atomic weight of 196.97", "element 13 is named aluminium".</p>
       <input type="text" id="claimIn" value="the name of element 13 is aluminium" aria-label="A claim about an element" autocomplete="off">
       <div class="row" style="margin-top:14px"><button id="ask" class="btn primary" type="button">Check it</button></div>
@@ -280,7 +297,7 @@ node tools/seam-server.mjs</pre></div>
       <p><b>The attacks are ours.</b> They show the guards work on the real store against the failures we thought of, not against every failure.</p>
       <p><b>One domain so far.</b> The rules are general; only the elements are checked here. A new domain needs its own sources, readers and controls.</p>
       <p><b>No model is claimed to improve.</b> Grounding the small models is the next build, with its own sealed claims.</p>
-      <p><b>The far end on this page is our mirror.</b> It speaks the published contract in your browser. Another system takes its place by speaking the same contract at its address.</p>
+      <p><b>The far end on this page is our mirror.</b> It speaks the published contract in your browser, with a signing key it makes and keeps there. Another system takes its place by speaking the same contract at its address.</p>
       <p><b>A new far end is trusted on first use.</b> Its signing key is pinned at the first verified reply; after that, another key or no signature is refused.</p>
       <p><b>A receipt names its signer.</b> It shows what was sent and which key answered. To know that key is your far end's, compare its fingerprint with the one that far end gives you: <code>node tools/seam-verify.mjs receipt.json --pin &lt;fingerprint&gt;</code> does it for you.</p>
       <p><b>The times on a receipt are each side's own clock</b>, not a trusted timestamp. The reply is a statement about exactly the bytes sent.</p>
