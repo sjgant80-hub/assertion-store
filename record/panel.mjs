@@ -1,7 +1,7 @@
 // panel.mjs — the record on the page: save what this run proved, look it up later, check it against the files, take it
 // away or delete it. Every product mounts this same panel, so one record holds what all of them proved. The rules are in
 // record.mjs and the saving is in shelf.mjs; this file is the buttons.
-//   mountRecord({ el, product, lines, pages, owner })  → { refresh, fresh }   refresh after anything changes; fresh when the
+//   mountRecord({ el, product, lines, pages, owner, empty })  → { refresh, fresh }   refresh after anything changes; fresh when the
 //              files of another matter are loaded and nobody has named it: the name typed for the last one is dropped
 //     el       the empty element the panel fills
 //     product  the name each saved line carries
@@ -9,7 +9,9 @@
 //              side): the panel then asks whose lines they are, so one company's lines never land in another's record
 //     lines(from)  the lines the current run proved, for record.mjs prove(); a line a person overturned is left out by the
 //              caller. from is the name picked from owner()'s list, or its one name
-//     pages(from)  [{ where, text }] of the files loaded now, to check saved lines against
+//     pages(from)  [{ where, text }] of the files loaded now, to check saved lines against. A product with a reader of its
+//              own names its places its own way, so its lines are never held against another reader's text of the same page
+//     empty()  optional: what to do first when there is no page to check against (a tool that reads files only when it runs)
 // Nothing is saved until Save is pressed, and nothing leaves the browser.
 import R from './record.mjs';
 import { shelf } from './shelf.mjs';
@@ -31,7 +33,7 @@ const CSS = `
 .rec-row .btn{max-width:100%;white-space:normal}
 .rec-say{min-height:1.4em}`;
 
-export function mountRecord({ el, product, lines, pages, owner }) {
+export function mountRecord({ el, product, lines, pages, owner, empty }) {
   if (!el) return { refresh() {}, fresh() {} };
   el.innerHTML = `<style>${CSS}</style>
     <div class="rec-row"><label id="rec-several" hidden>Whose lines?<select id="rec-from"></select></label>
@@ -106,11 +108,11 @@ export function mountRecord({ el, product, lines, pages, owner }) {
 
   const check = run(async () => {
     const now = pages(from());
-    if (!now.length) { say('Load the files first, then check the record against them.', true); return; }
+    if (!now.length) { say((empty && empty()) || 'Load the files first, then check the record against them.', true); return; }
     let r = null;
     await shelf.change(key(), (b) => (r = R.recheck(b, now)).book);
     if (asked) await look(); else await refresh();
-    say(`${n(r.same, 'line')} read back the same${r.changed ? `; ${r.changed} no longer ${r.changed === 1 ? 'does' : 'do'}` : ''}${r.absent ? `; ${r.absent} ${r.absent === 1 ? 'is' : 'are'} from files that are not loaded` : ''}.`, r.changed > 0);
+    say(`${n(r.same, 'line')} read back the same${r.changed ? `; ${r.changed} no longer ${r.changed === 1 ? 'does' : 'do'}` : ''}${r.absent ? `; ${r.absent} ${r.absent === 1 ? 'was' : 'were'} not checked: ${r.absent === 1 ? 'its file is' : 'their files are'} not loaded here, or another tool read ${r.absent === 1 ? 'it' : 'them'}` : ''}.`, r.changed > 0);
   });
 
   const save2disk = run(async () => {
