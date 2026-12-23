@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
     <div>
       <p class="eyebrow">AI Native Solutions · Kar · The Assertion Store</p>
       <h1>Your claim, crossed. <em>One hash<br>at both ends.</em></h1>
-      <p class="sub">Seal a claim in your browser, send that one record one way to an evidence-and-receipts far end, and check its receipt against your own hash.</p>
+      <p class="sub">Seal a claim here and send that one record, one way, to the far end: a second system that checks it and signs a receipt. Its hash has to match yours.</p>
       <div class="cta"><a class="btn ghost" href="#seam">What crossed</a><a class="btn ghost" href="#result">The checked facts</a></div>
     </div>
     <div class="glass cross">
@@ -437,6 +437,8 @@ node tools/seam-server.mjs</pre></div>
       <p><b>No model is claimed to improve.</b> Grounding the small models is the next build, with its own sealed claims.</p>
       <p><b>The far end on this page is our mirror.</b> It speaks the published contract in your browser. Another system takes its place by speaking the same contract at its address.</p>
       <p><b>A new far end is trusted on first use.</b> Its signing key is pinned at the first verified reply; after that, another key or no signature is refused.</p>
+      <p><b>A receipt names its signer.</b> It shows what was sent and which key answered. To know that key is your far end's, compare its fingerprint with the one that far end gives you: <code>node tools/seam-verify.mjs receipt.json --pin &lt;fingerprint&gt;</code> does it for you.</p>
+      <p><b>The times on a receipt are each side's own clock</b>, not a trusted timestamp. The reply is a statement about exactly the bytes sent.</p>
       <p><b>Cite-or-refuse reads words, not meaning.</b> It checks that the line is in the source and says the object. A person reads the line.</p>
       <p><b>The far end checks element claims.</b> Any other claim is held there as a proposal, never retained.</p>
     </div></details>
@@ -446,7 +448,7 @@ node tools/seam-server.mjs</pre></div>
       <p><b>The engineer.</b> A short contract with test vectors, the far end in plain JavaScript, and one address to change.</p>
       <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. What a person would spend on the same checks is worked out on this page from the run and a published wage; no deployment's own saving has been measured yet.</p>
       <p><b>The technology lead.</b> Small pure kernels, each attacked by planted bugs on every push. Sources are pinned by hash.</p>
-      <p><b>Security.</b> Nothing you type leaves the browser until you point the far end at an address of your choosing, and then only one record goes.</p>
+      <p><b>Security.</b> Nothing you type leaves the browser until you point the far end at an address of your choosing, and then only one record goes. Your crossings and the mirror's receipts stay in this browser until you clear this site's data.</p>
       <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing kept or waiting is ever deleted; a record that arrives bent is refused at the door, never stored. A checker that fails a known answer stops every write.</p>
       <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
       <p><b>The board.</b> An AI's answers are only as good as what checks them. This is the checker, with its limits on the page.</p>

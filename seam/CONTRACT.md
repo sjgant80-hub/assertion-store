@@ -57,6 +57,10 @@ booleans, integers, `null`, arrays and objects, and write any other number the w
 never `1.0`). Extra fields are allowed and are covered by `receipt_sha256`; the mirror far end also sends
 `endpoint`, `received_sha256`, `sender_status`, `verdict`, `stage`, `checks`, `manifest` and `at`.
 
+A refusal is a normal `200` reply with `match: false`, `held_as: "refused"`, a `why`, and `record: null`.
+
+The reply speaks about exactly the bytes sent. It carries your own time and no nonce, so take it over `https`.
+
 ## What counts as crossed
 
 The sender says **crossed and verified** only when all of these hold: your reply hash is right; the signature, if
