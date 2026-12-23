@@ -88,6 +88,14 @@ test('ask: every word, or nothing', () => {
   for (const j of JUNK) assert.deepEqual(R.ask(j, 'backup').found, []);
 });
 
+test('ask: a word as long as the longest quote is found; a longer one, however long, is on no line', () => {
+  const long = 'x'.repeat(R.LIMIT.word), made = R.prove({ product: 'P', about: 'A thing', says: 'says', quote: long, source: `here is ${long} and more`, where: 'a.txt, page 1' });
+  assert.equal(made.ok, true);
+  const b = R.add(R.newBook('A'), [made.entry]).book;
+  assert.equal(R.ask(b, `the thing ${long}`).found.length, 1);
+  for (const q of [`${long}x`, `thing ${long}x`, 'x'.repeat(1000000)]) assert.deepEqual([R.ask(b, q).found, R.ask(b, q).waiting], [[], []]);
+});
+
 test('ask: a line that is waiting is never given as an answer', () => {
   const b = bookWith({ ...good(), status: 'outstanding' }, second());
   const r = R.ask(b, 'harbourline');

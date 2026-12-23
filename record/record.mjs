@@ -18,7 +18,7 @@ import { seal, intact, crossIn, STATUS } from '../vendor/seam/assertion.mjs';
 import { witness, cite, whole, canon, sha } from '../vendor/seam/crossing.mjs';
 
 export const BOOK = 'proved-record/1';
-export const LIMIT = Object.freeze({ entries: 5000, owner: 120, file: 20000000 });
+export const LIMIT = Object.freeze({ entries: 5000, owner: 120, file: 20000000, word: 2000 });   // word: as long as the longest quote the seam takes
 const SMALL = new Set('the and for are was were has have had does did done what which who whom whose when where why how that this these those with from into about your our their its any all can could should would will may might not but'.split(' '));
 
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -80,8 +80,9 @@ export function add(book, entries) {
 export const wordsOf = (q) => [...new Set((tidy(q).toLowerCase().match(/[\p{L}\p{N}]+(?:[.\-/'’][\p{L}\p{N}]+)*/gu) ?? []).filter((w) => /\p{N}/u.test(w) || (w.length > 2 && !SMALL.has(w))))];
 
 export function ask(book, question) {
-  const words = wordsOf(question), tests = words.map(whole);
-  const hits = words.length === 0 ? [] : bookOf(book).entries.filter((e) => {
+  // a word longer than any quoted line can be is on no line, so it is not looked for
+  const words = wordsOf(question), able = words.length > 0 && words.every((w) => w.length <= LIMIT.word), tests = able ? words.map(whole) : [];
+  const hits = !able ? [] : bookOf(book).entries.filter((e) => {
     const text = tidy([e.claim.s, e.claim.p, e.claim.o, e.provenance].join(' ')).toLowerCase();
     return tests.every((t) => t.test(text));
   });
