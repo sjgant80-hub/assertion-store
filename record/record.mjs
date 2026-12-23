@@ -10,6 +10,8 @@
 //   ask(book, question)       → { words, found, waiting }             found: proved lines that hold every word asked for
 //   recheck(book, pages)      → { book, same, changed, absent }       pages: [{ where, text }] as they read now
 //   forget(book, sha256), tally(book), placeOf(entry)
+//   settle(box, names, books, unnamed) → whose record is open, now that these companies' files are in hand      box: { from, name, typedFor }
+//   named(name, from, names)  → the box after a person typed a name
 //   exportBook(book)          → the book as a file
 //   importBook(text)          → { ok, book } | { ok: false, why }     every line arrives as a proposal until it is read back here
 // It checks that the words are on the page, not that they are true: a person reads the line.
@@ -117,6 +119,21 @@ export function tally(book) {
   return out;
 }
 
+/** Whose record is open. from: whose files the lines come from; name: the record they go to; typedFor: whose files were in
+ *  hand when a person typed that name, or null when nobody did. A name typed for one company's files is dropped as soon as
+ *  another's are in hand, so lines are never saved under the last company's name. unnamed: there are files in hand that
+ *  say no name. They open nobody's record, not even the only one there is, until a person names them. */
+export function settle(box, names, books, unnamed = false) {
+  const from = names.includes(box.from) ? box.from : (names[0] ?? '');
+  if (box.typedFor === from) return { ...box, from };
+  return { from, name: from || (unnamed ? '' : books.length === 1 ? books[0].owner : box.name), typedFor: null };
+}
+/** A name typed that is one of those in hand brings its own lines with it. */
+export function named(name, from, names) {
+  const own = names.find((v) => ownerKey(v) === ownerKey(name)) ?? from;
+  return { from: own, name, typedFor: own };
+}
+
 const hashOf = (b) => sha(canon({ v: b.v, owner: b.owner, entries: b.entries }));
 export function exportBook(book) {
   const b = bookOf(book);
@@ -133,4 +150,4 @@ export function importBook(text) {
   return { ok: true, book: { ...newBook(f.owner), entries: f.entries.map((e) => crossIn(e, 'cousins').record) } };
 }
 
-export default { BOOK, LIMIT, prove, readBack, placeOf, ownerKey, newBook, add, wordsOf, ask, recheck, forget, tally, exportBook, importBook };
+export default { BOOK, LIMIT, prove, readBack, placeOf, ownerKey, newBook, add, wordsOf, ask, recheck, forget, tally, settle, named, exportBook, importBook };

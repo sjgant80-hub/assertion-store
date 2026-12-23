@@ -1,7 +1,8 @@
 // panel.mjs — the record on the page: save what this run proved, look it up later, check it against the files, take it
 // away or delete it. Every product mounts this same panel, so one record holds what all of them proved. The rules are in
 // record.mjs and the saving is in shelf.mjs; this file is the buttons.
-//   mountRecord({ el, product, lines, pages, owner })  → { refresh }
+//   mountRecord({ el, product, lines, pages, owner })  → { refresh, fresh }   refresh after anything changes; fresh when the
+//              files of another matter are loaded and nobody has named it: the name typed for the last one is dropped
 //     el       the empty element the panel fills
 //     product  the name each saved line carries
 //     owner()  the name to suggest: whose files these are. A list of names when one run holds several (bids side by
@@ -31,7 +32,7 @@ const CSS = `
 .rec-say{min-height:1.4em}`;
 
 export function mountRecord({ el, product, lines, pages, owner }) {
-  if (!el) return { refresh() {} };
+  if (!el) return { refresh() {}, fresh() {} };
   el.innerHTML = `<style>${CSS}</style>
     <div class="rec-row"><label id="rec-several" hidden>Whose lines?<select id="rec-from"></select></label>
       <label>Whose record?<input type="text" id="rec-owner" list="rec-owners" placeholder="client, matter or company" autocomplete="off"></label><datalist id="rec-owners"></datalist>
@@ -53,19 +54,24 @@ export function mountRecord({ el, product, lines, pages, owner }) {
   const trouble = (e) => say(shut(e), true);
   const run = (f) => async (...a) => { try { await f(...a); } catch (e) { trouble(e); } };
   const names = () => [...new Set([owner()].flat().filter(Boolean))];
-  const from = () => $('rec-from').value;
+  let box = { from: '', name: '', typedFor: null };   // whose lines, whose record: the rule is record.mjs settle()
+  const unnamed = () => pages('').length > 0 || lines('').length > 0;
+  const from = () => box.from;
+  const quoted = (words) => words.slice(0, 8).map((w) => `“${esc(w.length > 40 ? `${w.slice(0, 40)}…` : w)}”`).join(' and ') + (words.length > 8 ? ` and ${words.length - 8} more words` : '');
   // a run can cite one line twice; it is offered, counted and saved once
   const offer = () => [...new Map(lines(from()).map((l) => [JSON.stringify([l.about, l.says, l.quote, l.where]), l])).values()];
-  let typed = false, asked = false, sure = false;
+  let asked = false, sure = false;
 
   async function refresh() {
     try {
-      const books = await shelf.list(), all = names(), was = from();
+      const books = await shelf.list(), all = names(), was = box.name;
+      box = R.settle(box, all, books, unnamed());
+      if (box.name !== was) asked = false;
+      if ($('rec-owner').value !== box.name) $('rec-owner').value = box.name;
       $('rec-from').innerHTML = all.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-      if (all.includes(was)) $('rec-from').value = was;
+      $('rec-from').value = box.from;
       $('rec-several').hidden = all.length < 2;
       const offered = offer().length;
-      if (!typed) $('rec-owner').value = from() || (books.length === 1 ? books[0].owner : $('rec-owner').value);
       $('rec-owners').innerHTML = books.map((b) => `<option value="${esc(b.owner)}">${n(b.lines, 'line')}</option>`).join('');
       const save = $('rec-save');
       save.disabled = offered === 0 || key() === '';
@@ -78,6 +84,7 @@ export function mountRecord({ el, product, lines, pages, owner }) {
   }
 
   const save = run(async () => {
+    if (R.settle(box, names(), []).from !== box.from) { await refresh(); say('The files changed as you pressed Save. Check whose record this is, then press it again.', true); return; }
     const made = offer().map(R.prove), good = made.filter((m) => m.ok).map((m) => m.entry), refused = made.length - good.length;
     let r = null;
     await shelf.change(key(), (b) => (r = R.add(b ?? R.newBook($('rec-owner').value), good)).book);
@@ -93,7 +100,7 @@ export function mountRecord({ el, product, lines, pages, owner }) {
     const r = R.ask(await shelf.get(key()), $('rec-q').value);
     asked = r.words.length > 0;
     if (!asked) { $('rec-out').innerHTML = '<p class="hint">Type a word or two that the line would hold.</p>'; return; }
-    const all = [...r.found, ...r.waiting], words = r.words.map((w) => `“${esc(w)}”`).join(' and ');
+    const all = [...r.found, ...r.waiting], words = quoted(r.words);
     $('rec-out').innerHTML = `<p>${r.found.length ? `<span class="pass">${n(r.found.length, 'proved line')}</span> ${r.found.length === 1 ? 'holds' : 'hold'} ${words}.` : `<span class="fail">Nothing proved on this record holds ${words}.</span>`}${r.waiting.length ? ` ${n(r.waiting.length, 'more line')} ${r.waiting.length === 1 ? 'does' : 'do'}, but ${r.waiting.length === 1 ? 'needs' : 'need'} checking first.` : ''}${all.length > SHOWN ? ` The first ${SHOWN} are shown.` : ''}</p>${all.slice(0, SHOWN).map(card).join('')}`;
   });
 
@@ -120,7 +127,7 @@ export function mountRecord({ el, product, lines, pages, owner }) {
     if (!got.ok) { say(`Not loaded: ${got.why}.`, true); return; }
     let r = null;
     await shelf.change(R.ownerKey(got.book.owner), (b) => (r = R.add(b ?? R.newBook(got.book.owner), got.book.entries)).book);
-    typed = true; $('rec-owner').value = got.book.owner; asked = false; await refresh();
+    box = R.named(got.book.owner, from(), names()); asked = false; await refresh();
     say(`Loaded ${n(r.added, 'line')} for ${got.book.owner}${r.already ? `; ${r.already} already on record` : ''}. A line from a file becomes an answer once it is checked against its page here.`);
   });
 
@@ -131,9 +138,8 @@ export function mountRecord({ el, product, lines, pages, owner }) {
     say(`Deleted the record for ${was}.`);
   });
 
-  // a name typed that is one of those loaded brings its own lines with it
-  $('rec-owner').addEventListener('input', () => { typed = true; asked = false; say(''); const own = names().find((v) => R.ownerKey(v) === key()); if (own) $('rec-from').value = own; refresh(); });
-  $('rec-from').addEventListener('change', () => { typed = false; asked = false; say(''); refresh(); });
+  $('rec-owner').addEventListener('input', () => { box = R.named($('rec-owner').value, from(), names()); asked = false; say(''); refresh(); });
+  $('rec-from').addEventListener('change', () => { box = { from: $('rec-from').value, name: '', typedFor: null }; asked = false; say(''); refresh(); });
   $('rec-save').addEventListener('click', save);
   $('rec-ask').addEventListener('click', look);
   $('rec-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); look(); } });
@@ -148,6 +154,6 @@ export function mountRecord({ el, product, lines, pages, owner }) {
     await look(); say('Removed that line.');
   }));
   refresh();
-  return { refresh };
+  return { refresh, fresh() { box = { ...box, typedFor: null, name: '' }; asked = false; say(''); return refresh(); } };
 }
 export default mountRecord;

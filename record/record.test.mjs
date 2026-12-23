@@ -113,6 +113,35 @@ test('recheck: a changed page takes its line out of the answers, a page not in h
   for (const j of JUNK) { assert.equal(R.recheck(b, j).same, 0); assert.equal(R.recheck(j, []).same, 0); }
 });
 
+test('whose record: the name follows the files in hand, and a typed name lasts only as long as they do', () => {
+  const none = { from: '', name: '', typedFor: null }, one = [{ owner: 'Old Mill Ltd' }], two = [...one, { owner: 'Brook & Co' }];
+  assert.deepEqual(R.settle(none, [], []), none);
+  assert.equal(R.settle(none, [], one).name, 'Old Mill Ltd', 'the only record there is, is opened');
+  assert.equal(R.settle(none, [], two).name, '');
+  assert.equal(R.settle({ ...none, name: 'Brook & Co' }, [], two).name, 'Brook & Co');
+  assert.deepEqual(R.settle(none, ['Acme', 'Bolt'], one), { from: 'Acme', name: 'Acme', typedFor: null });
+  assert.deepEqual(R.settle({ from: 'Bolt', name: 'Bolt', typedFor: null }, ['Acme', 'Bolt'], one), { from: 'Bolt', name: 'Bolt', typedFor: null });
+  // typed for Acme's files: kept while they are in hand, dropped when Bolt's are
+  const typed = R.named('Acme Group', 'Acme', ['Acme']);
+  assert.deepEqual(typed, { from: 'Acme', name: 'Acme Group', typedFor: 'Acme' });
+  assert.deepEqual(R.settle(typed, ['Acme'], two), typed);
+  assert.deepEqual(R.settle(typed, ['Bolt', 'Acme'], two), typed);
+  assert.deepEqual(R.settle(typed, ['Bolt'], two), { from: 'Bolt', name: 'Bolt', typedFor: null });
+  assert.deepEqual(R.settle(typed, [], two), { from: '', name: 'Acme Group', typedFor: null });
+  // typed with no files in hand, then files arrive
+  const early = R.named('Old Mill Ltd', '', []);
+  assert.deepEqual(early, { from: '', name: 'Old Mill Ltd', typedFor: '' });
+  assert.deepEqual(R.settle(early, [], two), early);
+  assert.deepEqual(R.settle(early, ['Bolt'], two), { from: 'Bolt', name: 'Bolt', typedFor: null });
+  // files in hand that say no name open nobody's record: not the only one there is, not the last one open
+  for (const box of [none, { from: 'Acme', name: 'Acme', typedFor: null }, typed]) assert.deepEqual(R.settle(box, [], one, true), none);
+  assert.deepEqual(R.settle({ from: 'Acme', name: 'Acme', typedFor: null }, [], two, true), none);
+  assert.deepEqual(R.settle(early, [], one, true), early, 'until a person names them');
+  assert.equal(R.settle(none, ['Acme'], one, true).name, 'Acme');
+  // a name in hand, however it is typed, brings its own lines
+  assert.deepEqual(R.named(' bolt ', 'Acme', ['Acme', 'Bolt']), { from: 'Bolt', name: ' bolt ', typedFor: 'Bolt' });
+});
+
 test('forget and tally', () => {
   const e = good(), b = bookWith(e, second(), { ...good({ where: 'o.txt, page 1' }), status: 'provisional' });
   assert.deepEqual(R.tally(b), { total: 3, retained: 2, waiting: 1, products: { 'Sovereign Compliance': 2, 'Sovereign Law': 1 } });
