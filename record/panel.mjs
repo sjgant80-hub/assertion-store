@@ -9,9 +9,12 @@
 //              side): the panel then asks whose lines they are, so one company's lines never land in another's record
 //     lines(from)  the lines the current run proved, for record.mjs prove(); a line a person overturned is left out by the
 //              caller. from is the name picked from owner()'s list, or its one name
-//     pages(from)  [{ where, text }] of the files loaded now, to check saved lines against. A product with a reader of its
-//              own names its places its own way, so its lines are never held against another reader's text of the same page
-//     empty()  optional, for a tool that reads files only when it runs: what to do first, when files are in hand and none is read
+//     pages(from, named)  [{ where, text }] of the files loaded now, to check saved lines against, or a promise of it. named
+//              is the places the record's lines name, for a tool that keeps its pages elsewhere and fetches only those. A
+//              product with a reader of its own names its places its own way, so its lines are never held against another
+//              reader's text of the same page
+//     empty()  optional: what to say when files are in hand and pages() has none to give. For a tool that reads files only
+//              when it runs, that is what to do first
 // Nothing is saved until Save is pressed, and nothing leaves the browser.
 import R from './record.mjs';
 import { shelf } from './shelf.mjs';
@@ -108,10 +111,10 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
   });
 
   const check = run(async () => {
-    const now = pages(from());
+    const at = key(), book = await shelf.get(at), now = await pages(from(), (book ? book.entries : []).map((e) => R.placeOf(e).where));
     if (!now.length) { say(unread() || 'Load the files first, then check the record against them.', true); return; }
     let r = null;
-    await shelf.change(key(), (b) => (r = R.recheck(b, now)).book);
+    await shelf.change(at, (b) => (r = R.recheck(b, now)).book);
     if (asked) await look(); else await refresh();
     say(`${n(r.same, 'line')} read back the same${r.changed ? `; ${r.changed} no longer ${r.changed === 1 ? 'does' : 'do'}` : ''}${r.absent ? `; ${r.absent} ${r.absent === 1 ? 'was' : 'were'} not checked: ${r.absent === 1 ? 'its file is' : 'their files are'} not loaded here, or another tool read ${r.absent === 1 ? 'it' : 'them'}` : ''}.`, r.changed > 0);
   });
