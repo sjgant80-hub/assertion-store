@@ -28,3 +28,4 @@ jobs:
           for k in assertion crossing farend drill; do
             node /tmp/witness/witness.mjs mutate vendor/seam/$k.mjs --cap 600 --timeout 120000 --test node --test vendor/seam/$k.test.mjs || exit 1
           done
+          node /tmp/witness/witness.mjs mutate record/record.mjs --cap 600 --timeout 120000 --test node --test record/record.test.mjs || exit 1

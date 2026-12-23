@@ -28,6 +28,7 @@ the record hash and the hash of the bytes all match.
 | the record, its hash and the one-way guard | `vendor/seam/assertion.mjs` |
 | the sender: cite-or-refuse, witness files, the settle, the receipt | `vendor/seam/crossing.mjs` |
 | the far end, written apart from the sender | `vendor/seam/farend.mjs`, served as `seam-sw.js` or by `tools/seam-server.mjs` |
+| the record: one book of proved lines for each client or company, shared by the products that mount it | `record/record.mjs`, kept by `record/shelf.mjs`, shown by `record/panel.mjs` |
 | the far end's check for element claims | `kernel/seamstore.mjs` |
 | the attacks | `vendor/seam/drill.mjs`, counted in `data/seam/drills.json` |
 | the receipt of a real crossing over HTTP | `data/seam/roundtrip.json` |

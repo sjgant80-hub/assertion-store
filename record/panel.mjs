@@ -1,0 +1,137 @@
+// panel.mjs — the record on the page: save what this run proved, look it up later, check it against the files, take it
+// away or delete it. Every product mounts this same panel, so one record holds what all of them proved. The rules are in
+// record.mjs and the saving is in shelf.mjs; this file is the buttons.
+//   mountRecord({ el, product, lines, pages, owner })  → { refresh }
+//     el       the empty element the panel fills
+//     product  the name each saved line carries
+//     lines()  the lines the current run proved, for record.mjs prove(); a line a person overturned is left out by the caller
+//     pages()  [{ where, text }] of the files loaded now, to check saved lines against
+//     owner()  the name to suggest: whose files these are
+// Nothing is saved until Save is pressed, and nothing leaves the browser.
+import R from './record.mjs';
+import { shelf } from './shelf.mjs';
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n = (k, one, many = one + 's') => `${k} ${k === 1 ? one : many}`;
+const SHOWN = 50;
+const CSS = `
+.rec-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end;margin:.7rem 0}
+.rec-row label{display:flex;flex-direction:column;gap:.3rem;flex:1 1 15rem;font:600 .82rem/1.3 var(--sans);color:var(--muted)}
+.rec-row input[type=text]{font:1rem/1.3 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:.5rem;padding:.6rem .7rem;min-height:2.75rem;width:100%;box-sizing:border-box}
+.rec-row input[type=text]:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.rec-line{border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:.6rem;background:var(--bg2);padding:.8rem 1rem;margin:.6rem 0}
+.rec-line.wait{border-left-color:var(--gold)}
+.rec-line blockquote{margin:0 0 .4rem;font:1rem/1.5 var(--sans);color:var(--ink)}
+.rec-line p{margin:.15rem 0;font:.85rem/1.45 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+.rec-line button{font:600 .8rem/1 var(--sans);color:var(--muted);background:none;border:0;padding:.5rem 0;cursor:pointer;text-decoration:underline}
+.rec-say{min-height:1.4em}`;
+
+export function mountRecord({ el, product, lines, pages, owner }) {
+  if (!el) return { refresh() {} };
+  el.innerHTML = `<style>${CSS}</style>
+    <div class="rec-row"><label>Whose record?<input type="text" id="rec-owner" list="rec-owners" placeholder="client, matter or company" autocomplete="off"></label><datalist id="rec-owners"></datalist>
+      <button class="btn primary" id="rec-save" type="button" disabled>Save the proved lines</button></div>
+    <p class="rec-say" id="rec-say" role="status" aria-live="polite"></p>
+    <div id="rec-have" hidden>
+      <div class="rec-row"><label>Look something up<input type="text" id="rec-q" placeholder="for example: backup restored" autocomplete="off"></label>
+        <button class="btn ghost" id="rec-ask" type="button">Look it up</button></div>
+      <div id="rec-out"></div>
+      <div class="rec-row"><button class="btn ghost" id="rec-check" type="button">Check against the files loaded now</button>
+        <button class="btn ghost" id="rec-export" type="button">Download this record</button>
+        <button class="btn ghost" id="rec-drop" type="button">Delete this record</button></div>
+    </div>
+    <div class="rec-row"><button class="btn ghost" id="rec-import" type="button">Load a record file</button><input type="file" id="rec-file" accept="application/json,.json" hidden aria-label="Load a record file"></div>`;
+  const $ = (id) => el.querySelector('#' + id);
+  const key = () => R.ownerKey($('rec-owner').value);
+  const say = (msg, bad) => { $('rec-say').innerHTML = msg ? `<span class="${bad ? 'fail' : 'pass'}">${esc(msg)}</span>` : ''; };
+  const trouble = (e) => say(`This browser would not open the record (${(e && e.name) || 'unknown reason'}). A private window can block it.`, true);
+  const run = (f) => async (...a) => { try { await f(...a); } catch (e) { trouble(e); } };
+  let typed = false, asked = false, sure = false;
+
+  async function refresh() {
+    try {
+      const books = await shelf.list(), offered = lines().length;
+      if (!typed) $('rec-owner').value = owner() || (books.length === 1 ? books[0].owner : $('rec-owner').value);
+      $('rec-owners').innerHTML = books.map((b) => `<option value="${esc(b.owner)}">${n(b.lines, 'line')}</option>`).join('');
+      const save = $('rec-save');
+      save.disabled = offered === 0 || key() === '';
+      save.textContent = offered ? `Save ${n(offered, 'proved line')}` : 'Save the proved lines';
+      const book = key() ? await shelf.get(key()) : null, t = R.tally(book);
+      $('rec-have').hidden = t.total === 0;
+      sure = false; $('rec-drop').textContent = 'Delete this record';
+      if (!asked) { $('rec-out').innerHTML = t.total ? `<p class="hint">${n(t.total, 'line')} on record for ${esc(book.owner)}: ${Object.entries(t.products).map(([p, k]) => `${k} from ${esc(p)}`).join(', ')}${t.waiting ? `. ${n(t.waiting, 'line')} waiting to be checked against the files` : ''}.</p>` : ''; }
+    } catch (e) { trouble(e); }
+  }
+
+  const save = run(async () => {
+    const made = lines().map(R.prove), good = made.filter((m) => m.ok).map((m) => m.entry), refused = made.length - good.length;
+    let r = null;
+    await shelf.change(key(), (b) => (r = R.add(b ?? R.newBook($('rec-owner').value), good)).book);
+    asked = false; await refresh();
+    say(`Saved ${n(r.added, 'new line')}${r.already ? `; ${r.already} ${r.already === 1 ? 'was' : 'were'} already on record` : ''}${refused ? `; ${refused} did not read back word for word and ${refused === 1 ? 'was' : 'were'} left out` : ''}${r.left ? `; the record is full, so ${r.left} ${r.left === 1 ? 'was' : 'were'} turned away` : ''}.`, r.left > 0);
+  });
+
+  const card = (e) => {
+    const p = R.placeOf(e), waits = e.status !== 'retained';
+    return `<div class="rec-line${waits ? ' wait' : ''}"><blockquote>${esc(e.claim.o)}</blockquote><p>${esc(e.claim.s)} ${esc(e.claim.p)}</p><p>${esc(p.where)} · read by ${esc(p.product)}</p>${waits ? `<p><b>${e.status === 'outstanding' ? 'Its page has changed since it was saved, so it is not an answer.' : 'It came from a file and has not been checked against its page here yet.'}</b></p>` : ''}<button type="button" data-forget="${esc(e.sha256)}">Remove this line</button></div>`;
+  };
+  const look = run(async () => {
+    const r = R.ask(await shelf.get(key()), $('rec-q').value);
+    asked = r.words.length > 0;
+    if (!asked) { $('rec-out').innerHTML = '<p class="hint">Type a word or two that the line would hold.</p>'; return; }
+    const all = [...r.found, ...r.waiting], words = r.words.map((w) => `“${esc(w)}”`).join(' and ');
+    $('rec-out').innerHTML = `<p>${r.found.length ? `<span class="pass">${n(r.found.length, 'proved line')}</span> ${r.found.length === 1 ? 'holds' : 'hold'} ${words}.` : `<span class="fail">Nothing proved on this record holds ${words}.</span>`}${r.waiting.length ? ` ${n(r.waiting.length, 'more line')} ${r.waiting.length === 1 ? 'does' : 'do'}, but ${r.waiting.length === 1 ? 'needs' : 'need'} checking first.` : ''}${all.length > SHOWN ? ` The first ${SHOWN} are shown.` : ''}</p>${all.slice(0, SHOWN).map(card).join('')}`;
+  });
+
+  const check = run(async () => {
+    const now = pages();
+    if (!now.length) { say('Load the files first, then check the record against them.', true); return; }
+    let r = null;
+    await shelf.change(key(), (b) => (r = R.recheck(b, now)).book);
+    if (asked) await look(); else await refresh();
+    say(`${n(r.same, 'line')} read back the same${r.changed ? `; ${r.changed} no longer ${r.changed === 1 ? 'does' : 'do'}` : ''}${r.absent ? `; ${r.absent} ${r.absent === 1 ? 'is' : 'are'} from files that are not loaded` : ''}.`, r.changed > 0);
+  });
+
+  const save2disk = run(async () => {
+    const book = await shelf.get(key()); if (!book) return;
+    const url = URL.createObjectURL(new Blob([R.exportBook(book)], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = `record-${key().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'book'}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    say(`Saved ${n(book.entries.length, 'line')} to your device as ${a.download}.`);
+  });
+
+  const load = run(async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const got = R.importBook(await f.text());
+    if (!got.ok) { say(`Not loaded: ${got.why}.`, true); return; }
+    let r = null;
+    await shelf.change(R.ownerKey(got.book.owner), (b) => (r = R.add(b ?? R.newBook(got.book.owner), got.book.entries)).book);
+    typed = true; $('rec-owner').value = got.book.owner; asked = false; await refresh();
+    say(`Loaded ${n(r.added, 'line')} for ${got.book.owner}${r.already ? `; ${r.already} already on record` : ''}. A line from a file becomes an answer once it is checked against its page here.`);
+  });
+
+  const drop = run(async () => {
+    if (!sure) { const b = await shelf.get(key()); sure = true; $('rec-drop').textContent = `Press again to delete ${n(b ? b.entries.length : 0, 'line')}`; return; }
+    const was = $('rec-owner').value;
+    await shelf.drop(key()); asked = false; await refresh();
+    say(`Deleted the record for ${was}.`);
+  });
+
+  $('rec-owner').addEventListener('input', () => { typed = true; asked = false; say(''); refresh(); });
+  $('rec-save').addEventListener('click', save);
+  $('rec-ask').addEventListener('click', look);
+  $('rec-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); look(); } });
+  $('rec-check').addEventListener('click', check);
+  $('rec-export').addEventListener('click', save2disk);
+  $('rec-drop').addEventListener('click', drop);
+  $('rec-import').addEventListener('click', () => $('rec-file').click());
+  $('rec-file').addEventListener('change', load);
+  $('rec-out').addEventListener('click', run(async (e) => {
+    const b = e.target.closest('[data-forget]'); if (!b) return;
+    await shelf.change(key(), (book) => R.forget(book, b.getAttribute('data-forget')));
+    await look(); say('Removed that line.');
+  }));
+  refresh();
+  return { refresh };
+}
+export default mountRecord;
