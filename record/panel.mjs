@@ -111,7 +111,9 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
   });
 
   const check = run(async () => {
-    const at = key(), book = await shelf.get(at), now = await pages(from(), (book ? book.entries : []).map((e) => R.placeOf(e).where));
+    const at = key(), book = await shelf.get(at), coming = pages(from(), (book ? book.entries : []).map((e) => R.placeOf(e).where));
+    if (typeof coming.then === 'function') $('rec-say').innerHTML = '<span class="dim">Checking against the files…</span>';   // a busy tool can take seconds to hand them over
+    const now = await coming;
     if (!now.length) { say(unread() || 'Load the files first, then check the record against them.', true); return; }
     let r = null;
     await shelf.change(at, (b) => (r = R.recheck(b, now)).book);
