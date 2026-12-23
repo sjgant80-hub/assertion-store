@@ -4,9 +4,11 @@
 //   mountRecord({ el, product, lines, pages, owner })  → { refresh }
 //     el       the empty element the panel fills
 //     product  the name each saved line carries
-//     lines()  the lines the current run proved, for record.mjs prove(); a line a person overturned is left out by the caller
-//     pages()  [{ where, text }] of the files loaded now, to check saved lines against
-//     owner()  the name to suggest: whose files these are
+//     owner()  the name to suggest: whose files these are. A list of names when one run holds several (bids side by
+//              side): the panel then asks whose lines they are, so one company's lines never land in another's record
+//     lines(from)  the lines the current run proved, for record.mjs prove(); a line a person overturned is left out by the
+//              caller. from is the name picked from owner()'s list, or its one name
+//     pages(from)  [{ where, text }] of the files loaded now, to check saved lines against
 // Nothing is saved until Save is pressed, and nothing leaves the browser.
 import R from './record.mjs';
 import { shelf } from './shelf.mjs';
@@ -17,8 +19,9 @@ const SHOWN = 50;
 const CSS = `
 .rec-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end;margin:.7rem 0}
 .rec-row label{display:flex;flex-direction:column;gap:.3rem;flex:1 1 15rem;font:600 .82rem/1.3 var(--sans);color:var(--muted)}
-.rec-row input[type=text]{font:1rem/1.3 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:.5rem;padding:.6rem .7rem;min-height:2.75rem;width:100%;box-sizing:border-box}
-.rec-row input[type=text]:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.rec-row label[hidden]{display:none}
+.rec-row input[type=text],.rec-row select{font:1rem/1.3 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:.5rem;padding:.6rem .7rem;min-height:2.75rem;width:100%;box-sizing:border-box}
+.rec-row input[type=text]:focus-visible,.rec-row select:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
 .rec-line{border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:.6rem;background:var(--bg2);padding:.8rem 1rem;margin:.6rem 0}
 .rec-line.wait{border-left-color:var(--gold)}
 .rec-line blockquote{margin:0 0 .4rem;font:1rem/1.5 var(--sans);color:var(--ink)}
@@ -30,7 +33,8 @@ const CSS = `
 export function mountRecord({ el, product, lines, pages, owner }) {
   if (!el) return { refresh() {} };
   el.innerHTML = `<style>${CSS}</style>
-    <div class="rec-row"><label>Whose record?<input type="text" id="rec-owner" list="rec-owners" placeholder="client, matter or company" autocomplete="off"></label><datalist id="rec-owners"></datalist>
+    <div class="rec-row"><label id="rec-several" hidden>Whose lines?<select id="rec-from"></select></label>
+      <label>Whose record?<input type="text" id="rec-owner" list="rec-owners" placeholder="client, matter or company" autocomplete="off"></label><datalist id="rec-owners"></datalist>
       <button class="btn primary" id="rec-save" type="button" disabled>Save the proved lines</button></div>
     <p class="rec-say" id="rec-say" role="status" aria-live="polite"></p>
     <div id="rec-have" hidden>
@@ -45,16 +49,23 @@ export function mountRecord({ el, product, lines, pages, owner }) {
   const $ = (id) => el.querySelector('#' + id);
   const key = () => R.ownerKey($('rec-owner').value);
   const say = (msg, bad) => { $('rec-say').innerHTML = msg ? `<span class="${bad ? 'fail' : 'pass'}">${esc(msg)}</span>` : ''; };
-  const trouble = (e) => say(`This browser would not open the record (${(e && e.name) || 'unknown reason'}). A private window can block it.`, true);
+  const shut = (e) => `The record cannot be opened here (${(e && e.name) || 'unknown reason'}): a private window or a preview blocks it.`;
+  const trouble = (e) => say(shut(e), true);
   const run = (f) => async (...a) => { try { await f(...a); } catch (e) { trouble(e); } };
+  const names = () => [...new Set([owner()].flat().filter(Boolean))];
+  const from = () => $('rec-from').value;
   // a run can cite one line twice; it is offered, counted and saved once
-  const offer = () => [...new Map(lines().map((l) => [JSON.stringify([l.about, l.says, l.quote, l.where]), l])).values()];
+  const offer = () => [...new Map(lines(from()).map((l) => [JSON.stringify([l.about, l.says, l.quote, l.where]), l])).values()];
   let typed = false, asked = false, sure = false;
 
   async function refresh() {
     try {
-      const books = await shelf.list(), offered = offer().length;
-      if (!typed) $('rec-owner').value = owner() || (books.length === 1 ? books[0].owner : $('rec-owner').value);
+      const books = await shelf.list(), all = names(), was = from();
+      $('rec-from').innerHTML = all.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+      if (all.includes(was)) $('rec-from').value = was;
+      $('rec-several').hidden = all.length < 2;
+      const offered = offer().length;
+      if (!typed) $('rec-owner').value = from() || (books.length === 1 ? books[0].owner : $('rec-owner').value);
       $('rec-owners').innerHTML = books.map((b) => `<option value="${esc(b.owner)}">${n(b.lines, 'line')}</option>`).join('');
       const save = $('rec-save');
       save.disabled = offered === 0 || key() === '';
@@ -63,7 +74,7 @@ export function mountRecord({ el, product, lines, pages, owner }) {
       $('rec-have').hidden = t.total === 0;
       sure = false; $('rec-drop').textContent = 'Delete this record';
       if (!asked) { $('rec-out').innerHTML = t.total ? `<p class="hint">${n(t.total, 'line')} on record for ${esc(book.owner)}: ${Object.entries(t.products).map(([p, k]) => `${k} from ${esc(p)}`).join(', ')}${t.waiting ? `. ${n(t.waiting, 'line')} waiting to be checked against the files` : ''}.</p>` : ''; }
-    } catch (e) { trouble(e); }
+    } catch (e) { $('rec-say').innerHTML = `<span class="dim">${esc(shut(e))}</span>`; }   // nobody has pressed anything yet, so it is a note, not a failure
   }
 
   const save = run(async () => {
@@ -87,7 +98,7 @@ export function mountRecord({ el, product, lines, pages, owner }) {
   });
 
   const check = run(async () => {
-    const now = pages();
+    const now = pages(from());
     if (!now.length) { say('Load the files first, then check the record against them.', true); return; }
     let r = null;
     await shelf.change(key(), (b) => (r = R.recheck(b, now)).book);
@@ -120,7 +131,9 @@ export function mountRecord({ el, product, lines, pages, owner }) {
     say(`Deleted the record for ${was}.`);
   });
 
-  $('rec-owner').addEventListener('input', () => { typed = true; asked = false; say(''); refresh(); });
+  // a name typed that is one of those loaded brings its own lines with it
+  $('rec-owner').addEventListener('input', () => { typed = true; asked = false; say(''); const own = names().find((v) => R.ownerKey(v) === key()); if (own) $('rec-from').value = own; refresh(); });
+  $('rec-from').addEventListener('change', () => { typed = false; asked = false; say(''); refresh(); });
   $('rec-save').addEventListener('click', save);
   $('rec-ask').addEventListener('click', look);
   $('rec-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); look(); } });
