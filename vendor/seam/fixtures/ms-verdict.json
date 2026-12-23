@@ -1,0 +1,58 @@
+{
+  "badge": false,
+  "hash": "52dd47c0fa30ae9ae24ad0dbb0337624d10ccad9d3270d8862818be90890e9f8",
+  "spec": {
+    "benchmark": "witness",
+    "benchVersion": "1",
+    "files": [
+      "index.js"
+    ],
+    "testCommand": "npx mocha tests.js",
+    "cap": 200,
+    "operators": 13
+  },
+  "specFingerprint": "062276a624f434423c097412d50ca6dbbcd3aefb0285c74feee8544a36003633",
+  "dominantTell": {
+    "file": "index.js",
+    "survived": 2,
+    "score": 0.882,
+    "why": "surviving mutants (test-theatre)"
+  },
+  "summary": {
+    "files": 1,
+    "mutants": 17,
+    "killed": 15,
+    "survived": 2,
+    "score": 0.882,
+    "clean": false,
+    "core": 15,
+    "nonCore": 2,
+    "perFile": [
+      {
+        "file": "index.js",
+        "total": 17,
+        "killed": 15,
+        "survived": 2,
+        "score": 0.882,
+        "clean": false
+      }
+    ],
+    "perFileReport": [
+      {
+        "file": "index.js",
+        "survivors": [
+          {
+            "line": 160,
+            "mutation": ">= → >",
+            "snippet": "var isPlural = msAbs >= n * 1.5;"
+          },
+          {
+            "line": 50,
+            "mutation": "> → >=",
+            "snippet": "if (str.length > 100) {"
+          }
+        ]
+      }
+    ]
+  }
+}

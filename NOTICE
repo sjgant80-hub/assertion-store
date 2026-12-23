@@ -10,6 +10,10 @@ Credits
   assertions with regression controls and a retained/outstanding split, and the lifecycle kernel/manifest.mjs lines
   up with (learn, prepare a hashed manifest with zero writes, then execute). None of its data or code is used here.
 - Powered by the Konomi architecture, created by Thomas Frumkin. The seven-ring record state uses the Konomi fold codec.
+- DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.
+
+The seam (vendor/seam/): the kernels are vendored byte for byte and pinned by hash; see vendor/seam/NOTICE. Its
+witness verdict fixture is witness's own run on vercel/ms (https://github.com/sjgant80-hub/witness).
 
 Sources (snapshots in sources/, hashes in sources/manifest.json)
 - PubChem periodic table, National Center for Biotechnology Information, U.S. National Library of Medicine.

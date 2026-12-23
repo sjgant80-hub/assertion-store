@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Assertion Store</title>
-<meta name="description" content="A store of checked claims: every source held by its hash, every claim checked by two independent sources, controls that test the checkers before every write, and nothing kept on one source's word. First domain: the 118 chemical elements.">
+<meta name="description" content="Seal a claim, send that one record one way to an evidence-and-receipts far end, and check its receipt against your own hash. A store of checked facts behind it: every claim backed by two sources held by their hashes.">
 <meta name="theme-color" content="#02070c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -12,54 +12,180 @@
 .wall text{font:500 13px var(--sans);fill:var(--ink)} .wall .sm{font-size:11.5px;fill:var(--soft)} .wall .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .wall .go{stroke:var(--cyan);stroke-width:1.6;fill:none} .wall .no{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 4} .wall .gd{stroke:var(--gold)}
 .glass input[type=text]{width:100%;font:500 15px var(--mono);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
 .rings{font:500 13px var(--mono);color:var(--soft)} .rings b{color:var(--cyan)} .rings s{color:var(--muted)}
+.first .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px;align-items:center}
+.first .wrap{padding-block:7vh}
+.first h1{font-size:clamp(34px,4.4vw,56px);max-width:none;text-wrap:balance}
+.first .sub{margin-top:18px;font-size:clamp(15px,1.6vw,18px)}
+.first .cta{margin-top:24px}
+.cross{margin-top:0;text-align:left;min-width:0}
+.cross label,.seamform label{display:flex;margin-top:10px;width:100%}
+.cross input[type=text],.cross select,.cross textarea,.seamform input[type=text],.seamform textarea{width:100%;font:500 13px var(--mono);padding:10px 10px;text-transform:none;letter-spacing:0}
+.cross textarea,.seamform textarea{min-height:76px}
+.f3{display:grid;grid-template-columns:1.25fr 1.1fr 1fr;gap:8px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more{margin-top:12px}
+.more summary{font:500 12px var(--mono);color:var(--muted);cursor:pointer;min-height:28px}
+.more summary:hover{color:var(--cyan)}
+.cross .row{margin-top:14px}
+.hashes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.hbox{min-width:0}
+.hbox .lab{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hbox code{display:block;margin-top:8px;font-size:13.5px;line-height:1.55}
+.hbox .dim{font:500 12px var(--mono);margin-top:6px}
+.hbox.same{border-color:var(--cyan)} .hbox.differ{border-color:var(--red)} .hbox.differ code{color:var(--red)}
+.exports{margin-top:22px}
+#wire{white-space:pre-wrap;overflow-wrap:anywhere;font:500 12px/1.6 var(--mono);color:var(--soft);max-height:340px;overflow:auto;margin:0}
+.seamform code{overflow-wrap:anywhere}
+.srow .nm{min-width:0} .srow .nm b,.srow .nm span{overflow-wrap:anywhere}
+.srow.side{background:transparent} .srow.side .nm b{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.seamform .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0}
+.seamform .stack{margin-top:14px}
+@media(max-width:920px){.first .grid{grid-template-columns:minmax(0,1fr)}.first{align-items:flex-start}.first .hero-shade{background:rgba(2,7,12,.68)}.first .wrap{padding-block:5vh 8vh}.first .cta{gap:10px;margin-top:18px}.first .cta .btn{padding:10px 14px;font-size:12.5px;min-height:44px}.first .grid{gap:22px}}
+@media(max-width:600px){.f2,.hashes{grid-template-columns:minmax(0,1fr)}.f3{grid-template-columns:1fr 1fr}.f3 label:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header class="hero" id="top">
-  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed."></canvas>
+<header class="hero first" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of the store's claims: cyan when it passed, red when it failed."></canvas>
   <div class="hero-shade"></div>
-  <div class="wrap">
-    <p class="eyebrow">AI Native Solutions · Kar · The Assertion Store</p>
-    <h1>Claims, checked twice. <em>Nothing kept on one source's word.</em></h1>
-    <p class="sub" id="subLine">The store is built from the sources on file.</p>
-    <div class="cta"><a class="btn primary" href="#result">See what it kept</a><a class="btn ghost" href="#glass">Try to fool it</a></div>
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">AI Native Solutions · Kar · The Assertion Store</p>
+      <h1>Your claim, crossed. <em>One hash<br>at both ends.</em></h1>
+      <p class="sub">Seal a claim in your browser, send that one record one way to an evidence-and-receipts far end, and check its receipt against your own hash.</p>
+      <div class="cta"><a class="btn ghost" href="#seam">What crossed</a><a class="btn ghost" href="#result">The checked facts</a></div>
+    </div>
+    <div class="glass cross">
+      <h3>Cross your own claim</h3>
+      <label>Start from<select id="cex">
+        <option value="element">A claim the far end can check</option>
+        <option value="split">A claim the two sources split on</option>
+        <option value="witness">A real mutation-gate verdict</option>
+        <option value="cite">A policy line, cited</option>
+        <option value="own">My own claim</option>
+      </select></label>
+      <div class="f3">
+        <label>Subject<input type="text" id="cs" value="element 26" autocomplete="off"></label>
+        <label>Predicate<input type="text" id="cp" value="symbol" autocomplete="off"></label>
+        <label>Object<input type="text" id="co" value="Fe" autocomplete="off"></label>
+      </div>
+      <div class="f2">
+        <label>Where it came from<input type="text" id="cprov" value="PubChem periodic table" autocomplete="off"></label>
+        <label>How it is checked<input type="text" id="ccheck" value="read row 26 of the table" autocomplete="off"></label>
+      </div>
+      <details class="more"><summary>Cite a source, or load your file</summary>
+        <label>Source text<textarea id="csource" spellcheck="false"></textarea></label>
+        <label>The line that says it<input type="text" id="cquote" autocomplete="off"></label>
+        <label>A claim, witness file or receipt<input type="file" id="cfile" accept=".json,application/json"></label>
+        <p class="hint" id="cfileNote">Nothing loaded.</p>
+      </details>
+      <details class="more"><summary>The far end, and ways to break it</summary>
+        <label>Far end address<input type="text" id="cto" value="seam/evidence-receipts" autocomplete="off" spellcheck="false"></label>
+        <label>On the way<select id="cbreak">
+          <option value="none">Send it as it is</option>
+          <option value="char">Add one character to the object</option>
+          <option value="capital">Turn one capital over</option>
+          <option value="swap">Swap in another claim</option>
+          <option value="retained">Claim it is already retained</option>
+          <option value="reply">Rewrite the far end's reply</option>
+        </select></label>
+      </details>
+      <div class="row"><button id="cross" class="btn primary" type="button">Cross</button></div>
+      <p class="out" id="crossOut" aria-live="polite">Press Cross. The hash sealed here has to come back.</p>
+    </div>
   </div>
   <p class="facet" id="facet" aria-live="polite">Point at a face of the crystal.</p>
 </header>
 
-<section class="pad" id="plain">
+<section class="pad" id="seam">
+  <div class="wrap">
+    <p class="kline reveal">The seam</p>
+    <h2 class="claim reveal">One record goes across. <b>The hash has to come back.</b></h2>
+    <div class="hashes reveal">
+      <div class="box hbox" id="boxSent"><div class="lab">Sealed here</div><code id="hSent">nothing crossed yet</code><div class="dim" id="bSent"></div></div>
+      <div class="box hbox" id="boxBack"><div class="lab">Returned by the far end</div><code id="hBack">nothing crossed yet</code><div class="dim" id="bBack"></div></div>
+    </div>
+    <div class="stack reveal" id="crossChecks">
+      <div class="srow"><div class="d">1</div><div class="nm"><b>One record, one way</b><span>Six fields cross and nothing else.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>A proposal first</b><span>It arrives provisional, whatever it says.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>Same hash, same bytes</b><span>The far end computes both with its own code.</span></div></div>
+    </div>
+    <div class="row exports reveal">
+      <button id="exportDl" class="btn ghost" type="button" disabled>Download the receipt</button>
+      <button id="exportCopy" class="btn ghost" type="button" disabled>Copy it</button>
+      <button id="forget" class="btn ghost" type="button" hidden>Forget this far end's key</button>
+    </div>
+    <p class="reveal dim" id="exportNote">Cross a claim to get its receipt.</p>
+    <p class="reveal dim" id="tallyLine"></p>
+    <details class="more reveal"><summary>The bytes that crossed, and the reply</summary><pre id="wire">Press Cross first.</pre></details>
+    <div class="stats" id="seamStats">The seam's receipts.</div>
+
+    <details class="honest reveal" id="checkBox"><summary>Check a receipt someone sends you</summary><div class="in seamform">
+      <p>Load the file or paste it. It is settled again here from its own parts.</p>
+      <label>The receipt file<input type="file" id="vfile" accept=".json,application/json"></label>
+      <label>Or paste it<textarea id="vtext" spellcheck="false"></textarea></label>
+      <label>The source as it reads now, for a cited claim<textarea id="vsource" spellcheck="false"></textarea></label>
+      <div class="row" style="margin-top:12px"><button id="verify" class="btn primary" type="button">Check it</button></div>
+      <div id="verifyOut" class="out" aria-live="polite"></div>
+    </div></details>
+    <details class="honest reveal"><summary>Ask what has crossed</summary><div class="in seamform">
+      <p>Only records that crossed, check out again and were retained can answer. A claim that never crossed grounds nothing.</p>
+      <div class="f3"><label>Subject<input type="text" id="as" value="element 26" autocomplete="off"></label><label>Predicate<input type="text" id="ap" value="symbol" autocomplete="off"></label><label>Object<input type="text" id="ao" value="Fe" autocomplete="off"></label></div>
+      <div class="row" style="margin-top:12px"><button id="askx" class="btn primary" type="button">Ask</button></div>
+      <p class="out" id="askxOut" aria-live="polite"></p>
+    </div></details>
+    <details class="honest reveal"><summary>What the far end holds</summary><div class="in seamform">
+      <p>The evidence and receipts at that address, newest first.</p>
+      <div class="row"><button id="ledgerBtn" class="btn primary" type="button">List them</button></div>
+      <div id="ledgerOut" class="out" aria-live="polite"></div>
+    </div></details>
+    <details class="honest reveal"><summary>Run the attacks here</summary><div class="in seamform">
+      <p>Change every character of your claim on the wire and of the reply, one at a time, and count what gets through.</p>
+      <div class="row"><button id="drillBtn" class="btn primary" type="button">Attack it</button></div>
+      <div id="drillOut" class="out" aria-live="polite"></div>
+    </div></details>
+    <details class="honest reveal"><summary>Point it at your own endpoint</summary><div class="in">
+      <p><b>The contract.</b> <a href="seam/CONTRACT.md">seam/1</a>: POST one envelope, answer one receipt carrying the record hash you computed yourself. Test vectors are in it.</p>
+      <p><b>The swap.</b> Change the far end address above to your endpoint. Nothing else on this side changes.</p>
+      <p><b>A mirror to read.</b> <a href="tools/seam-server.mjs">tools/seam-server.mjs</a> is the same far end over HTTP: run it with Node and point the page at it.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="plain">
   <div class="wrap">
     <p class="kline reveal">In plain words</p>
     <h2 class="claim reveal">A memory of checked facts, <b>that checks its own checkers.</b></h2>
     <div class="acts">
-      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A store of claims. Each one says where it came from, the exact bytes it was checked against, how it was checked, and whether it is kept. A claim is kept only when two independent sources back it and none contradicts it.</p></div>
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A store of claims. Each says where it came from, the bytes it was checked against, and whether it is kept: only when two independent sources back it and none contradicts it.</p></div>
       <div class="act reveal"><div class="n">WHAT IS PROVED</div><p id="provedLine">The claims and the seal are on file.</p></div>
-      <div class="act reveal"><div class="n">START HERE</div><p>See what it kept and what waits. Then type a claim of your own under "Try to fool it": your browser checks it against the same two sources, with the same code.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Cross a claim at the top and keep its receipt. Then see what the store kept, and try to fool it.</p></div>
     </div>
   </div>
 </section>
 
-<section class="pad alt" id="result">
+<section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">The first domain: the 118 chemical elements</p>
     <h2 class="claim reveal">Every symbol, name and weight. <b>Kept, or waiting with a reason.</b></h2>
+    <p class="lede reveal" id="subLine">The store is built from the sources on file.</p>
     <div class="stats" id="receipts">The receipts come from the run on file.</div>
     <p class="reveal" id="readLine">Each number above opens the file it was counted from.</p>
     <details class="honest reveal"><summary>The claims that wait, and why</summary><div class="in" id="waiting">Each claim the store would not keep is listed here with both sources' words.</div></details>
   </div>
 </section>
 
-<section class="pad" id="claims">
+<section class="pad alt" id="claims">
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed and sealed <b>before the run.</b></h2>
-    <div class="stack reveal" id="claimStack">Each claim and its result is listed here.</div>
     <p class="reveal" id="sealLine">The seal is on file.</p>
+    <details class="honest reveal"><summary>Each claim, and how it came out</summary><div class="in"><div class="stack" id="claimStack">Each claim and its result is listed here.</div></div></details>
     <details class="honest reveal"><summary>Each claim and its pass mark, word for word</summary><div class="in" id="bars">Each bar, as CLAIMS.md words it.</div></details>
   </div>
 </section>
 
-<section class="pad alt" id="how">
+<section class="pad" id="how">
   <div class="wrap">
     <p class="kline reveal">How it works</p>
     <h2 class="claim reveal">Two sources, a test for the testers, <b>and a count that never averages.</b></h2>
@@ -72,16 +198,18 @@
       <rect class="bx" x="560" y="186" width="190" height="70" rx="8"/><text x="655" y="214" text-anchor="middle">Waiting</text><text class="sm" x="655" y="234" text-anchor="middle">kept forever, with its reason</text>
       <path class="go" d="M130 140 L170 80"/><path class="go" d="M130 156 L170 216"/><path class="go" d="M330 80 L370 130"/><path class="go" d="M330 216 L370 166"/><path class="go" d="M520 134 L560 80"/><path class="no" d="M520 162 L560 216"/>
     </svg></div>
-    <div class="stack reveal">
-      <div class="srow"><div class="d">2</div><div class="nm"><b>Sources intact</b><span>Every source it cites still has the hash it carries.</span></div></div>
-      <div class="srow"><div class="d">3</div><div class="nm"><b>The canonical source backs it</b><span>Re-read where it came from: a misquote stops here.</span></div></div>
-      <div class="srow"><div class="d">5</div><div class="nm"><b>An independent source backs it</b><span>Another publisher, another reader. One source alone keeps nothing.</span></div></div>
-      <div class="srow"><div class="d">7</div><div class="nm"><b>Nothing contradicts it</b><span>One solid "no" blocks it, however many say yes.</span></div></div>
-      <div class="srow"><div class="d">11</div><div class="nm"><b>The controls were clean</b><span>Every checker passed every known answer at the write.</span></div></div>
-      <div class="srow"><div class="d">13</div><div class="nm"><b>Outside the training part</b><span>No element it names was ever shown to a model, so grounding is not circular.</span></div></div>
-      <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
-    </div>
-    <p class="reveal">Seven rings, one per guard, each named by a prime. A record's state is the product of the primes it lights: the first five (2310) means kept; all seven (510510) means it may check a model.</p>
+    <details class="honest reveal"><summary>The seven guards, ring by ring</summary><div class="in">
+      <div class="stack">
+        <div class="srow"><div class="d">2</div><div class="nm"><b>Sources intact</b><span>Every source it cites still has the hash it carries.</span></div></div>
+        <div class="srow"><div class="d">3</div><div class="nm"><b>The canonical source backs it</b><span>Re-read where it came from: a misquote stops here.</span></div></div>
+        <div class="srow"><div class="d">5</div><div class="nm"><b>An independent source backs it</b><span>Another publisher, another reader. One source alone keeps nothing.</span></div></div>
+        <div class="srow"><div class="d">7</div><div class="nm"><b>Nothing contradicts it</b><span>One solid "no" blocks it, however many say yes.</span></div></div>
+        <div class="srow"><div class="d">11</div><div class="nm"><b>The controls were clean</b><span>Every checker passed every known answer at the write.</span></div></div>
+        <div class="srow"><div class="d">13</div><div class="nm"><b>Outside the training part</b><span>No element it names was ever shown to a model, so grounding is not circular.</span></div></div>
+        <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
+      </div>
+      <p>Seven rings, one per guard, each named by a prime. A record's state is the product of the primes it lights: the first five (2310) means kept; all seven (510510) means it may check a model.</p>
+    </div></details>
     <p class="reveal">Every write takes two moves. The store prepares on a copy and fixes every record it would write in a manifest, by hash, with zero writes. Then it executes, and only if nothing has changed since.</p>
     <details class="honest reveal"><summary>The learning manifest, before the one write</summary><div class="in" id="manifestBox">The manifest of the run's batch, prepared and then executed.</div></details>
     <details class="honest reveal"><summary>Two claims, followed through the real run</summary><div class="in" id="trace">Two records from the run, ring by ring.</div></details>
@@ -92,23 +220,29 @@
       <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
       <p><b>Prepare, then execute.</b> <a href="kernel/manifest.mjs">manifest.mjs</a> works out a write on a copy and fixes it by hash; the write happens only if that manifest still matches.</p>
       <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
-      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 392 planted bugs across the seven kernels: every one must be caught.</p>
+      <p><b>The one record.</b> <a href="vendor/seam/assertion.mjs">assertion.mjs</a>: six fields, one hash, and the one-way guard that makes every arrival a proposal.</p>
+      <p><b>The sender.</b> <a href="vendor/seam/crossing.mjs">crossing.mjs</a>: cite-or-refuse, witness files read as claims, the settle that compares the hashes, the receipt.</p>
+      <p><b>The far end.</b> <a href="vendor/seam/farend.mjs">farend.mjs</a>, written apart from the sender with its own hash, checks element claims through <a href="kernel/seamstore.mjs">seamstore.mjs</a> and signs what it says.</p>
+      <p><b>Where it runs.</b> <a href="seam-sw.js">seam-sw.js</a> is the far end as this site's service worker; <a href="vendor/seam/drill.mjs">drill.mjs</a> attacks both ends.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run and the receipts, then plants bugs in every kernel: each one must be caught.</p>
     </div></details>
   </div>
 </section>
 
-<section class="pad" id="steps">
+<section class="pad alt" id="steps">
   <div class="wrap">
     <p class="kline reveal">How it was made</p>
     <h2 class="claim reveal">What it does, why, the seed, a simulation, <b>then the build.</b></h2>
-    <div class="stack reveal">
-      <div class="srow"><div class="d">1</div><div class="nm"><b><a href="steps/1-what-it-does.md">What it does</a></b><span>Checked claims, six fields each, a guarded write.</span></div></div>
-      <div class="srow"><div class="d">2</div><div class="nm"><b><a href="steps/2-why-we-need-it.md">Why we need it</a></b><span>Small models can only be checked on sums. This checks facts.</span></div></div>
-      <div class="srow"><div class="d">3</div><div class="nm"><b><a href="steps/3-the-seed.md">The seed</a></b><span>Thirteen rules, each there because a named risk gets through without it.</span></div></div>
-      <div class="srow"><div class="d">4</div><div class="nm"><b><a href="steps/4-simulation.md">The simulation</a></b><span>A hundred made-up worlds, four attacks, each guard switched off in turn.</span></div></div>
-      <div class="srow"><div class="d">5</div><div class="nm"><b><a href="steps/5-the-answer.md">The answer</a></b><span>This store, sealed, run, and gated.</span></div></div>
-      <div class="srow gold"><div class="d">6</div><div class="nm"><b>Grounding the small models</b><span>Next, as a build of its own with its own claims and seal.</span><span class="tag gd">to come</span></div></div>
-    </div>
+    <details class="honest reveal"><summary>The five steps, as written, and the next</summary><div class="in">
+      <div class="stack">
+        <div class="srow"><div class="d">1</div><div class="nm"><b><a href="steps/1-what-it-does.md">What it does</a></b><span>Checked claims, six fields each, a guarded write.</span></div></div>
+        <div class="srow"><div class="d">2</div><div class="nm"><b><a href="steps/2-why-we-need-it.md">Why we need it</a></b><span>Small models can only be checked on sums. This checks facts.</span></div></div>
+        <div class="srow"><div class="d">3</div><div class="nm"><b><a href="steps/3-the-seed.md">The seed</a></b><span>Thirteen rules, each there because a named risk gets through without it.</span></div></div>
+        <div class="srow"><div class="d">4</div><div class="nm"><b><a href="steps/4-simulation.md">The simulation</a></b><span>A hundred made-up worlds, four attacks, each guard switched off in turn.</span></div></div>
+        <div class="srow"><div class="d">5</div><div class="nm"><b><a href="steps/5-the-answer.md">The answer</a></b><span>This store, sealed, run, and gated.</span></div></div>
+        <div class="srow gold"><div class="d">6</div><div class="nm"><b>Grounding the small models</b><span>Next, as a build of its own with its own claims and seal.</span><span class="tag gd">to come</span></div></div>
+      </div>
+    </div></details>
     <details class="honest reveal"><summary>What the simulation found, and the rule it changed</summary><div class="in" id="simStack">The simulation's findings, from sim/result.json.</div></details>
   </div>
 </section>
@@ -132,32 +266,41 @@
       <input type="text" id="secs" value="30" inputmode="numeric" aria-label="Seconds a person takes per look-up" autocomplete="off">
       <div class="row" style="margin-top:14px"><button id="costBtn" class="btn primary" type="button">Work it out</button></div>
       <p class="out" id="costOut" aria-live="polite">Press the button.</p></div>
-    <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. The last line rebuilds the store and checks it is this run, byte for byte.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. Rebuild the store, check the seam's receipts, or run the far end over HTTP.</p>
       <pre>git clone https://github.com/sjgant80-hub/assertion-store
 cd assertion-store
 node --test
 node tools/seal.mjs --check
-node tools/populate.mjs --check</pre></div>
+node tools/populate.mjs --check
+node tools/seam-verify.mjs data/seam/roundtrip.json
+node tools/seam-server.mjs</pre></div>
     <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
       <p><b>Two sources can share a mistake.</b> Both descend from the same naming and weighing body. An error made there reaches both, and the store would keep it. The simulation found exactly this: the only false claims no guard caught.</p>
       <p><b>Kept means backed, not proven true.</b> A kept claim is one both sources state. For the 34 elements with no standard atomic weight, a kept weight means both sources picked the same isotope.</p>
       <p><b>The attacks are ours.</b> They show the guards work on the real store against the failures we thought of, not against every failure.</p>
       <p><b>One domain so far.</b> The rules are general; only the elements are checked here. A new domain needs its own sources, readers and controls.</p>
       <p><b>No model is claimed to improve.</b> Grounding the small models is the next build, with its own sealed claims.</p>
+      <p><b>The far end on this page is our mirror.</b> It speaks the published contract in your browser. Another system takes its place by speaking the same contract at its address.</p>
+      <p><b>A new far end is trusted on first use.</b> Its signing key is pinned at the first verified reply; after that, another key or no signature is refused.</p>
+      <p><b>Cite-or-refuse reads words, not meaning.</b> It checks that the line is in the source and says the object. A person reads the line.</p>
+      <p><b>The far end checks element claims.</b> Any other claim is held there as a proposal, never retained.</p>
     </div></details>
     <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in">
       <p><b>Whoever runs the work.</b> Every fact a team relies on, checked against named sources, with a reason for every one it will not vouch for.</p>
+      <p><b>The compliance reviewer.</b> Send one claim across and file the signed receipt: the same hash at both ends, checked again by anyone with this page or one command.</p>
+      <p><b>The engineer.</b> A short contract with test vectors, the far end in plain JavaScript, and one address to change.</p>
       <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. What a person would spend on the same checks is worked out on this page from the run and a published wage; no deployment's own saving has been measured yet.</p>
-      <p><b>The technology lead.</b> Five small kernels with no network code, each attacked by planted bugs on every push. Sources are pinned by hash; nothing leaves the machine.</p>
+      <p><b>The technology lead.</b> Small pure kernels, each attacked by planted bugs on every push. Sources are pinned by hash.</p>
+      <p><b>Security.</b> Nothing you type leaves the browser until you point the far end at an address of your choosing, and then only one record goes.</p>
       <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing kept or waiting is ever deleted; a record that arrives bent is refused at the door, never stored. A checker that fails a known answer stops every write.</p>
       <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
       <p><b>The board.</b> An AI's answers are only as good as what checks them. This is the checker, with its limits on the page.</p>
-      <p><b>Rolling it out.</b> Pick a domain with public sources. Hash them. Write true and false controls. Propose claims; keep what two sources back; check your model against the held-out part.</p>
+      <p><b>Rolling it out.</b> Pick a domain with public sources. Hash them. Write true and false controls. Propose claims; keep what two sources back; send what you rely on across the seam.</p>
       <p><b>Supply and support.</b> Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement. The code keeps running without us.</p>
     </div></details>
     <details class="honest reveal"><summary>Credits and sources</summary><div class="in">
       <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
-      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used. The prepare-then-execute write and the manifest's field names line up with that store's lifecycle, so a future bridge can read both; every count is ours.</p>
+      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used. The prepare-then-execute write and the manifest's field names line up with that store's lifecycle, and the far end's receipts carry them; every count is ours.</p>
       <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
       <p><b>The wage</b> is the U.S. Bureau of Labor Statistics median hourly wage for compliance officers (<a href="costs/manifest.json">OEWS, 2025</a>), held by its hash like the sources.</p>
       <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>
@@ -168,11 +311,13 @@ node tools/populate.mjs --check</pre></div>
 <footer>
   <div class="wrap frow">
     <div><div class="brand">The Assertion Store</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · support agreed per deployment, in each deployment's agreement<br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
-    <div class="taglist"><span>›</span> Two sources, or it waits.<br><span>›</span> Kept, or waiting. Shown either way.</div>
+    <div class="taglist"><span>›</span> Two sources, or it waits.<br><span>›</span> One record, one way, one hash.</div>
   </div>
 </footer>
 <script type="module">
 /*KERNELS*/
+
+/*SEAMAPP*/
 
 /*APP*/
 </script>

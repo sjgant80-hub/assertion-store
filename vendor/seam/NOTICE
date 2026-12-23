@@ -1,0 +1,12 @@
+The seam kernels, vendored byte for byte from the estate's bridge repository (built by Kar for Simon Gant), MIT.
+SOURCE.json pins each file by sha256; test/seam.test.mjs checks they are unchanged.
+
+The DSI design — distributed synthetic intelligence, the verified-assertion store, its write gate and regression
+controls — is Gary W. Floyd's:
+Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic
+Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026.
+
+Powered by the Konomi architecture, created by Thomas Frumkin.
+
+The mutation-gate verdict in fixtures/ is witness's own run on vercel/ms, from the witness repository
+(https://github.com/sjgant80-hub/witness).

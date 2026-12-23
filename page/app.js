@@ -181,6 +181,7 @@ const ready = (async () => {
   $('ground').addEventListener('click', ground);
   $('rebuild').addEventListener('click', rebuild);
   $('costBtn').addEventListener('click', priceIt);
+  await seamBoot();
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.state && S.state.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'run to come'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);

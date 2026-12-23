@@ -1,0 +1,76 @@
+{
+ "v": "seam-crossing/1",
+ "at": "2026-12-23T16:37:02.093Z",
+ "to": "http://127.0.0.1:59534/evidence-receipts",
+ "sent": "{\"record\":{\"check_method\":\"read row 26 of the table\",\"claim\":{\"o\":\"Fe\",\"p\":\"symbol\",\"s\":\"element 26\"},\"confidence\":0,\"provenance\":\"PubChem periodic table\",\"sha256\":\"c158a307ee8066fdd9f12b300d3b7c441628c2d8951dd8385ffa5bed1f4d8cc2\",\"status\":\"provisional\"},\"v\":\"seam/1\"}",
+ "reply": {
+  "v": "seam-receipt/1",
+  "endpoint": "evidence-receipts mirror",
+  "wire_sha256": "06a57c7c82c20ce2888f8d1922292c33942aed6f791bc618ba49d3f09e78bf03",
+  "received_sha256": "c158a307ee8066fdd9f12b300d3b7c441628c2d8951dd8385ffa5bed1f4d8cc2",
+  "record_sha256": "c158a307ee8066fdd9f12b300d3b7c441628c2d8951dd8385ffa5bed1f4d8cc2",
+  "sender_status": "provisional",
+  "match": true,
+  "held_as": "retained",
+  "verdict": "PASS",
+  "why": "element 26, symbol \"Fe\": the canonical source and an independent one say this, and nothing contradicts it",
+  "stage": "LEARNING_EXECUTED",
+  "checks": [
+   {
+    "id": "one-record",
+    "ok": true,
+    "detail": "exactly one record arrived: six fields and nothing else"
+   },
+   {
+    "id": "hash",
+    "ok": true,
+    "detail": "the record hash was recomputed here and matches the one sealed"
+   },
+   {
+    "id": "one-way",
+    "ok": true,
+    "detail": "it arrived as a proposal, so it was held as provisional before anything else"
+   },
+   {
+    "id": "own-check",
+    "ok": true,
+    "detail": "element 26, symbol \"Fe\": the canonical source and an independent one say this, and nothing contradicts it"
+   }
+  ],
+  "record": {
+   "check_method": "read row 26 of the table",
+   "claim": {
+    "o": "Fe",
+    "p": "symbol",
+    "s": "element 26"
+   },
+   "confidence": 0,
+   "provenance": "PubChem periodic table",
+   "sha256": "c158a307ee8066fdd9f12b300d3b7c441628c2d8951dd8385ffa5bed1f4d8cc2",
+   "status": "retained"
+  },
+  "manifest": {
+   "canonical_source_sha256": "6abc1932a117fccc4c61bf9cdbcf96a0355beac82cddba82bd436e6ce4aee72a",
+   "database_writes": 1,
+   "index_sha256": "cc863037262480311cab92274e517c48da73b6007f34cab3bc24c8a8ebb1703a",
+   "learning_pages": 1,
+   "original_assertions": 1,
+   "outstanding_assertions": 0,
+   "regression_controls": 20,
+   "requests": 1,
+   "retained_provisional_assertions": 1,
+   "stage": "LEARNING_EXECUTED",
+   "store_sha256": "91b6b1cd71cd4701d441c2b61e52f8bc2a61dd403421bc074e538b32ac420833",
+   "tasks_sha256": "e7d65ed5d21686f700b1f6a0eb2be126a647defc6073d11dc65d61cde8edeb08"
+  },
+  "at": "2026-12-23T16:37:02.039Z",
+  "receipt_sha256": "9ffe3dfc851df4b88403eaa889bac88620b694cc84f4240f4d00d42c06c421aa",
+  "signature": {
+   "alg": "Ed25519",
+   "public_key": "YCMyr0jmU5gzuA9bYnxzLO0OM6RcOt6/W1Mfz86YgKE=",
+   "sig": "L1dlEWcaAhhF7R35CHRwctFezedh3sW4MWj5mnc/geXsyx3fSvEO+Gz325Q0o3Roul4kaNuZjNCbn+q3uGghDw=="
+  }
+ },
+ "outcome": "crossed-and-verified",
+ "sha256": "b20fb5cfddf8a23dee7ce697089b8124759a50e1df4a47ef97efa6ac06273d7a"
+}

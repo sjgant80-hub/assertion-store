@@ -1,4 +1,5 @@
-// make-page.mjs — build index.html in two steps (the house kit's builder, as vendored from genesis-seed).
+// make-page.mjs — build index.html in two steps (the house kit's builder, as vendored from genesis-seed), and
+// seam-sw.js, the seam's mirror far end as a service worker, from page/sw.js and the same kernels.
 //   1 build()   page/template.html with every kernel inlined byte for byte in its own scope (its import lines rewritten
 //               to read the scopes before it, its "export " keywords and default-export line dropped), then the page script
 //   2 bake()    run that same page script here, over a stand-in for the page, and write what it renders (every number,
@@ -18,10 +19,14 @@ export const KERNELS = [
   ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'],
   // the store's own gated kernels, in the order they import each other
   ['SHA256', 'kernel/sha256.mjs'], ['ELEMENTS', 'kernel/elements.mjs'], ['STORE', 'kernel/store.mjs'], ['JUDGE', 'kernel/claims.mjs'], ['RUN', 'kernel/run.mjs'], ['MANIFEST', 'kernel/manifest.mjs'], ['COST', 'kernel/cost.mjs'],
+  // the seam: the one record, the sender, the far end and the drill that attacks both (vendored, pinned by hash)
+  ['NODECRYPTO', 'page/nodecrypto.mjs'], ['ASSERTION', 'vendor/seam/assertion.mjs'], ['SEAM', 'vendor/seam/crossing.mjs'], ['FAREND', 'vendor/seam/farend.mjs'], ['DRILL', 'vendor/seam/drill.mjs'],
 ];
-const ALIAS = {};
+// the mirror far end: what seam-sw.js carries, in dependency order
+export const MIRROR = [...['SHA256', 'ELEMENTS', 'STORE', 'MANIFEST', 'NODECRYPTO', 'ASSERTION', 'FAREND'].map((ns) => KERNELS.find(([k]) => k === ns)), ['SEAMSTORE', 'kernel/seamstore.mjs']];
+const ALIAS = { 'node:crypto': 'NODECRYPTO' };
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'subLine', 'provedLine', 'receipts', 'readLine', 'waiting', 'claimStack', 'sealLine', 'bars', 'trace', 'simStack', 'drillStack', 'manifestBox'];
+export const BAKED = ['facet', 'subLine', 'provedLine', 'receipts', 'readLine', 'waiting', 'claimStack', 'sealLine', 'bars', 'trace', 'simStack', 'drillStack', 'manifestBox', 'seamStats'];
 const LF = (s) => s.split('\r\n').join('\n');
 // nsOf(spec, from) → the scope an import reads: the kernel at that exact path, else the one file of that name
 const nsOf = (spec, from) => {
@@ -50,13 +55,19 @@ export function body(src, file) {
   const code = LF(src).split('\n').filter((l) => !l.startsWith('export default ') && !/^export\s*\{[^}]*\}\s*;?\s*$/.test(l)).map((l) => rewrite(l, file) ?? l).join('\n').replace(/^export /gm, '').trim();
   return { code, names };
 }
+const reader = (root) => (p) => LF(readFileSync(`${root}/${p}`, 'utf8'));
+const inline = (read, list) => list.map(([ns, file]) => {
+  const { code, names } = body(read(file), file);
+  return `// ${file}, inlined byte for byte (imports read the scopes above; export removed)\nconst ${ns} = (() => {\n${code}\nreturn { ${names.join(', ')} };\n})();`;
+}).join('\n\n');
 export function build(root = '.') {
-  const read = (p) => LF(readFileSync(`${root}/${p}`, 'utf8'));
-  const kernels = KERNELS.map(([ns, file]) => {
-    const { code, names } = body(read(file), file);
-    return `// ${file}, inlined byte for byte (imports read the scopes above; export removed)\nconst ${ns} = (() => {\n${code}\nreturn { ${names.join(', ')} };\n})();`;
-  }).join('\n\n');
-  return read('page/template.html').replace('/*HOUSE_CSS*/', () => read('vendor/house/house.css').trim()).replace('/*KERNELS*/', () => kernels).replace('/*APP*/', () => read('page/app.js').trim());
+  const read = reader(root);
+  return read('page/template.html').replace('/*HOUSE_CSS*/', () => read('vendor/house/house.css').trim()).replace('/*KERNELS*/', () => inline(read, KERNELS)).replace('/*SEAMAPP*/', () => read('page/seam.js').trim()).replace('/*APP*/', () => read('page/app.js').trim());
+}
+/** mirror(root) → seam-sw.js as it should read now. */
+export function mirror(root = '.') {
+  const read = reader(root);
+  return read('page/sw.js').replace('/*KERNELS*/', () => inline(read, MIRROR));
 }
 
 const escText = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -113,5 +124,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync('data', { recursive: true });
   writeFileSync('data/state.json', stateNow());
   writeFileSync('index.html', await page());
-  console.log('data/state.json written · index.html built and baked');
+  writeFileSync('seam-sw.js', mirror());
+  console.log('data/state.json written · index.html built and baked · seam-sw.js built');
 }

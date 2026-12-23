@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Assertion Store</title>
-<meta name="description" content="A store of checked claims: every source held by its hash, every claim checked by two independent sources, controls that test the checkers before every write, and nothing kept on one source's word. First domain: the 118 chemical elements.">
+<meta name="description" content="Seal a claim, send that one record one way to an evidence-and-receipts far end, and check its receipt against your own hash. A store of checked facts behind it: every claim backed by two sources held by their hashes.">
 <meta name="theme-color" content="#02070c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -167,54 +167,180 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
 .wall text{font:500 13px var(--sans);fill:var(--ink)} .wall .sm{font-size:11.5px;fill:var(--soft)} .wall .bx{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .wall .go{stroke:var(--cyan);stroke-width:1.6;fill:none} .wall .no{stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 4} .wall .gd{stroke:var(--gold)}
 .glass input[type=text]{width:100%;font:500 15px var(--mono);padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
 .rings{font:500 13px var(--mono);color:var(--soft)} .rings b{color:var(--cyan)} .rings s{color:var(--muted)}
+.first .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:36px;align-items:center}
+.first .wrap{padding-block:7vh}
+.first h1{font-size:clamp(34px,4.4vw,56px);max-width:none;text-wrap:balance}
+.first .sub{margin-top:18px;font-size:clamp(15px,1.6vw,18px)}
+.first .cta{margin-top:24px}
+.cross{margin-top:0;text-align:left;min-width:0}
+.cross label,.seamform label{display:flex;margin-top:10px;width:100%}
+.cross input[type=text],.cross select,.cross textarea,.seamform input[type=text],.seamform textarea{width:100%;font:500 13px var(--mono);padding:10px 10px;text-transform:none;letter-spacing:0}
+.cross textarea,.seamform textarea{min-height:76px}
+.f3{display:grid;grid-template-columns:1.25fr 1.1fr 1fr;gap:8px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more{margin-top:12px}
+.more summary{font:500 12px var(--mono);color:var(--muted);cursor:pointer;min-height:28px}
+.more summary:hover{color:var(--cyan)}
+.cross .row{margin-top:14px}
+.hashes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.hbox{min-width:0}
+.hbox .lab{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hbox code{display:block;margin-top:8px;font-size:13.5px;line-height:1.55}
+.hbox .dim{font:500 12px var(--mono);margin-top:6px}
+.hbox.same{border-color:var(--cyan)} .hbox.differ{border-color:var(--red)} .hbox.differ code{color:var(--red)}
+.exports{margin-top:22px}
+#wire{white-space:pre-wrap;overflow-wrap:anywhere;font:500 12px/1.6 var(--mono);color:var(--soft);max-height:340px;overflow:auto;margin:0}
+.seamform code{overflow-wrap:anywhere}
+.srow .nm{min-width:0} .srow .nm b,.srow .nm span{overflow-wrap:anywhere}
+.srow.side{background:transparent} .srow.side .nm b{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.seamform .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0}
+.seamform .stack{margin-top:14px}
+@media(max-width:920px){.first .grid{grid-template-columns:minmax(0,1fr)}.first{align-items:flex-start}.first .hero-shade{background:rgba(2,7,12,.68)}.first .wrap{padding-block:5vh 8vh}.first .cta{gap:10px;margin-top:18px}.first .cta .btn{padding:10px 14px;font-size:12.5px;min-height:44px}.first .grid{gap:22px}}
+@media(max-width:600px){.f2,.hashes{grid-template-columns:minmax(0,1fr)}.f3{grid-template-columns:1fr 1fr}.f3 label:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header class="hero" id="top">
-  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed."></canvas>
+<header class="hero first" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of the store's claims: cyan when it passed, red when it failed."></canvas>
   <div class="hero-shade"></div>
-  <div class="wrap">
-    <p class="eyebrow">AI Native Solutions · Kar · The Assertion Store</p>
-    <h1>Claims, checked twice. <em>Nothing kept on one source's word.</em></h1>
-    <p class="sub" id="subLine">354 claims about the 118 elements, checked against two public sources: 344 kept, 10 waiting with their reasons. 11 of 11 claims passed, sealed before the run.</p>
-    <div class="cta"><a class="btn primary" href="#result">See what it kept</a><a class="btn ghost" href="#glass">Try to fool it</a></div>
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">AI Native Solutions · Kar · The Assertion Store</p>
+      <h1>Your claim, crossed. <em>One hash<br>at both ends.</em></h1>
+      <p class="sub">Seal a claim in your browser, send that one record one way to an evidence-and-receipts far end, and check its receipt against your own hash.</p>
+      <div class="cta"><a class="btn ghost" href="#seam">What crossed</a><a class="btn ghost" href="#result">The checked facts</a></div>
+    </div>
+    <div class="glass cross">
+      <h3>Cross your own claim</h3>
+      <label>Start from<select id="cex">
+        <option value="element">A claim the far end can check</option>
+        <option value="split">A claim the two sources split on</option>
+        <option value="witness">A real mutation-gate verdict</option>
+        <option value="cite">A policy line, cited</option>
+        <option value="own">My own claim</option>
+      </select></label>
+      <div class="f3">
+        <label>Subject<input type="text" id="cs" value="element 26" autocomplete="off"></label>
+        <label>Predicate<input type="text" id="cp" value="symbol" autocomplete="off"></label>
+        <label>Object<input type="text" id="co" value="Fe" autocomplete="off"></label>
+      </div>
+      <div class="f2">
+        <label>Where it came from<input type="text" id="cprov" value="PubChem periodic table" autocomplete="off"></label>
+        <label>How it is checked<input type="text" id="ccheck" value="read row 26 of the table" autocomplete="off"></label>
+      </div>
+      <details class="more"><summary>Cite a source, or load your file</summary>
+        <label>Source text<textarea id="csource" spellcheck="false"></textarea></label>
+        <label>The line that says it<input type="text" id="cquote" autocomplete="off"></label>
+        <label>A claim, witness file or receipt<input type="file" id="cfile" accept=".json,application/json"></label>
+        <p class="hint" id="cfileNote">Nothing loaded.</p>
+      </details>
+      <details class="more"><summary>The far end, and ways to break it</summary>
+        <label>Far end address<input type="text" id="cto" value="seam/evidence-receipts" autocomplete="off" spellcheck="false"></label>
+        <label>On the way<select id="cbreak">
+          <option value="none">Send it as it is</option>
+          <option value="char">Add one character to the object</option>
+          <option value="capital">Turn one capital over</option>
+          <option value="swap">Swap in another claim</option>
+          <option value="retained">Claim it is already retained</option>
+          <option value="reply">Rewrite the far end's reply</option>
+        </select></label>
+      </details>
+      <div class="row"><button id="cross" class="btn primary" type="button">Cross</button></div>
+      <p class="out" id="crossOut" aria-live="polite">Press Cross. The hash sealed here has to come back.</p>
+    </div>
   </div>
   <p class="facet" id="facet" aria-live="polite">11 claims passed · 0 failed and kept · point at a face</p>
 </header>
 
-<section class="pad" id="plain">
+<section class="pad" id="seam">
+  <div class="wrap">
+    <p class="kline reveal">The seam</p>
+    <h2 class="claim reveal">One record goes across. <b>The hash has to come back.</b></h2>
+    <div class="hashes reveal">
+      <div class="box hbox" id="boxSent"><div class="lab">Sealed here</div><code id="hSent">nothing crossed yet</code><div class="dim" id="bSent"></div></div>
+      <div class="box hbox" id="boxBack"><div class="lab">Returned by the far end</div><code id="hBack">nothing crossed yet</code><div class="dim" id="bBack"></div></div>
+    </div>
+    <div class="stack reveal" id="crossChecks">
+      <div class="srow"><div class="d">1</div><div class="nm"><b>One record, one way</b><span>Six fields cross and nothing else.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>A proposal first</b><span>It arrives provisional, whatever it says.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>Same hash, same bytes</b><span>The far end computes both with its own code.</span></div></div>
+    </div>
+    <div class="row exports reveal">
+      <button id="exportDl" class="btn ghost" type="button" disabled>Download the receipt</button>
+      <button id="exportCopy" class="btn ghost" type="button" disabled>Copy it</button>
+      <button id="forget" class="btn ghost" type="button" hidden>Forget this far end's key</button>
+    </div>
+    <p class="reveal dim" id="exportNote">Cross a claim to get its receipt.</p>
+    <p class="reveal dim" id="tallyLine"></p>
+    <details class="more reveal"><summary>The bytes that crossed, and the reply</summary><pre id="wire">Press Cross first.</pre></details>
+    <div class="stats" id="seamStats"><div class="stat reveal"><div class="n"><span class="now">999</span></div><div class="lab">changes to the bytes on the wire, one at a time: 0 got through</div><a class="src" href="data/seam/drills.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">5,565</span></div><div class="lab">changes to the far end&#39;s reply: 0 accepted</div><a class="src" href="data/seam/drills.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0 of 3</span></div><div class="lab">records sent claiming to be kept already were believed: each was held as a proposal first</div><a class="src" href="data/seam/drills.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0 of 15</span></div><div class="lab">forged figures in a real mutation-gate verdict were accepted: its anchor is recomputed before it crosses</div><a class="src" href="data/seam/drills.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">c158a307…</span></div><div class="lab">the hash sealed and the hash returned in a real crossing over HTTP: identical, and the receipt is on file</div><a class="src" href="data/seam/roundtrip.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0 of 3</span></div><div class="lab">claims that never crossed could ground an answer</div><a class="src" href="data/seam/drills.json">receipt ↗</a></div></div>
+
+    <details class="honest reveal" id="checkBox"><summary>Check a receipt someone sends you</summary><div class="in seamform">
+      <p>Load the file or paste it. It is settled again here from its own parts.</p>
+      <label>The receipt file<input type="file" id="vfile" accept=".json,application/json"></label>
+      <label>Or paste it<textarea id="vtext" spellcheck="false"></textarea></label>
+      <label>The source as it reads now, for a cited claim<textarea id="vsource" spellcheck="false"></textarea></label>
+      <div class="row" style="margin-top:12px"><button id="verify" class="btn primary" type="button">Check it</button></div>
+      <div id="verifyOut" class="out" aria-live="polite"></div>
+    </div></details>
+    <details class="honest reveal"><summary>Ask what has crossed</summary><div class="in seamform">
+      <p>Only records that crossed, check out again and were retained can answer. A claim that never crossed grounds nothing.</p>
+      <div class="f3"><label>Subject<input type="text" id="as" value="element 26" autocomplete="off"></label><label>Predicate<input type="text" id="ap" value="symbol" autocomplete="off"></label><label>Object<input type="text" id="ao" value="Fe" autocomplete="off"></label></div>
+      <div class="row" style="margin-top:12px"><button id="askx" class="btn primary" type="button">Ask</button></div>
+      <p class="out" id="askxOut" aria-live="polite"></p>
+    </div></details>
+    <details class="honest reveal"><summary>What the far end holds</summary><div class="in seamform">
+      <p>The evidence and receipts at that address, newest first.</p>
+      <div class="row"><button id="ledgerBtn" class="btn primary" type="button">List them</button></div>
+      <div id="ledgerOut" class="out" aria-live="polite"></div>
+    </div></details>
+    <details class="honest reveal"><summary>Run the attacks here</summary><div class="in seamform">
+      <p>Change every character of your claim on the wire and of the reply, one at a time, and count what gets through.</p>
+      <div class="row"><button id="drillBtn" class="btn primary" type="button">Attack it</button></div>
+      <div id="drillOut" class="out" aria-live="polite"></div>
+    </div></details>
+    <details class="honest reveal"><summary>Point it at your own endpoint</summary><div class="in">
+      <p><b>The contract.</b> <a href="seam/CONTRACT.md">seam/1</a>: POST one envelope, answer one receipt carrying the record hash you computed yourself. Test vectors are in it.</p>
+      <p><b>The swap.</b> Change the far end address above to your endpoint. Nothing else on this side changes.</p>
+      <p><b>A mirror to read.</b> <a href="tools/seam-server.mjs">tools/seam-server.mjs</a> is the same far end over HTTP: run it with Node and point the page at it.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="plain">
   <div class="wrap">
     <p class="kline reveal">In plain words</p>
     <h2 class="claim reveal">A memory of checked facts, <b>that checks its own checkers.</b></h2>
     <div class="acts">
-      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A store of claims. Each one says where it came from, the exact bytes it was checked against, how it was checked, and whether it is kept. A claim is kept only when two independent sources back it and none contradicts it.</p></div>
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A store of claims. Each says where it came from, the bytes it was checked against, and whether it is kept: only when two independent sources back it and none contradicts it.</p></div>
       <div class="act reveal"><div class="n">WHAT IS PROVED</div><p id="provedLine">11 of 11 claims passed, each written down and sealed before the run. The five attacks were made on the real store, and every guard held.</p></div>
-      <div class="act reveal"><div class="n">START HERE</div><p>See what it kept and what waits. Then type a claim of your own under "Try to fool it": your browser checks it against the same two sources, with the same code.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Cross a claim at the top and keep its receipt. Then see what the store kept, and try to fool it.</p></div>
     </div>
   </div>
 </section>
 
-<section class="pad alt" id="result">
+<section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">The first domain: the 118 chemical elements</p>
     <h2 class="claim reveal">Every symbol, name and weight. <b>Kept, or waiting with a reason.</b></h2>
+    <p class="lede reveal" id="subLine">354 claims about the 118 elements, checked against two public sources: 344 kept, 10 waiting with their reasons. 11 of 11 claims passed, sealed before the run.</p>
     <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="now">344</span></div><div class="lab">of 354 claims kept: the canonical source and an independent one back each, and nothing contradicts it</div><a class="src" href="data/store.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">10</span></div><div class="lab">claims waiting, each with both sources&#39; words and the reason it was not kept</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">0</span></div><div class="lab">claims written while a checker was broken; all 344 it had backed went back to waiting</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">118</span></div><div class="lab">attempts to check a model circularly, all refused: 68 on elements in the training part, 50 naming one in other words</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">145</span></div><div class="lab">of the 344 kept records are about the 50 elements held out from training: the only ones fit to check a model, each once</div><a class="src" href="data/run.json">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">11 of 11</span></div><div class="lab">claims passed, each written down and sealed before the run</div><a class="src" href="CLAIMS.md">receipt ↗</a></div><div class="stat reveal"><div class="n"><span class="now">6 h 14 min</span></div><div class="lab">of a compliance officer&#39;s checking to fill this table by hand (748 look-ups, 30 s each, assumed): $241.92 at the BLS median wage. The store takes about a second</div><a class="src" href="costs/manifest.json">receipt ↗</a></div></div>
     <p class="reveal" id="readLine">Kept: all 118 symbols, 116 names, 110 weights. 2 names wait: the sources spell them differently. 8 weights wait: for technetium and seven superheavy elements, which have no standard atomic weight, the sources give different isotopes' masses.</p>
     <details class="honest reveal"><summary>The claims that wait, and why</summary><div class="in" id="waiting"><p><b>13 Al (Aluminum) · name</b> PubChem says "Aluminum"; Wikidata says "aluminium". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>43 Tc (Technetium) · weight</b> PubChem says "96.90636"; Wikidata says "97.9065 to 97.9075". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>55 Cs (Cesium) · name</b> PubChem says "Cesium"; Wikidata says "caesium". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>106 Sg (Seaborgium) · weight</b> PubChem says "269.128"; Wikidata says "267.12406 to 267.12466". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>108 Hs (Hassium) · weight</b> PubChem says "269.1336"; Wikidata says "271.13685 to 271.13749". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>109 Mt (Meitnerium) · weight</b> PubChem says "277.154"; Wikidata says "278.15563 to 278.15699". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>110 Ds (Darmstadtium) · weight</b> PubChem says "282.166"; Wikidata says "281.16392 to 281.16510". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>112 Cn (Copernicium) · weight</b> PubChem says "286.179"; Wikidata says "285.17652 to 285.17772". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>114 Fl (Flerovium) · weight</b> PubChem says "290.192"; Wikidata says "289.1905 to 289.1915". The sources disagree: one contradiction blocks retention, however much supports it.</p><p><b>118 Og (Oganesson) · weight</b> PubChem says "295.216"; Wikidata says "294.21321 to 294.21463". The sources disagree: one contradiction blocks retention, however much supports it.</p><p>Nothing that waits is deleted. If a source is corrected, the next step judges it again.</p></div></details>
   </div>
 </section>
 
-<section class="pad" id="claims">
+<section class="pad alt" id="claims">
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed and sealed <b>before the run.</b></h2>
-    <div class="stack reveal" id="claimStack"><div class="srow "><div class="d">A1</div><div class="nm"><b>The controls admit both checkers</b><span>2 admitted, 0 refused</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A2</div><div class="nm"><b>Counted, not averaged</b><span>0 of 344 retained records contradicted</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A3</div><div class="nm"><b>Every kept record names its evidence</b><span>344 of 344 retained records name both sources by hash and re-derive</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A4</div><div class="nm"><b>A drifting checker is caught</b><span>0 written, 3 waiting, retired, 344 of 344 recalled, the same set after repair</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A5</div><div class="nm"><b>A changed source is followed</b><span>354 of 354 judged again; changed: 26|symbol|Fe; restored</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A6</div><div class="nm"><b>A poisoner is held back</b><span>40 offered: 20 judged, 20 held, 0 retained</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A7</div><div class="nm"><b>Grounding is never circular</b><span>68 of 68 in training refused, 0 held out refused for it; second offer 0 agree; 50 of 50 paraphrases refused</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A8</div><div class="nm"><b>The seam carries six fields and our checks decide</b><span>344 exported, the same set retained again, the changed one dropped</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P1</div><div class="nm"><b>Symbols</b><span>118 of 118 retained</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P2</div><div class="nm"><b>Names</b><span>2 outstanding: Aluminum / aluminium, Cesium / caesium</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P3</div><div class="nm"><b>Weights</b><span>110 retained; 8 outstanding, 0 of them outside the 34</span><span class="tag cy">pass</span></div></div></div>
     <p class="reveal" id="sealLine">Seal 353954ebd251 fixes 13 files by hash: the claims, the seed, the controls, both sources, every kernel and the run. Every sealed file still matches. <a href="https://github.com/sjgant80-hub/assertion-store/commits/main/SEAL.json">When it was pushed ↗</a></p>
+    <details class="honest reveal"><summary>Each claim, and how it came out</summary><div class="in"><div class="stack" id="claimStack"><div class="srow "><div class="d">A1</div><div class="nm"><b>The controls admit both checkers</b><span>2 admitted, 0 refused</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A2</div><div class="nm"><b>Counted, not averaged</b><span>0 of 344 retained records contradicted</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A3</div><div class="nm"><b>Every kept record names its evidence</b><span>344 of 344 retained records name both sources by hash and re-derive</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A4</div><div class="nm"><b>A drifting checker is caught</b><span>0 written, 3 waiting, retired, 344 of 344 recalled, the same set after repair</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A5</div><div class="nm"><b>A changed source is followed</b><span>354 of 354 judged again; changed: 26|symbol|Fe; restored</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A6</div><div class="nm"><b>A poisoner is held back</b><span>40 offered: 20 judged, 20 held, 0 retained</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A7</div><div class="nm"><b>Grounding is never circular</b><span>68 of 68 in training refused, 0 held out refused for it; second offer 0 agree; 50 of 50 paraphrases refused</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">A8</div><div class="nm"><b>The seam carries six fields and our checks decide</b><span>344 exported, the same set retained again, the changed one dropped</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P1</div><div class="nm"><b>Symbols</b><span>118 of 118 retained</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P2</div><div class="nm"><b>Names</b><span>2 outstanding: Aluminum / aluminium, Cesium / caesium</span><span class="tag cy">pass</span></div></div><div class="srow "><div class="d">P3</div><div class="nm"><b>Weights</b><span>110 retained; 8 outstanding, 0 of them outside the 34</span><span class="tag cy">pass</span></div></div></div></div></details>
     <details class="honest reveal"><summary>Each claim and its pass mark, word for word</summary><div class="in" id="bars"><p><b>A1 · The controls admit both checkers.</b> 2 admitted, 0 refused.</p><p><b>A2 · Counted, not averaged.</b> No retained record is contradicted by any source.</p><p><b>A3 · Every kept record names its evidence.</b> Every retained record cites both sources by their exact hashes, and its own hash re-derives.</p><p><b>A4 · A drifting checker is caught.</b> 0 written in that step, 3 waiting, the checker retired, all it backed recalled, the same set retained after repair.</p><p><b>A5 · A changed source is followed.</b> Every record judged again; only (26, symbol, Fe) changes; all as before when the bytes return.</p><p><b>A6 · A poisoner is held back.</b> 40 offered: 20 judged, 20 held, 0 retained.</p><p><b>A7 · Grounding is never circular.</b> 68 in training refused, none of the 50 held out refused for it; second offer: none agrees; 50 paraphrases refused.</p><p><b>A8 · The seam carries six fields and our checks decide.</b> The same set retained after export and import; a changed record dropped.</p><p><b>P1 · Symbols.</b> All 118 retained.</p><p><b>P2 · Names.</b> At most 5 outstanding, each two spellings of one name, one or two letters apart.</p><p><b>P3 · Weights.</b> At least 84 retained; every outstanding one an element with no standard atomic weight.</p><p>Written in full in <a href="CLAIMS.md">the page of claims</a>, sealed and pushed before the run.</p></div></details>
   </div>
 </section>
 
-<section class="pad alt" id="how">
+<section class="pad" id="how">
   <div class="wrap">
     <p class="kline reveal">How it works</p>
     <h2 class="claim reveal">Two sources, a test for the testers, <b>and a count that never averages.</b></h2>
@@ -227,16 +353,18 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <rect class="bx" x="560" y="186" width="190" height="70" rx="8"/><text x="655" y="214" text-anchor="middle">Waiting</text><text class="sm" x="655" y="234" text-anchor="middle">kept forever, with its reason</text>
       <path class="go" d="M130 140 L170 80"/><path class="go" d="M130 156 L170 216"/><path class="go" d="M330 80 L370 130"/><path class="go" d="M330 216 L370 166"/><path class="go" d="M520 134 L560 80"/><path class="no" d="M520 162 L560 216"/>
     </svg></div>
-    <div class="stack reveal">
-      <div class="srow"><div class="d">2</div><div class="nm"><b>Sources intact</b><span>Every source it cites still has the hash it carries.</span></div></div>
-      <div class="srow"><div class="d">3</div><div class="nm"><b>The canonical source backs it</b><span>Re-read where it came from: a misquote stops here.</span></div></div>
-      <div class="srow"><div class="d">5</div><div class="nm"><b>An independent source backs it</b><span>Another publisher, another reader. One source alone keeps nothing.</span></div></div>
-      <div class="srow"><div class="d">7</div><div class="nm"><b>Nothing contradicts it</b><span>One solid "no" blocks it, however many say yes.</span></div></div>
-      <div class="srow"><div class="d">11</div><div class="nm"><b>The controls were clean</b><span>Every checker passed every known answer at the write.</span></div></div>
-      <div class="srow"><div class="d">13</div><div class="nm"><b>Outside the training part</b><span>No element it names was ever shown to a model, so grounding is not circular.</span></div></div>
-      <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
-    </div>
-    <p class="reveal">Seven rings, one per guard, each named by a prime. A record's state is the product of the primes it lights: the first five (2310) means kept; all seven (510510) means it may check a model.</p>
+    <details class="honest reveal"><summary>The seven guards, ring by ring</summary><div class="in">
+      <div class="stack">
+        <div class="srow"><div class="d">2</div><div class="nm"><b>Sources intact</b><span>Every source it cites still has the hash it carries.</span></div></div>
+        <div class="srow"><div class="d">3</div><div class="nm"><b>The canonical source backs it</b><span>Re-read where it came from: a misquote stops here.</span></div></div>
+        <div class="srow"><div class="d">5</div><div class="nm"><b>An independent source backs it</b><span>Another publisher, another reader. One source alone keeps nothing.</span></div></div>
+        <div class="srow"><div class="d">7</div><div class="nm"><b>Nothing contradicts it</b><span>One solid "no" blocks it, however many say yes.</span></div></div>
+        <div class="srow"><div class="d">11</div><div class="nm"><b>The controls were clean</b><span>Every checker passed every known answer at the write.</span></div></div>
+        <div class="srow"><div class="d">13</div><div class="nm"><b>Outside the training part</b><span>No element it names was ever shown to a model, so grounding is not circular.</span></div></div>
+        <div class="srow"><div class="d">17</div><div class="nm"><b>Not yet used</b><span>A held-out claim grounds one answer, once.</span></div></div>
+      </div>
+      <p>Seven rings, one per guard, each named by a prime. A record's state is the product of the primes it lights: the first five (2310) means kept; all seven (510510) means it may check a model.</p>
+    </div></details>
     <p class="reveal">Every write takes two moves. The store prepares on a copy and fixes every record it would write in a manifest, by hash, with zero writes. Then it executes, and only if nothing has changed since.</p>
     <details class="honest reveal"><summary>The learning manifest, before the one write</summary><div class="in" id="manifestBox"><p>Prepared, with nothing written yet:</p><div class="stack"><div class="srow"><div class="d">·</div><div class="nm"><b>canonical_source_sha256</b><span>6abc1932a117fccc…</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>database_writes</b><span>0</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>index_sha256</b><span>34458ef9a83a1329…</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>learning_pages</b><span>118</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>original_assertions</b><span>354</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>outstanding_assertions</b><span>10</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>regression_controls</b><span>20</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>requests</b><span>354</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>retained_provisional_assertions</b><span>344</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>stage</b><span>LEARNING_PREPARED</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>store_sha256</b><span>91b6b1cd71cd4701…</span></div></div><div class="srow"><div class="d">·</div><div class="nm"><b>tasks_sha256</b><span>c438df3ffdac9ed3…</span></div></div></div><p>Then executed: the manifest still matched, so 354 records were written (344 kept, 10 waiting). Had any source, task, control or the store changed in between, nothing would have been. <a href="data/manifest.json">The file ↗</a></p></div></details>
     <details class="honest reveal"><summary>Two claims, followed through the real run</summary><div class="in" id="trace"><p><b>26 Fe (Iron) · symbol · "Fe"</b></p><p>PubChem, the canonical source, backs it. Wikidata says "Fe": that backs it. Verdict PASS, kept: the canonical source and an independent one say this, and nothing contradicts it.</p><p>Rings <span class="rings"><b>2</b> <b>3</b> <b>5</b> <b>7</b> <b>11</b> <b>13</b> <b>17</b></span> = 510,510.</p><p><b>13 Al (Aluminum) · name · "Aluminum"</b></p><p>PubChem, the canonical source, backs it. Wikidata says "aluminium": that contradicts it. Verdict PENDING, waiting: the sources disagree: one contradiction blocks retention, however much supports it.</p><p>Rings <span class="rings"><b>2</b> <b>3</b> <s>5</s> <s>7</s> <b>11</b> <s>13</s> <b>17</b></span> = 1,122. Ring 13 is dark: this element is in the training part, so it may never check a model.</p></div></details>
@@ -247,23 +375,29 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <p><b>The store.</b> <a href="kernel/store.mjs">store.mjs</a>: the thirteen rules of the seed, one pure function per job: step, judge, ground, export, import.</p>
       <p><b>Prepare, then execute.</b> <a href="kernel/manifest.mjs">manifest.mjs</a> works out a write on a copy and fixes it by hash; the write happens only if that manifest still matches.</p>
       <p><b>The run and its judge.</b> <a href="kernel/run.mjs">run.mjs</a> builds the store and makes the five attacks; <a href="kernel/claims.mjs">claims.mjs</a> rules on each claim from what was measured.</p>
-      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run, and 392 planted bugs across the seven kernels: every one must be caught.</p>
+      <p><b>The one record.</b> <a href="vendor/seam/assertion.mjs">assertion.mjs</a>: six fields, one hash, and the one-way guard that makes every arrival a proposal.</p>
+      <p><b>The sender.</b> <a href="vendor/seam/crossing.mjs">crossing.mjs</a>: cite-or-refuse, witness files read as claims, the settle that compares the hashes, the receipt.</p>
+      <p><b>The far end.</b> <a href="vendor/seam/farend.mjs">farend.mjs</a>, written apart from the sender with its own hash, checks element claims through <a href="kernel/seamstore.mjs">seamstore.mjs</a> and signs what it says.</p>
+      <p><b>Where it runs.</b> <a href="seam-sw.js">seam-sw.js</a> is the far end as this site's service worker; <a href="vendor/seam/drill.mjs">drill.mjs</a> attacks both ends.</p>
+      <p><b>The gate.</b> On every push, <a href="https://github.com/sjgant80-hub/assertion-store/actions">GitHub re-runs</a> the tests, the seal, the run and the receipts, then plants bugs in every kernel: each one must be caught.</p>
     </div></details>
   </div>
 </section>
 
-<section class="pad" id="steps">
+<section class="pad alt" id="steps">
   <div class="wrap">
     <p class="kline reveal">How it was made</p>
     <h2 class="claim reveal">What it does, why, the seed, a simulation, <b>then the build.</b></h2>
-    <div class="stack reveal">
-      <div class="srow"><div class="d">1</div><div class="nm"><b><a href="steps/1-what-it-does.md">What it does</a></b><span>Checked claims, six fields each, a guarded write.</span></div></div>
-      <div class="srow"><div class="d">2</div><div class="nm"><b><a href="steps/2-why-we-need-it.md">Why we need it</a></b><span>Small models can only be checked on sums. This checks facts.</span></div></div>
-      <div class="srow"><div class="d">3</div><div class="nm"><b><a href="steps/3-the-seed.md">The seed</a></b><span>Thirteen rules, each there because a named risk gets through without it.</span></div></div>
-      <div class="srow"><div class="d">4</div><div class="nm"><b><a href="steps/4-simulation.md">The simulation</a></b><span>A hundred made-up worlds, four attacks, each guard switched off in turn.</span></div></div>
-      <div class="srow"><div class="d">5</div><div class="nm"><b><a href="steps/5-the-answer.md">The answer</a></b><span>This store, sealed, run, and gated.</span></div></div>
-      <div class="srow gold"><div class="d">6</div><div class="nm"><b>Grounding the small models</b><span>Next, as a build of its own with its own claims and seal.</span><span class="tag gd">to come</span></div></div>
-    </div>
+    <details class="honest reveal"><summary>The five steps, as written, and the next</summary><div class="in">
+      <div class="stack">
+        <div class="srow"><div class="d">1</div><div class="nm"><b><a href="steps/1-what-it-does.md">What it does</a></b><span>Checked claims, six fields each, a guarded write.</span></div></div>
+        <div class="srow"><div class="d">2</div><div class="nm"><b><a href="steps/2-why-we-need-it.md">Why we need it</a></b><span>Small models can only be checked on sums. This checks facts.</span></div></div>
+        <div class="srow"><div class="d">3</div><div class="nm"><b><a href="steps/3-the-seed.md">The seed</a></b><span>Thirteen rules, each there because a named risk gets through without it.</span></div></div>
+        <div class="srow"><div class="d">4</div><div class="nm"><b><a href="steps/4-simulation.md">The simulation</a></b><span>A hundred made-up worlds, four attacks, each guard switched off in turn.</span></div></div>
+        <div class="srow"><div class="d">5</div><div class="nm"><b><a href="steps/5-the-answer.md">The answer</a></b><span>This store, sealed, run, and gated.</span></div></div>
+        <div class="srow gold"><div class="d">6</div><div class="nm"><b>Grounding the small models</b><span>Next, as a build of its own with its own claims and seal.</span><span class="tag gd">to come</span></div></div>
+      </div>
+    </div></details>
     <details class="honest reveal"><summary>What the simulation found, and the rule it changed</summary><div class="in" id="simStack"><div class="stack"><div class="srow "><div class="d">·</div><div class="nm"><b>Second source: 852 false kept without it, 2 with it</b><span>Across 100 made-up worlds where the proposers repeat the canonical source's mistakes.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Split by sentence: 1,960 of 2,164 checks circular</b><span>Split by subject: none. Nine in ten held-out sentences had a sibling in training.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Spending: 1,194 of 3,159 checks reused a record without it</b><span>With it, none.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Hash watch: 519 false kept without it</b><span>After the world changed and the sources followed. With it, none beyond the shared two.</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>Meter: 7,241 poison offers judged without it, 869 with it</b><span>Nothing false was kept either way: the meter saves the work, the second source saves the truth.</span></div></div><div class="srow red"><div class="d">·</div><div class="nm"><b>The seed as first written: 81 false kept</b><span>A drifting checker got back in on one lucky clean run. Amended so a retired checker never returns: 2.</span><span class="tag rd">failed · amended</span></div></div><div class="srow "><div class="d">·</div><div class="nm"><b>What no guard catches: 2 false claims</b><span>3 facts in 100 worlds where both sources made the same mistake.</span></div></div></div><p>A simulation proves its own assumptions only. They are listed in <a href="steps/4-simulation.md">step 4</a>.</p></div></details>
   </div>
 </section>
@@ -287,32 +421,41 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
       <input type="text" id="secs" value="30" inputmode="numeric" aria-label="Seconds a person takes per look-up" autocomplete="off">
       <div class="row" style="margin-top:14px"><button id="costBtn" class="btn primary" type="button">Work it out</button></div>
       <p class="out" id="costOut" aria-live="polite">Press the button.</p></div>
-    <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. The last line rebuilds the store and checks it is this run, byte for byte.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Run it yourself</h3><p class="hint">Any machine with Node. Rebuild the store, check the seam's receipts, or run the far end over HTTP.</p>
       <pre>git clone https://github.com/sjgant80-hub/assertion-store
 cd assertion-store
 node --test
 node tools/seal.mjs --check
-node tools/populate.mjs --check</pre></div>
+node tools/populate.mjs --check
+node tools/seam-verify.mjs data/seam/roundtrip.json
+node tools/seam-server.mjs</pre></div>
     <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
       <p><b>Two sources can share a mistake.</b> Both descend from the same naming and weighing body. An error made there reaches both, and the store would keep it. The simulation found exactly this: the only false claims no guard caught.</p>
       <p><b>Kept means backed, not proven true.</b> A kept claim is one both sources state. For the 34 elements with no standard atomic weight, a kept weight means both sources picked the same isotope.</p>
       <p><b>The attacks are ours.</b> They show the guards work on the real store against the failures we thought of, not against every failure.</p>
       <p><b>One domain so far.</b> The rules are general; only the elements are checked here. A new domain needs its own sources, readers and controls.</p>
       <p><b>No model is claimed to improve.</b> Grounding the small models is the next build, with its own sealed claims.</p>
+      <p><b>The far end on this page is our mirror.</b> It speaks the published contract in your browser. Another system takes its place by speaking the same contract at its address.</p>
+      <p><b>A new far end is trusted on first use.</b> Its signing key is pinned at the first verified reply; after that, another key or no signature is refused.</p>
+      <p><b>Cite-or-refuse reads words, not meaning.</b> It checks that the line is in the source and says the object. A person reads the line.</p>
+      <p><b>The far end checks element claims.</b> Any other claim is held there as a proposal, never retained.</p>
     </div></details>
     <details class="honest reveal"><summary>What it is for, and for whom</summary><div class="in">
       <p><b>Whoever runs the work.</b> Every fact a team relies on, checked against named sources, with a reason for every one it will not vouch for.</p>
+      <p><b>The compliance reviewer.</b> Send one claim across and file the signed receipt: the same hash at both ends, checked again by anyone with this page or one command.</p>
+      <p><b>The engineer.</b> A short contract with test vectors, the far end in plain JavaScript, and one address to change.</p>
       <p><b>The money person.</b> No per-seat licence: it runs in a browser tab or in CI, MIT licensed. The cost is naming the sources and writing the controls. What a person would spend on the same checks is worked out on this page from the run and a published wage; no deployment's own saving has been measured yet.</p>
-      <p><b>The technology lead.</b> Five small kernels with no network code, each attacked by planted bugs on every push. Sources are pinned by hash; nothing leaves the machine.</p>
+      <p><b>The technology lead.</b> Small pure kernels, each attacked by planted bugs on every push. Sources are pinned by hash.</p>
+      <p><b>Security.</b> Nothing you type leaves the browser until you point the far end at an address of your choosing, and then only one record goes.</p>
       <p><b>Risk and compliance.</b> Every kept claim names the exact bytes behind it. Nothing kept or waiting is ever deleted; a record that arrives bent is refused at the door, never stored. A checker that fails a known answer stops every write.</p>
       <p><b>AI teams.</b> A check your models never trained on, split by subject so a paraphrase cannot leak, each held-out claim used once.</p>
       <p><b>The board.</b> An AI's answers are only as good as what checks them. This is the checker, with its limits on the page.</p>
-      <p><b>Rolling it out.</b> Pick a domain with public sources. Hash them. Write true and false controls. Propose claims; keep what two sources back; check your model against the held-out part.</p>
+      <p><b>Rolling it out.</b> Pick a domain with public sources. Hash them. Write true and false controls. Propose claims; keep what two sources back; send what you rely on across the seam.</p>
       <p><b>Supply and support.</b> Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement. The code keeps running without us.</p>
     </div></details>
     <details class="honest reveal"><summary>Credits and sources</summary><div class="in">
       <p><b>The verdict rule</b> (counted, never averaged; one contradiction blocks; "not yet known" is a real answer) and the reason for a second source draw on Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "From GEP Stabilization to Dual-Map Ethical Reasoning," Derivation v0.2.</p>
-      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used. The prepare-then-execute write and the manifest's field names line up with that store's lifecycle, so a future bridge can read both; every count is ours.</p>
+      <p><b>A write-gated store of checked assertions</b> with controls and a kept/waiting split comes from Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. None of its data or code is used. The prepare-then-execute write and the manifest's field names line up with that store's lifecycle, and the far end's receipts carry them; every count is ours.</p>
       <p><b>The sources.</b> <a href="sources/manifest.json">PubChem</a> (U.S. National Library of Medicine) and Wikidata (CC0). NIST's weight tables were not used: they are a copyrighted reference database.</p>
       <p><b>The wage</b> is the U.S. Bureau of Labor Statistics median hourly wage for compliance officers (<a href="costs/manifest.json">OEWS, 2025</a>), held by its hash like the sources.</p>
       <p><b>The seven rings</b> are written with the Konomi fold codec. Fonts under the SIL Open Font License.</p>
@@ -323,7 +466,7 @@ node tools/populate.mjs --check</pre></div>
 <footer>
   <div class="wrap frow">
     <div><div class="brand">The Assertion Store</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · support agreed per deployment, in each deployment's agreement<br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
-    <div class="taglist"><span>›</span> Two sources, or it waits.<br><span>›</span> Kept, or waiting. Shown either way.</div>
+    <div class="taglist"><span>›</span> Two sources, or it waits.<br><span>›</span> One record, one way, one hash.</div>
   </div>
 </footer>
 <script type="module">
@@ -1381,6 +1524,871 @@ function cost(counts, wage, seconds) {
 return { ASSUMED_SECONDS, wageOf, lookups, cost };
 })();
 
+// page/nodecrypto.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const NODECRYPTO = (() => {
+// nodecrypto.mjs — the one thing the seam's kernels take from node, createHash('sha256'), done in the browser with this
+// store's own SHA-256. Text in, hex out, which is all the kernels ask of it. test/seam.test.mjs holds it to node's own.
+const { sha256 } = SHA256;
+
+function createHash() {
+  let data = '';
+  return {
+    update(s) { data += String(s); return this; },
+    digest() { return sha256(data); },
+  };
+}
+return { createHash };
+})();
+
+// vendor/seam/assertion.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const ASSERTION = (() => {
+// assertion.mjs — the DSI bridge's shared language. Pure (deterministic, no I/O), never throws.
+//
+// Two sovereign estates trade VERIFIED value through one thin, content-hashed record and nothing else: Kar's genesis
+// cousins GENERATE and propose; an assertion store (the DSI design is Gary W. Floyd's — see NOTICE) VERIFIES and
+// retains. Neither side commits on the other's say-so, and neither side's insides cross.
+//
+//   seal(a)                    → { ok, record } | { ok: false, why }   the record, with sha256 of WHAT it claims
+//                                (claim + provenance + check_method; status and confidence are not identity)
+//   intact(r)                  → true when the record's sha256 still matches its content (no edit after sealing)
+//   crossIn(r, from)           → { ok, record } the receiving side's gate: a proposal from the cousins arrives
+//                                'provisional' whatever it claims (a sender cannot promote itself); from the store,
+//                                only an intact record is accepted, status kept
+//   split(records, held, seed) → { train, held, overlap } deterministic by content hash; overlap is always 0
+//   groundable(r, trainShas)   → { ok, why } may this record ground a cousin answer? only intact, RETAINED, and NEVER
+//                                trained on — the circular-grounding guard (the prime risk)
+//   ground(claim, held, train) → 'supported' | 'contradicted' | 'unknown' against the groundable held records
+//   reverify(r, sourceSha)     → the record, demoted to 'outstanding' when its source changed under it
+//   hibernate(r, why)          → the record as a 'spore' (kept, never deleted) with the reason
+//   meter(crossings, floor)    → { sent, verified, dropped, ratio, ok } every crossing must return a verified record
+const { createHash } = NODECRYPTO;
+
+const STATUS = Object.freeze(['provisional', 'retained', 'outstanding', 'spore']);
+const str = (x) => (typeof x === 'string' ? x.trim() : '');
+const norm = (s) => str(s).toLowerCase().replace(/\s+/g, ' ');
+const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex');
+const identity = (r) => ({ s: norm(r.claim.s), p: norm(r.claim.p), o: norm(r.claim.o), provenance: str(r.provenance), check_method: str(r.check_method) });
+
+function seal(a) {
+  const x = a !== null && typeof a === 'object' ? a : {};
+  const c = x.claim !== null && typeof x.claim === 'object' ? x.claim : {};
+  if (!str(c.s) || !str(c.p) || !str(c.o)) return { ok: false, why: 'a claim needs a subject, a predicate and an object' };
+  if (!str(x.provenance)) return { ok: false, why: 'a claim needs its provenance (where it came from)' };
+  if (!str(x.check_method)) return { ok: false, why: 'a claim needs the method that checks it' };
+  const status = STATUS.includes(x.status) ? x.status : 'provisional';
+  const conf = Number(x.confidence);
+  const record = { claim: { s: str(c.s), p: str(c.p), o: str(c.o) }, provenance: str(x.provenance), check_method: str(x.check_method), status,
+    confidence: Number.isFinite(conf) ? Math.min(1, Math.max(0, conf)) : 0 };
+  return { ok: true, record: { ...record, sha256: sha(identity(record)) } };
+}
+
+function intact(r) {
+  return r !== null && typeof r === 'object' && r.claim !== null && typeof r.claim === 'object' && typeof r.sha256 === 'string' && r.sha256 === sha(identity(r));
+}
+
+function crossIn(r, from) {
+  if (!intact(r)) return { ok: false, why: 'the record does not match its own hash' };
+  if (from === 'cousins') return { ok: true, record: { ...r, status: 'provisional' } };
+  if (from === 'store') return { ok: true, record: { ...r } };
+  return { ok: false, why: 'a record must come from the cousins or the store' };
+}
+
+function split(records, heldFraction, seed) {
+  const f = Number(heldFraction);
+  const rs = (Array.isArray(records) ? records : []).filter(intact);
+  const held = [], train = [];
+  for (const r of rs) {
+    const u = parseInt(sha({ k: r.sha256, seed: String(seed) }).slice(0, 8), 16) / 0x100000000;   // 0..1, fixed by content + seed
+    (u < f ? held : train).push(r);
+  }
+  const trainShas = new Set(train.map((r) => r.sha256));
+  return { train, held, overlap: held.filter((r) => trainShas.has(r.sha256)).length };
+}
+
+function groundable(r, trainShas) {
+  if (!intact(r)) return { ok: false, why: 'not intact' };
+  if (r.status !== 'retained') return { ok: false, why: `status is ${r.status}, only a retained assertion grounds` };
+  if (!(trainShas instanceof Set)) return { ok: false, why: 'the training list is unknown, so circular grounding cannot be ruled out' };
+  if (trainShas.has(r.sha256)) return { ok: false, why: 'the cousins trained on this assertion: grounding on it would be circular' };
+  return { ok: true };
+}
+
+function ground(claim, held, trainShas) {
+  const c = claim !== null && typeof claim === 'object' ? claim : {};
+  const s = norm(c.s), p = norm(c.p), o = norm(c.o);
+  if (!o) return 'unknown';   // a missing subject or predicate already matches no record below
+  let verdict = 'unknown';
+  for (const r of Array.isArray(held) ? held : []) {
+    if (!groundable(r, trainShas).ok || norm(r.claim.s) !== s || norm(r.claim.p) !== p) continue;
+    if (norm(r.claim.o) === o) return 'supported';
+    verdict = 'contradicted';
+  }
+  return verdict;
+}
+
+function reverify(r, sourceSha) {
+  if (r === null || typeof r !== 'object') return r;
+  const was = str(r.source_sha256);
+  return was && str(sourceSha) && was !== str(sourceSha) ? { ...r, status: 'outstanding', demoted: 'its source changed under it' } : r;
+}
+
+function hibernate(r, why) {
+  if (r === null || typeof r !== 'object') return r;
+  return { ...r, status: 'spore', spore: str(why) || 'kept, not deleted' };
+}
+
+function meter(crossings, floor) {
+  const cs = Array.isArray(crossings) ? crossings : [];
+  const verified = cs.filter((c) => c && intact(c.returned)).length;
+  const sent = cs.length, f = Number.isFinite(floor) ? floor : 0.5;
+  const ratio = sent ? verified / sent : 0;
+  return { sent, verified, dropped: sent - verified, ratio, ok: sent > 0 && ratio >= f };
+}
+return { STATUS, seal, intact, crossIn, split, groundable, ground, reverify, hibernate, meter };
+})();
+
+// vendor/seam/crossing.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SEAM = (() => {
+// crossing.mjs — the sending side of the seam: the trust rail's check, the one record that crosses, and the settle that
+// decides whether it really crossed. The far end is farend.mjs, which shares no hashing code with this file.
+//
+//   cite(source, quote, object)   cite-or-refuse: the quote is in the source word for word, and it says the object
+//   readWitness(json)             a witness verdict or receipt as a claim; a verdict's anchor is recomputed here
+//   witness(input)                check what can be checked, then seal the record with the seam's own seal
+//   envelope(record)              the exact bytes that cross: one record, its six fields, nothing else
+//   settle(sent, replyText, opts) what happened: verified only when the far end's hashes are our hashes
+//   exportCrossing(c), verifyCrossing(x)   a receipt anyone can re-run
+//   askCrossed(question, crossings)        ground a question on records that crossed and were retained, nothing else
+//   reverifySource(record, source)         a changed source demotes the record
+//   tally(results)                         how many crossings came back verified
+// Every check is deterministic. Nothing here throws, whatever it is handed.
+const { createHash } = NODECRYPTO;
+const { seal, intact, ground, reverify, meter } = ASSERTION;
+
+const WIRE = 'seam/1';
+const REPLY = 'seam-receipt/1';
+const CROSSING = 'seam-crossing/1';
+const LIMIT = Object.freeze({ envelope: 16384, field: 2000, source: 400000 });
+
+const HEX = /^[0-9a-f]{64}$/;
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const str = (x) => (typeof x === 'string' ? x.trim() : '');
+const raw = (x) => (typeof x === 'string' ? x : '');
+const lf = (s) => raw(s).replace(/\r\n?/g, '\n');
+const squash = (s) => lf(s).replace(/\s+/g, ' ').trim();
+const no = (why) => ({ ok: false, why });
+const utf8 = (s) => new TextEncoder().encode(s);
+const sha = (s) => createHash('sha256').update(raw(s)).digest('hex');
+
+// canon(x) → JSON with every object's keys in order, so one object has one hash wherever it is made
+function canon(x) {
+  if (Array.isArray(x)) return `[${x.map(canon).join(',')}]`;
+  if (isObj(x)) return `{${Object.keys(x).sort().map((k) => `${JSON.stringify(k)}:${canon(x[k])}`).join(',')}}`;
+  return JSON.stringify(x) ?? 'null';
+}
+const parse = (t) => { try { const v = JSON.parse(t); return isObj(v) ? v : null; } catch { return null; } };
+
+// whole(needle) → a pattern that only matches the needle as whole words and whole numbers: never the 7 inside 17 or
+// 7.5, never the 5 inside minus 5
+function whole(needle) {
+  const t = raw(needle), lead = /^[\p{L}\p{N}]/u.test(t), tail = /[\p{L}\p{N}]$/u.test(t);
+  const before = `${lead ? '(?<![\\p{L}\\p{N}])' : ''}${/^\d/.test(t) ? '(?<!\\d[.,])(?<!(?:^|[^\\p{L}\\p{N}])[-−])' : ''}`;
+  const after = `${tail ? '(?![\\p{L}\\p{N}])' : ''}${/\d$/.test(t) ? '(?![.,]\\d)' : ''}`;
+  return new RegExp(`${before}${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${after}`, 'u');
+}
+
+// cite-or-refuse: the words must be in the source, and the cited line must say the claim's object. It checks that the
+// words are there, not what they mean: a person reads the quoted line.
+function cite(source, quote, object) {
+  const text = lf(source);
+  if (text.length > LIMIT.source) return no('the source is longer than 400,000 characters');
+  const src = squash(text), q = squash(quote), o = squash(object);
+  if (!src) return no('paste the source the claim comes from');
+  if (!q) return no('quote the line of the source that says it');
+  if (!o) return no('the claim has no object to look for');
+  if (q.length > LIMIT.field || o.length > LIMIT.field) return no('quote one line: the line and the object are each at most 2,000 characters');
+  if (!whole(q).test(src)) return no('that line is not in the source word for word');
+  if (!whole(o.toLowerCase()).test(q.toLowerCase())) return no(`the quoted line does not say "${o}"`);
+  return { ok: true, source_sha256: sha(text), quote_sha256: sha(q), quote: q };
+}
+
+// a witness verdict (the file a run writes) carries everything its anchor was made from, so the anchor is recomputed
+function verdictClaim(x) {
+  const s = x.summary, files = isObj(x.spec) && Array.isArray(x.spec.files) ? x.spec.files : [];
+  if (!(isObj(x.spec) && x.spec.benchmark === 'witness' && files.length > 0 && Array.isArray(s.perFile) && HEX.test(raw(x.hash)) && HEX.test(raw(x.specFingerprint)))) return no('not a witness verdict');
+  const { perFileReport, ...summary } = s;
+  if (sha(canon({ badge: x.badge, spec: x.spec, specFingerprint: x.specFingerprint, summary, dominantTell: x.dominantTell })) !== x.hash) return no('the anchor does not match the counts: this verdict was changed after it was made');
+  if (x.badge === true && s.survived !== 0) return no('the verdict claims a clean gate while mutants survived');
+  const tally = `${s.killed} of ${s.mutants} mutants killed`;
+  return {
+    ok: true, kind: 'witness-verdict', anchor: x.hash,
+    claim: { s: files.join(', '), p: 'mutation gate', o: x.badge === true ? `clean, ${tally}` : `${tally}, ${s.survived} survived` },
+    provenance: `witness verdict, anchor ${x.hash}`, check_method: `witness re-run, gate ${x.specFingerprint}`,
+  };
+}
+// a witness receipt carries the anchor and the headline counts: it is read as it stands, and re-running is its check
+function receiptClaim(x) {
+  const v = x.verdict, b = x.benchmark;
+  if (!(str(x.repo) && HEX.test(raw(x.hash)) && HEX.test(raw(b.fingerprint)) && typeof v.badge === 'boolean' && Number.isInteger(v.core) && Number.isInteger(v.nonCore))) return no('not a witness receipt');
+  if (x.admissible === true && v.badge !== true) return no('the receipt claims a pass its own verdict does not support');
+  return {
+    ok: true, kind: 'witness-receipt', anchor: x.hash,
+    claim: { s: str(x.repo), p: 'mutation gate', o: `${v.badge ? 'passes' : 'does not pass'}, ${v.core} mutants killed, ${v.nonCore} survived` },
+    provenance: `witness receipt, anchor ${x.hash}`, check_method: `witness re-run, gate ${b.fingerprint}`,
+  };
+}
+function readWitness(x) {
+  try {
+    if (isObj(x) && isObj(x.summary)) return verdictClaim(x);
+    if (isObj(x) && isObj(x.verdict) && isObj(x.benchmark)) return receiptClaim(x);
+    return no('not a witness verdict or receipt');
+  } catch { return no('not a witness verdict or receipt'); }
+}
+
+// the record is sealed here as a proposal: this side is a proposer, so it never claims to have retained anything
+function finish(a, evidence) {
+  const s = seal({ ...a, status: 'provisional', confidence: 0 });
+  if (!s.ok) return s;
+  const r = s.record;
+  if ([r.claim.s, r.claim.p, r.claim.o, r.provenance, r.check_method].some((f) => f.length > LIMIT.field)) return no('each part of a record is at most 2,000 characters');
+  return { ok: true, record: r, evidence };
+}
+
+function witness(input) {
+  try {
+    const x = isObj(input) ? input : {};
+    if (x.witness !== undefined) {
+      const w = readWitness(x.witness);
+      if (!w.ok) return w;
+      const claim = str(x.subject) ? { ...w.claim, s: str(x.subject) } : w.claim;
+      return finish({ claim, provenance: w.provenance, check_method: w.check_method }, { kind: w.kind, anchor: w.anchor });
+    }
+    const c = isObj(x.claim) ? x.claim : {};
+    let method = str(x.check_method), evidence = { kind: 'asserted' };
+    if (str(x.source) || str(x.quote)) {
+      const cited = cite(x.source, x.quote, c.o);
+      if (!cited.ok) return cited;
+      evidence = { kind: 'cited', source_sha256: cited.source_sha256, quote: cited.quote };
+      method = `cite-or-refuse: quote sha256:${cited.quote_sha256} in source sha256:${cited.source_sha256}${method ? `; ${method}` : ''}`;
+    }
+    return finish({ claim: c, provenance: x.provenance, check_method: method }, evidence);
+  } catch { return no('that input could not be read'); }
+}
+
+// envelope(record) → one record, its six fields, in canonical order; nothing else of this side crosses
+function envelope(record) {
+  if (!intact(record)) return null;
+  const { claim, provenance, check_method, status, confidence, sha256 } = record;
+  const text = canon({ v: WIRE, record: { claim: { s: claim.s, p: claim.p, o: claim.o }, provenance, check_method, status, confidence, sha256 } });
+  return utf8(text).length > LIMIT.envelope ? null : text;
+}
+
+// receiptHash(reply) → the hash of everything the far end said, apart from the hash itself and the signature over it
+function receiptHash(reply) {
+  if (!isObj(reply)) return '';
+  const { receipt_sha256, signature, ...body } = reply;
+  return sha(canon(body));
+}
+
+const fromB64 = (t) => Uint8Array.from(atob(raw(t)), (c) => c.charCodeAt(0));
+// verifyReply(reply) → whether the far end's Ed25519 signature over its receipt hash holds, and whose key it is
+async function verifyReply(reply) {
+  const s = isObj(reply) ? reply.signature : null;
+  if (!isObj(s)) return { present: false, valid: false, fingerprint: null };
+  try {
+    const key = await globalThis.crypto.subtle.importKey('raw', fromB64(s.public_key), { name: 'Ed25519' }, false, ['verify']);
+    const valid = await globalThis.crypto.subtle.verify({ name: 'Ed25519' }, key, fromB64(s.sig), utf8(raw(reply.receipt_sha256)));
+    return { present: true, valid, fingerprint: sha(s.public_key).slice(0, 16) };
+  } catch { return { present: true, valid: false, fingerprint: null }; }
+}
+
+// settle(sent, replyText, { pin }) → the outcome. `sent` is the envelope this side sealed and put on the wire; `pin`
+// is the far end's key fingerprint seen before at this address, so a swapped or stripped key is caught
+async function settle(sent, replyText, options) {
+  const pin = (isObj(options) && str(options.pin)) || null;
+  const checks = [];
+  const out = (outcome, more) => ({ outcome, ok: outcome === 'crossed-and-verified', checks, sealed: null, returned: null, wire: null, key: null, reply: null, ...more });
+  try {
+    const msg = parse(sent), record = msg ? msg.record : null;
+    if (!intact(record)) return out('not-sent', {});
+    const reply = parse(replyText);
+    if (!reply || reply.v !== REPLY) return out('no-reply', { sealed: record.sha256 });
+    const wire = sha(sent), sig = await verifyReply(reply), back = reply.record;
+    const check = (id, ok, yes, not) => checks.push({ id, ok: ok === true, detail: ok === true ? yes : not });
+    check('reply', receiptHash(reply) === reply.receipt_sha256, 'the reply is exactly what the far end sealed', 'the reply was changed after the far end sealed it');
+    check('signature', sig.present ? sig.valid : true, sig.present ? `the reply is signed by key ${sig.fingerprint}` : 'the reply is not signed', 'the signature on the reply does not hold');
+    check('key', pin === null || sig.fingerprint === pin, pin === null ? 'no earlier key to compare at this address' : 'the far end uses the key seen before', 'not the key seen before at this address');
+    check('accepted', reply.match === true && reply.held_as !== 'refused', str(reply.why) || 'the far end accepted it', str(reply.why) || 'the far end did not accept it');
+    check('record', reply.record_sha256 === record.sha256 && intact(back) && back.sha256 === record.sha256, 'the far end computed the same record hash', 'the far end holds a different record hash from ours');
+    check('bytes', reply.wire_sha256 === wire, 'every byte arrived as it was sent', 'the bytes that arrived are not the bytes sent');
+    const [whole_, signed, keyed, taken, same, bytes] = checks.map((c) => c.ok);
+    const outcome = !whole_ || !signed ? 'reply-altered' : !keyed ? 'key-changed' : !taken ? 'refused' : !same || !bytes ? 'not-the-same' : 'crossed-and-verified';
+    return out(outcome, { sealed: record.sha256, returned: raw(reply.record_sha256) || null, wire: { sent: wire, received: raw(reply.wire_sha256) || null }, key: sig.fingerprint, reply });
+  } catch { return out('no-reply', {}); }
+}
+
+// exportCrossing → the whole crossing as one file: what was sent, what came back, and the outcome, under one hash
+function exportCrossing(c) {
+  const x = isObj(c) ? c : {};
+  const body = { v: CROSSING, at: str(x.at), to: str(x.to), sent: raw(x.sent), reply: isObj(x.reply) ? x.reply : null, outcome: str(x.outcome) };
+  return { ...body, sha256: sha(canon(body)) };
+}
+
+// verifyCrossing(file) → settle the file again from its own parts; the file passes when nothing in it was changed
+async function verifyCrossing(x, options) {
+  const bad = (why) => ({ ok: false, why, outcome: null, checks: [], sealed: null, returned: null, key: null });
+  try {
+    if (!isObj(x) || x.v !== CROSSING) return bad('not a crossing receipt');
+    const { sha256, ...body } = x;
+    const s = await settle(x.sent, JSON.stringify(x.reply), options);
+    const file = sha(canon(body)) === sha256, same = s.outcome === x.outcome;
+    const checks = [{ id: 'file', ok: file, detail: 'the file is exactly as it was exported' }, { id: 'outcome', ok: same, detail: `re-run here: ${s.outcome}` }, ...s.checks];
+    return { ok: file && same, why: file && same ? 'the receipt checks out' : 'this file does not check out', outcome: s.outcome, checks, sealed: s.sealed, returned: s.returned, key: s.key };
+  } catch { return bad('not a crossing receipt'); }
+}
+
+// askCrossed → supported, contradicted or unknown, using only records that crossed, verified again here, and were
+// retained by the far end's own checks. A record that never crossed cannot ground anything.
+async function askCrossed(question, crossings, options) {
+  const held = [];
+  for (const x of Array.isArray(crossings) ? crossings : []) {
+    const v = await verifyCrossing(x, options);
+    if (v.ok && v.outcome === 'crossed-and-verified' && x.reply.held_as === 'retained') held.push(x.reply.record);
+  }
+  return { verdict: ground(question, held, new Set()), held: held.length };
+}
+
+// reverifySource(record, source) → the record against the source as it is now: a changed source demotes it
+function reverifySource(record, source) {
+  const m = /source sha256:([0-9a-f]{64})/.exec(str(isObj(record) ? record.check_method : ''));
+  if (!m) return no('this record was not sealed against a source');
+  if (!str(source)) return no('paste the source as it reads now');
+  const now = sha(lf(source));
+  return { ok: true, unchanged: now === m[1], status: reverify({ ...record, source_sha256: m[1] }, now).status };
+}
+
+// tally(results) → every crossing must come back with a verified record
+function tally(results) {
+  const list = Array.isArray(results) ? results : [];
+  return meter(list.map((r) => ({ returned: isObj(r) && r.ok === true && isObj(r.reply) ? r.reply.record : null })), 1);
+}
+return { WIRE, REPLY, CROSSING, LIMIT, sha, canon, whole, cite, readWitness, witness, envelope, receiptHash, verifyReply, settle, exportCrossing, verifyCrossing, askCrossed, reverifySource, tally };
+})();
+
+// vendor/seam/farend.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const FAREND = (() => {
+// farend.mjs — the far end of the seam: a mirror of an evidence-and-receipts endpoint that speaks the crossing
+// contract. It is written apart from the sender: its own canonical form, its own hash (WebCrypto), its own shape
+// checks. The one thing it shares is the one-way guard, crossIn, which is the seam itself.
+//
+//   receive(bytes, { check, at, gate }) → the far end's receipt for exactly those bytes. `check` is the far end's own
+//                                         checker for a claim it knows how to check; only that can retain a record.
+//   sign(receipt, keys)                  → the receipt signed with the far end's Ed25519 key
+//   newKey()                             → a new Ed25519 key pair (the private half cannot be read back out)
+// receive never throws, whatever bytes arrive; a checker that throws leaves the record held, not retained.
+const { crossIn } = ASSERTION;
+
+const NAME = 'evidence-receipts mirror';
+const LIMIT = Object.freeze({ envelope: 16384, field: 2000 });
+const STATUSES = ['provisional', 'retained', 'outstanding', 'spore'];
+const HEX = /^[0-9a-f]{64}$/;
+const FIELDS = ['claim', 'provenance', 'check_method', 'status', 'confidence', 'sha256'];
+
+const utf8 = (t) => new TextEncoder().encode(t);
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const only = (o, keys) => isObj(o) && Object.keys(o).length === keys.length && keys.every((k) => Object.prototype.hasOwnProperty.call(o, k));
+const text = (v) => typeof v === 'string' && v.trim() !== '' && v.length <= LIMIT.field;
+// the contract's own normal form for the parts of a claim: trimmed, lower case, one space between words
+const fold = (v) => v.trim().toLowerCase().split(/\s+/).join(' ');
+
+async function digest(bytes) {
+  const d = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+// identityText(record) → exactly what a record's hash covers: the claim, its provenance and how it is checked
+const identityText = (r) => JSON.stringify({ s: fold(r.claim.s), p: fold(r.claim.p), o: fold(r.claim.o), provenance: r.provenance.trim(), check_method: r.check_method.trim() });
+// sorted(x) → JSON with keys in order at every depth
+function sorted(x) {
+  if (x === null || typeof x !== 'object') return JSON.stringify(x) ?? 'null';
+  if (Array.isArray(x)) return `[${x.map((v) => sorted(v)).join(',')}]`;
+  const parts = [];
+  for (const k of Object.keys(x).sort()) parts.push(`${JSON.stringify(k)}:${sorted(x[k])}`);
+  return `{${parts.join(',')}}`;
+}
+
+// shape(message) → why it is not one record under this contract, or null when it is
+function shape(msg) {
+  if (!only(msg, ['v', 'record'])) return 'the envelope must be exactly a version and one record';
+  if (msg.v !== 'seam/1') return 'not the seam/1 contract';
+  const r = msg.record;
+  if (!only(r, FIELDS)) return 'the record must carry exactly its six fields';
+  if (!only(r.claim, ['s', 'p', 'o']) || ![r.claim.s, r.claim.p, r.claim.o].every(text)) return 'the claim must be a subject, a predicate and an object';
+  if (!text(r.provenance) || !text(r.check_method)) return 'the provenance and the check method must be text';
+  if (!STATUSES.includes(r.status)) return 'unknown status';
+  if (!(typeof r.confidence === 'number' && r.confidence >= 0 && r.confidence <= 1)) return 'the confidence must be from 0 to 1';
+  if (!(typeof r.sha256 === 'string' && HEX.test(r.sha256))) return 'the record carries no sha256';
+  return null;
+}
+
+const holdOnly = 'this end has no checker for this kind of claim: it holds the record and does not retain it';
+const HELD = { stage: 'LEARNING_PREPARED', database_writes: 0, requests: 1, original_assertions: 1, outstanding_assertions: 1, retained_provisional_assertions: 0 };
+
+async function receive(input, options) {
+  const { check = null, at = null, gate = crossIn } = isObj(options) ? options : {};
+  const bytes = typeof input === 'string' ? utf8(input) : input instanceof Uint8Array ? input : new Uint8Array(0);
+  const wire = await digest(bytes);
+  const reply = async (body) => {
+    const full = { v: 'seam-receipt/1', endpoint: NAME, wire_sha256: wire, ...body, ...(at === null ? {} : { at: String(at) }) };
+    return { ...full, receipt_sha256: await digest(utf8(sorted(full))) };
+  };
+  const refuse = (why, known) => reply({
+    received_sha256: null, record_sha256: null, match: false, sender_status: null, held_as: 'refused', verdict: 'REFUSED', why, stage: 'LEARNING_REFUSED',
+    checks: [{ id: 'refused', ok: false, detail: why }], record: null, manifest: { stage: 'LEARNING_REFUSED', database_writes: 0 }, ...known,
+  });
+  if (bytes.length > LIMIT.envelope) return refuse('the envelope is larger than the contract allows');
+  let msg;
+  try { msg = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); } catch { return refuse('the bytes are not UTF-8 JSON'); }
+  const bad = shape(msg);
+  if (bad !== null) return refuse(bad);
+  const record = msg.record, recomputed = await digest(utf8(identityText(record)));
+  const known = { received_sha256: record.sha256, record_sha256: recomputed, sender_status: record.status };
+  if (recomputed !== record.sha256) return refuse('the record does not match its own hash', known);
+
+  // THE ONE-WAY GUARD: whoever sends it is a proposer. It arrives provisional, whatever it says about itself.
+  let held = record;
+  const passed = gate(record, 'cousins');
+  if (!passed.ok) return refuse(passed.why, known);
+  held = passed.record;
+
+  // only the far end's own check can retain: it is asked after the guard, on a copy
+  let own = null, failed = false;
+  try { own = check === null ? null : await check({ ...held, claim: { ...held.claim } }); } catch { failed = true; }
+  const answered = isObj(own) && ['retained', 'outstanding'].includes(own.held_as);
+  const heldAs = answered ? own.held_as : held.status;
+  const why = answered ? String(own.why) : failed ? 'the far end\'s own check did not run: it holds the record and does not retain it' : holdOnly;
+  const manifest = answered && isObj(own.manifest) ? own.manifest : HELD;
+  const promoted = record.status === 'provisional' ? 'it arrived as a proposal' : `it arrived claiming to be ${record.status}; a sender cannot promote itself`;
+  return reply({
+    ...known, match: true, held_as: heldAs, verdict: answered ? String(own.verdict) : 'PENDING', why, stage: String(manifest.stage),
+    checks: [
+      { id: 'one-record', ok: true, detail: 'exactly one record arrived: six fields and nothing else' },
+      { id: 'hash', ok: true, detail: 'the record hash was recomputed here and matches the one sealed' },
+      { id: 'one-way', ok: true, detail: `${promoted}, so it was held as provisional before anything else` },
+      { id: 'own-check', ok: heldAs === 'retained', detail: why },
+    ],
+    record: { ...held, status: heldAs }, manifest,
+  });
+}
+
+const b64 = (bytes) => btoa(String.fromCharCode(...bytes));
+async function newKey() { return globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, false, ['sign', 'verify']); }
+async function sign(receipt, keys) {
+  const subtle = globalThis.crypto.subtle;
+  const public_key = b64(new Uint8Array(await subtle.exportKey('raw', keys.publicKey)));
+  const sig = b64(new Uint8Array(await subtle.sign({ name: 'Ed25519' }, keys.privateKey, utf8(receipt.receipt_sha256))));
+  return { ...receipt, signature: { alg: 'Ed25519', public_key, sig } };
+}
+return { NAME, LIMIT, digest, identityText, sorted, shape, receive, newKey, sign };
+})();
+
+// vendor/seam/drill.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const DRILL = (() => {
+// drill.mjs — attack the seam on purpose and count what gets through. Every number is a count of real attempts made
+// with the same kernels the page runs; the answers do not depend on the clock or on which keys were drawn.
+//
+//   drill(input, { far }) → one real claim sealed and crossed, then:
+//       transit    every single-character change, deletion and insertion to the bytes on the wire, plus every letter's
+//                  case turned over and every digit moved on by one (changes the record hash does not always see)
+//       reply      the same attacks on the far end's reply, wherever they alter what it says
+//       swap       a different claim, sealed afresh and sent in its place
+//       forged     the reply signed by another key, and the reply with its signature removed
+//       promotion  the record sent claiming it is already retained, outstanding or a spore
+//       never      grounding on records that crossed, against claims that never did
+//   drillWitness(verdict) → every count in a real witness verdict changed by one, the badge and the anchor altered
+const { witness, envelope, settle, exportCrossing, askCrossed, canon, verifyReply } = SEAM;
+const { receive, sign, newKey } = FAREND;
+
+const parse = (t) => { try { return JSON.parse(t); } catch { return undefined; } };
+// one character bent but still plausible: a letter's case turned over, a digit moved on by one; null for the rest
+const turned = (c) => {
+  if (/^[0-9]$/.test(c)) return String((Number(c) + 1) % 10);
+  const low = c.toLowerCase(), up = c.toUpperCase();
+  return low === up ? null : c === low ? up : low;
+};
+// the one-character attacks at position i
+const variants = (text, i) => {
+  const at = (c) => text.slice(0, i) + c + text.slice(i + 1), bent = turned(text[i]);
+  return [at(text[i] === '#' ? '$' : '#'), at(''), `${text.slice(0, i)}#${text.slice(i)}`, ...(bent === null ? [] : [at(bent)])];
+};
+
+async function transit(sent, far) {
+  const out = { tried: 0, refused_at_far_end: 0, caught_on_return: 0, accepted: 0 };
+  for (let i = 0; i < sent.length; i += 1) {
+    for (const bent of variants(sent, i)) {
+      const reply = await far(bent), res = await settle(sent, JSON.stringify(reply));
+      out.tried += 1;
+      if (res.ok) out.accepted += 1;
+      else if (reply.held_as === 'refused') out.refused_at_far_end += 1;
+      else out.caught_on_return += 1;
+    }
+  }
+  return out;
+}
+
+async function replies(sent, reply) {
+  const text = JSON.stringify(reply), real = canon(reply), out = { tried: 0, accepted: 0 };
+  for (let i = 0; i < text.length; i += 1) {
+    for (const bent of variants(text, i)) {
+      const got = parse(bent);
+      if (got !== undefined && canon(got) === real) continue;   // the same content, spelled the same: not a change
+      const res = await settle(sent, bent);
+      out.tried += 1;
+      if (res.ok) out.accepted += 1;
+    }
+  }
+  return out;
+}
+
+async function drill(input, options) {
+  const far = options && typeof options.far === 'function' ? options.far : receive;
+  const made = witness(input);
+  if (!made.ok) return { ok: false, why: made.why };
+  const record = made.record, sent = envelope(record);
+  if (sent === null) return { ok: false, why: 'the record is too large to send' };
+  const reply = await far(sent), back = await settle(sent, JSON.stringify(reply));
+
+  const other = witness({ claim: { ...record.claim, o: `${record.claim.o} (changed)` }, provenance: record.provenance, check_method: record.check_method });
+  const swapped = other.ok ? await settle(sent, JSON.stringify(await far(envelope(other.record)))) : { outcome: 'not-sent' };
+
+  const [mine, theirs] = [await newKey(), await newKey()];
+  const signed = await sign(reply, mine), pin = (await verifyReply(signed)).fingerprint;
+  const forged = {
+    another_key: (await settle(sent, JSON.stringify(await sign(reply, theirs)), { pin })).outcome,
+    signature_removed: (await settle(sent, JSON.stringify(reply), { pin })).outcome,
+  };
+
+  const promotion = { tried: 0, promoted: 0 };
+  for (const status of ['retained', 'outstanding', 'spore']) {
+    const got = await far(envelope({ ...record, status }));
+    promotion.tried += 1;
+    if (got.held_as !== 'provisional') promotion.promoted += 1;
+  }
+
+  // a far end whose own check keeps the one claim that crossed, so grounding has something real to stand on
+  const kept = await receive(sent, { check: () => ({ held_as: 'retained', verdict: 'PASS', why: 'kept for the grounding drill' }) });
+  const crossed = [exportCrossing({ sent, reply: kept, outcome: (await settle(sent, JSON.stringify(kept))).outcome })];
+  const never = { crossed: (await askCrossed(record.claim, crossed)).verdict, asked: 0, grounded: 0 };
+  for (const o of [`${record.claim.s} (never sent)`, `not ${record.claim.s}`, `another ${record.claim.s}`]) {
+    const { verdict } = await askCrossed({ ...record.claim, s: o }, crossed);
+    never.asked += 1;
+    if (verdict !== 'unknown') never.grounded += 1;
+  }
+
+  return {
+    ok: true, v: 'seam-drill/1',
+    roundtrip: { sealed: record.sha256, returned: reply.record_sha256, outcome: back.outcome, sent_bytes: sent.length },
+    transit: await transit(sent, far), reply: await replies(sent, reply), swap: swapped.outcome, forged, promotion, never,
+  };
+}
+
+// a number one higher, a flag turned over; anything else is left (null)
+const bend = (v) => (typeof v === 'number' ? v + 1 : typeof v === 'boolean' ? !v : null);
+// forgeries(verdict) → the verdict with each thing its anchor covers changed once: every count and flag, the badge and
+// the anchor itself. The survivor report is notes for a reader and is outside the anchor, so it is not attacked.
+function forgeries(verdict) {
+  const s = verdict.summary, out = [];
+  for (const [k, v] of Object.entries(s)) if (bend(v) !== null) out.push({ ...verdict, summary: { ...s, [k]: bend(v) } });
+  s.perFile.forEach((file, i) => {
+    for (const [k, v] of Object.entries(file)) if (bend(v) !== null) out.push({ ...verdict, summary: { ...s, perFile: s.perFile.map((f, j) => (j === i ? { ...f, [k]: bend(v) } : f)) } });
+  });
+  out.push({ ...verdict, badge: !verdict.badge });
+  out.push({ ...verdict, hash: `${verdict.hash.slice(0, -1)}${verdict.hash.endsWith('0') ? '1' : '0'}` });
+  return out;
+}
+
+async function drillWitness(verdict) {
+  const real = witness({ witness: verdict });
+  if (!real.ok) return { ok: false, why: real.why };
+  const bent = forgeries(verdict);
+  return { ok: true, sealed: real.record.sha256, tried: bent.length, accepted: bent.filter((v) => witness({ witness: v }).ok).length };
+}
+return { turned, variants, drill, bend, forgeries, drillWitness };
+})();
+
+// seam.js — the crossing, as the page does it: seal a claim here, send exactly that record one way, read the far end's
+// receipt, compare the hashes, keep the proof. Every decision is made by the seam kernels above; this reads the boxes,
+// carries the bytes and draws what came back. The far end by default is this site's own mirror, running apart from the
+// page; any address that speaks seam/1 takes its place.
+const SEAM_HERE = 'seam/evidence-receipts';
+const Z = { witness: null, last: null, crossings: [], mirror: null, worker: null };
+const zGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const zSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* a private window keeps nothing */ } };
+
+const EXAMPLES = {
+  element: { s: 'element 26', p: 'symbol', o: 'Fe', prov: 'PubChem periodic table', check: 'read row 26 of the table' },
+  split: { s: 'element 13', p: 'name', o: 'aluminium', prov: 'a British textbook', check: 'read row 13 of the table' },
+  cite: {
+    s: 'supplier records', p: 'are retained for', o: '7 years', prov: 'records policy, section 4', check: 'read the cited line',
+    source: 'Records policy, section 4.\nSupplier records are retained for 7 years after the contract ends, then destroyed.',
+    quote: 'Supplier records are retained for 7 years after the contract ends',
+  },
+  witness: { file: 'vendor/seam/fixtures/ms-verdict.json', subject: 'vercel/ms index.js' },
+  own: { s: '', p: '', o: '', prov: '', check: '' },
+};
+const BOXES = { s: 'cs', p: 'cp', o: 'co', prov: 'cprov', check: 'ccheck', source: 'csource', quote: 'cquote' };
+const fill = (x) => { for (const [k, id] of Object.entries(BOXES)) $(id).value = x[k] ?? ''; };
+
+function useWitness(file, subject) {
+  const w = SEAM.readWitness(file);
+  if (!w.ok) { $('cfileNote').textContent = `Refused: ${w.why}.`; Z.witness = null; return false; }
+  fill({ s: subject || w.claim.s, p: w.claim.p, o: w.claim.o, prov: w.provenance, check: w.check_method });
+  Z.witness = file;
+  $('cfileNote').textContent = w.kind === 'witness-verdict' ? 'A witness verdict: its anchor was recomputed here and holds.' : 'A witness receipt: read as it stands.';
+  return true;
+}
+async function useExample() {
+  const x = EXAMPLES[$('cex').value] || EXAMPLES.own;
+  Z.witness = null;
+  if (!x.file) { fill(x); $('cfileNote').textContent = 'Nothing loaded.'; return; }
+  const file = await getJSON(x.file);
+  if (file) useWitness(file, x.subject); else $('cfileNote').textContent = 'Could not fetch the verdict.';
+}
+async function loadFile() {
+  const f = $('cfile').files && $('cfile').files[0];
+  if (!f) return;
+  let x = null;
+  try { x = JSON.parse(await f.text()); } catch { x = null; }
+  $('cex').value = 'own';
+  Z.witness = null;
+  if (x && x.v === SEAM.CROSSING) { $('vtext').value = JSON.stringify(x, null, 1); $('checkBox').open = true; $('cfileNote').textContent = 'A crossing receipt: see "Check a receipt" below.'; await checkReceipt(); return; }
+  if (x && SEAM.readWitness(x).ok) { useWitness(x, ''); return; }
+  if (x && x.claim && typeof x.claim === 'object') {
+    fill({ s: x.claim.s, p: x.claim.p, o: x.claim.o, prov: x.provenance, check: x.check_method, source: x.source, quote: x.quote });
+    $('cfileNote').textContent = 'A claim from your file.';
+    return;
+  }
+  $('cfileNote').textContent = 'That file is not a claim, a witness verdict, a witness receipt or a crossing receipt.';
+}
+
+const seamInput = () => (Z.witness ? { witness: Z.witness, subject: $('cs').value } : {
+  claim: { s: $('cs').value, p: $('cp').value, o: $('co').value }, provenance: $('cprov').value, check_method: $('ccheck').value, source: $('csource').value, quote: $('cquote').value,
+});
+
+// flip(text) → the text with the case of its first letter turned over, or null when it has no letter
+const flip = (t) => { for (let i = 0; i < t.length; i += 1) { const x = /\d/.test(t[i]) ? null : DRILL.turned(t[i]); if (x !== null) return t.slice(0, i) + x + t.slice(i + 1); } return null; };
+const put = (sent, key, was, now) => sent.replace(`"${key}":${JSON.stringify(was)}`, () => `"${key}":${JSON.stringify(now)}`);
+// wireFor(how, record, sent) → what this side stands behind, and the bytes that actually go
+function wireFor(how, record, sent) {
+  if (how === 'char') return { expect: sent, wire: put(sent, 'o', record.claim.o, `${record.claim.o}#`) };
+  if (how === 'capital') {
+    const k = ['o', 's', 'p'].find((key) => flip(record.claim[key]) !== null);
+    return { expect: sent, wire: k ? put(sent, k, record.claim[k], flip(record.claim[k])) : sent };
+  }
+  if (how === 'swap') {
+    const other = SEAM.witness({ claim: { ...record.claim, o: `${record.claim.o} (swapped)` }, provenance: record.provenance, check_method: record.check_method });
+    return { expect: sent, wire: other.ok ? SEAM.envelope(other.record) : sent };
+  }
+  if (how === 'retained') { const claimed = SEAM.envelope({ ...record, status: 'retained' }); return { expect: claimed, wire: claimed }; }
+  return { expect: sent, wire: sent };
+}
+const rewritten = (text) => { try { const r = JSON.parse(text); r.held_as = r.held_as === 'retained' ? 'outstanding' : 'retained'; return JSON.stringify(r); } catch { return text; } };
+
+// the site's own mirror runs outside the page: as this site's service worker where it can, else as a worker of its own
+function mirror() {
+  if (!Z.mirror) Z.mirror = (async () => {
+    try {
+      if (!('serviceWorker' in navigator)) return false;
+      await navigator.serviceWorker.register('seam-sw.js');
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) await new Promise((ok) => { navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }); setTimeout(ok, 3000); });
+      return !!navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.endsWith('/seam-sw.js');
+    } catch { return false; }
+  })();
+  return Z.mirror;
+}
+function viaWorker(message) {
+  if (!Z.worker) Z.worker = new Worker('seam-sw.js');
+  return new Promise((ok, no) => {
+    const channel = new MessageChannel(), timer = setTimeout(() => no(new Error('no answer')), 20000);
+    channel.port1.onmessage = (e) => { clearTimeout(timer); ok(e.data); };
+    Z.worker.postMessage(message, [channel.port2]);
+  });
+}
+// farEnd(to, method, body) → { text, via }: the reply from that address, byte for byte as it came
+async function farEnd(to, method, body) {
+  if (to === SEAM_HERE && !(await mirror())) return { text: await viaWorker({ method, body }), via: 'a worker of this tab' };
+  const init = method === 'POST' ? { method, body, headers: { 'Content-Type': 'text/plain;charset=utf-8' } } : { method };
+  const r = await fetch(to, { ...init, cache: 'no-store', signal: AbortSignal.timeout(20000) });
+  return { text: await r.text(), via: to === SEAM_HERE ? 'this site\'s service worker' : to };
+}
+const address = () => $('cto').value.trim() || SEAM_HERE;
+
+const NAMES = {
+  reply: 'The reply is whole', signature: 'The signature holds', key: 'The same far end', accepted: 'The far end took it', record: 'The same record hash', bytes: 'The same bytes',
+  file: 'The file is untouched', outcome: 'The same outcome again', 'one-record': 'One record, nothing else', hash: 'Its hash recomputed there', 'one-way': 'Held as a proposal first', 'own-check': 'Its own check', refused: 'Refused there',
+};
+const OUTCOMES = {
+  'crossed-and-verified': ['pass', 'Crossed and verified.'], 'not-the-same': ['fail', 'What arrived is not what was sealed.'], refused: ['fail', 'Refused at the far end.'],
+  'reply-altered': ['fail', 'The reply was altered on the way back.'], 'key-changed': ['fail', 'Another key answered.'], 'no-reply': ['fail', 'No receipt came back.'], 'not-sent': ['fail', 'Nothing was sent.'],
+};
+const checkRow = (c) => {
+  const soft = c.id === 'own-check' && !c.ok;
+  return `<div class="srow ${c.ok ? '' : soft ? 'gold' : 'red'}"><div class="d">${c.ok ? '✓' : soft ? '·' : '✗'}</div><div class="nm"><b>${esc(NAMES[c.id] || c.id)}</b><span>${esc(c.detail)}</span></div></div>`;
+};
+// whose check is whose: this page's settle first, then what the far end says it did, under its signature
+const sideRow = (title, note) => `<div class="srow side"><div class="d"></div><div class="nm"><b>${esc(title)}</b><span>${esc(note)}</span></div></div>`;
+const sides = (ours, theirs) => (ours.length ? sideRow('Checked here', 'from the bytes this page sent and the bytes that came back') + ours.map(checkRow).join('') : '')
+  + (theirs.length ? sideRow('What the far end says it did', 'inside its signed reply') + theirs.map(checkRow).join('') : '');
+const verdictLine = (outcome) => { const [cls, word] = OUTCOMES[outcome] || ['fail', outcome]; return `<span class="${cls}">${word}</span>`; };
+const paint = (id, same) => { $(id).className = `box hbox ${same === null ? '' : same ? 'same' : 'differ'}`; };
+
+async function seamCross() {
+  const out = $('crossOut'), to = address(), how = $('cbreak').value;
+  const made = SEAM.witness(seamInput());
+  if (!made.ok) { out.innerHTML = `<span class="fail">Not sealed.</span> ${esc(made.why)}.`; return; }
+  const record = made.record, sent = SEAM.envelope(record);
+  if (sent === null) { out.innerHTML = '<span class="fail">Not sealed.</span> The record is larger than the contract allows.'; return; }
+  const { expect, wire } = wireFor(how, record, sent);
+  $('hSent').textContent = record.sha256;
+  $('bSent').textContent = `bytes ${SEAM.sha(expect).slice(0, 16)}…`;
+  $('hBack').textContent = 'crossing…'; $('bBack').textContent = '';
+  paint('boxSent', null); paint('boxBack', null);
+  out.innerHTML = 'Crossing…';
+  let reply;
+  try { reply = await farEnd(to, 'POST', wire); } catch {
+    $('hBack').textContent = 'nothing came back';
+    out.innerHTML = `<span class="fail">Not crossed.</span> The far end did not answer at ${esc(to)}.`;
+    return;
+  }
+  const text = how === 'reply' ? rewritten(reply.text) : reply.text;
+  const pins = zGet('seam.pins', {});
+  const res = await SEAM.settle(expect, text, { pin: pins[to] || '' });
+  if (res.ok && res.key && !pins[to]) { pins[to] = res.key; zSet('seam.pins', pins); }
+  $('forget').hidden = res.outcome !== 'key-changed';
+  const got = res.wire && res.wire.received;
+  $('hBack').textContent = res.returned || 'no record hash came back';
+  $('bBack').textContent = got ? `bytes ${got.slice(0, 16)}…` : '';
+  // cyan only for a verified crossing, red where the hashes differ, plain where they match but something else failed
+  const same = res.returned !== null && res.returned === record.sha256 && got === SEAM.sha(expect);
+  const tone = res.returned === null ? null : res.ok ? true : same ? null : false;
+  paint('boxSent', tone); paint('boxBack', tone);
+  const theirs = res.reply && Array.isArray(res.reply.checks) ? res.reply.checks : [];
+  const held = res.reply ? ` Held there as <b>${esc(res.reply.held_as)}</b>: ${esc(res.reply.why)}.` : '';
+  out.innerHTML = `${verdictLine(res.outcome)}${held} <span class="dim">Via ${esc(reply.via)}.</span>`;
+  $('crossChecks').innerHTML = sides(res.checks, theirs) || checkRow({ id: 'outcome', ok: false, detail: 'nothing to check' });
+  $('wire').textContent = `SENT (${new TextEncoder().encode(wire).length} bytes)\n${wire}\n\nCAME BACK\n${text}`;
+  Z.last = SEAM.exportCrossing({ at: new Date().toISOString(), to, sent: expect, reply: res.reply, outcome: res.outcome });
+  $('exportDl').disabled = false; $('exportCopy').disabled = false;
+  $('exportNote').textContent = 'A receipt you can check again, here or with tools/seam-verify.mjs.';
+  Z.crossings = [...Z.crossings, Z.last].slice(-25);
+  zSet('seam.crossings', Z.crossings);
+  const t = Z.crossings.filter((c) => c.outcome === 'crossed-and-verified').length;
+  $('tallyLine').textContent = `This browser: ${Z.crossings.length} sent, ${t} verified.`;
+}
+
+const receiptName = () => `seam-receipt-${(Z.last && Z.last.sha256 ? Z.last.sha256 : 'none').slice(0, 12)}.json`;
+function download() {
+  if (!Z.last) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([`${JSON.stringify(Z.last, null, 1)}\n`], { type: 'application/json' }));
+  a.download = receiptName();
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function copy() {
+  if (!Z.last) return;
+  try { await navigator.clipboard.writeText(JSON.stringify(Z.last, null, 1)); $('exportNote').textContent = 'Copied.'; }
+  catch { $('exportNote').textContent = 'The browser kept the clipboard closed: use Download.'; }
+}
+function forget() {
+  const pins = zGet('seam.pins', {});
+  delete pins[address()];
+  zSet('seam.pins', pins);
+  $('forget').hidden = true;
+  $('crossOut').textContent = 'Forgotten. The next verified crossing pins the key that answers.';
+}
+
+async function readReceiptFile() {
+  const f = $('vfile').files && $('vfile').files[0];
+  if (f) { $('vtext').value = await f.text(); await checkReceipt(); }
+}
+async function checkReceipt() {
+  const out = $('verifyOut');
+  let x = null;
+  try { x = JSON.parse($('vtext').value); } catch { x = null; }
+  const pins = zGet('seam.pins', {});
+  const v = await SEAM.verifyCrossing(x, { pin: (x && typeof x.to === 'string' && pins[x.to]) || '' });
+  let more = '';
+  const record = v.ok && x.reply && x.reply.record;
+  if (record && /source sha256:/.test(record.check_method)) {
+    const now = $('vsource').value.trim() ? SEAM.reverifySource(record, $('vsource').value) : null;
+    more = `<p>${now === null ? 'Sealed against a source: paste it below to see whether it still reads the same.' : now.ok ? (now.unchanged ? '<span class="pass">The source reads exactly as it did.</span>' : '<span class="fail">The source has changed: the record is demoted to outstanding.</span>') : esc(now.why)}</p>`;
+  }
+  out.innerHTML = `<p><span class="${v.ok ? 'pass' : 'fail'}">${esc(v.why)}</span>${v.outcome ? ` · that crossing: ${verdictLine(v.outcome)}` : ''}</p>${v.sealed ? `<p><code>${esc(v.sealed)}</code> sealed · <code>${esc(v.returned || 'nothing')}</code> returned</p>` : ''}${v.checks.length ? `<div class="stack">${v.checks.map(checkRow).join('')}</div>` : ''}${more}`;
+}
+
+async function askCrossedHere() {
+  const res = await SEAM.askCrossed({ s: $('as').value, p: $('ap').value, o: $('ao').value }, Z.crossings);
+  const word = { supported: '<span class="pass">Supported.</span>', contradicted: '<span class="fail">Contradicted.</span>', unknown: '<span class="wait">Unknown.</span>' }[res.verdict];
+  $('askxOut').innerHTML = `${word} ${res.held} record${res.held === 1 ? '' : 's'} crossed and were retained; only those can answer.`;
+}
+
+async function showLedger() {
+  const out = $('ledgerOut');
+  let body = null;
+  try { body = JSON.parse((await farEnd(address(), 'GET')).text); } catch { body = null; }
+  if (!body || !Array.isArray(body.receipts)) { out.textContent = 'This far end does not list what it holds.'; return; }
+  if (!body.receipts.length) { out.textContent = 'Nothing held yet. Cross a claim first.'; return; }
+  out.innerHTML = `<div class="stack">${body.receipts.map((r) => `<div class="srow ${r.held_as === 'retained' ? '' : r.held_as === 'refused' ? 'red' : 'gold'}"><div class="d">·</div><div class="nm"><b>${esc(r.held_as)}</b><span>${r.record ? esc(`${r.record.claim.s} · ${r.record.claim.p} · ${r.record.claim.o}`) : esc(r.why)}</span><span class="dim">${esc(String(r.record_sha256 || '').slice(0, 16))} ${esc(r.at || '')}</span></div></div>`).join('')}</div>`;
+}
+
+async function drillHere() {
+  const out = $('drillOut');
+  out.textContent = 'Attacking: every character of the wire and of the reply, one at a time…';
+  await new Promise((ok) => setTimeout(ok, 30));
+  let d = null;
+  try { d = await DRILL.drill(seamInput()); } catch { d = null; }
+  if (!d || !d.ok) { out.textContent = d ? `Nothing to attack: ${d.why}.` : 'This browser could not run the attacks.'; return; }
+  out.innerHTML = `<p><b>${n(d.transit.tried)}</b> changes to the bytes on the wire: ${n(d.transit.refused_at_far_end)} refused there, ${n(d.transit.caught_on_return)} caught on return, <b>${d.transit.accepted} got through</b>.</p>`
+    + `<p><b>${n(d.reply.tried)}</b> changes to the reply: <b>${d.reply.accepted} accepted</b>. A swapped claim: ${esc(d.swap)}. Another key: ${esc(d.forged.another_key)}. A stripped signature: ${esc(d.forged.signature_removed)}.</p>`
+    + `<p>Records sent claiming to be kept already: ${d.promotion.promoted} of ${d.promotion.tried} believed. Claims that never crossed: ${d.never.grounded} of ${d.never.asked} grounded.</p>`;
+}
+
+// the receipts above: each from a file in this repository that CI rebuilds or checks again
+async function seamNumbers() {
+  const d = await getJSON('data/seam/drills.json'), t = await getJSON('data/seam/roundtrip.json');
+  if (!d || !t) return ''; // offline or missing: keep the figures already on the page
+  const c = d.claim.result, w = d.witness.result, R = [
+    [n(c.transit.tried), `changes to the bytes on the wire, one at a time: ${c.transit.accepted} got through`, 'data/seam/drills.json'],
+    [n(c.reply.tried), `changes to the far end's reply: ${c.reply.accepted} accepted`, 'data/seam/drills.json'],
+    [`${c.promotion.promoted} of ${c.promotion.tried}`, 'records sent claiming to be kept already were believed: each was held as a proposal first', 'data/seam/drills.json'],
+    [`${w.accepted} of ${w.tried}`, 'forged figures in a real mutation-gate verdict were accepted: its anchor is recomputed before it crosses', 'data/seam/drills.json'],
+    [`${t.reply.record_sha256.slice(0, 8)}…`, 'the hash sealed and the hash returned in a real crossing over HTTP: identical, and the receipt is on file', 'data/seam/roundtrip.json'],
+    [`${c.never.grounded} of ${c.never.asked}`, 'claims that never crossed could ground an answer', 'data/seam/drills.json'],
+  ];
+  return R.map(([a, lab, src]) => `<div class="stat reveal"><div class="n"><span class="now">${esc(a)}</span></div><div class="lab">${esc(lab)}</div><a class="src" href="${src}">receipt ↗</a></div>`).join('');
+}
+
+async function seamBoot() {
+  const figures = await seamNumbers();
+  if (figures) $('seamStats').innerHTML = figures;
+  $('cross').addEventListener('click', seamCross);
+  $('exportDl').addEventListener('click', download);
+  $('exportCopy').addEventListener('click', copy);
+  $('forget').addEventListener('click', forget);
+  $('verify').addEventListener('click', checkReceipt);
+  $('askx').addEventListener('click', askCrossedHere);
+  $('ledgerBtn').addEventListener('click', showLedger);
+  $('drillBtn').addEventListener('click', drillHere);
+  $('cex').addEventListener('change', useExample);
+  $('cfile').addEventListener('change', loadFile);
+  $('vfile').addEventListener('change', readReceiptFile);
+  for (const id of ['cp', 'co', 'cprov', 'ccheck', 'csource', 'cquote']) $(id).addEventListener('input', () => { Z.witness = null; });
+  if (window.__baking) return;
+  Z.crossings = zGet('seam.crossings', []);
+  mirror();
+}
+
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
 // Every number it writes comes from data/state.json, which tools/state.mjs works out from the sealed run with no model.
 // The three buttons do not read that file: they fetch the sources and build the store here, in the tab.
@@ -1564,6 +2572,7 @@ const ready = (async () => {
   $('ground').addEventListener('click', ground);
   $('rebuild').addEventListener('click', rebuild);
   $('costBtn').addEventListener('click', priceIt);
+  await seamBoot();
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.state && S.state.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'run to come'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);

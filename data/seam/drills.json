@@ -1,0 +1,57 @@
+{
+ "v": "seam-drills/1",
+ "claim": {
+  "input": {
+   "claim": {
+    "s": "element 26",
+    "p": "symbol",
+    "o": "Fe"
+   },
+   "provenance": "PubChem periodic table",
+   "check_method": "read row 26 of the table"
+  },
+  "result": {
+   "ok": true,
+   "v": "seam-drill/1",
+   "roundtrip": {
+    "sealed": "c158a307ee8066fdd9f12b300d3b7c441628c2d8951dd8385ffa5bed1f4d8cc2",
+    "returned": "c158a307ee8066fdd9f12b300d3b7c441628c2d8951dd8385ffa5bed1f4d8cc2",
+    "outcome": "crossed-and-verified",
+    "sent_bytes": 268
+   },
+   "transit": {
+    "tried": 999,
+    "refused_at_far_end": 983,
+    "caught_on_return": 16,
+    "accepted": 0
+   },
+   "reply": {
+    "tried": 5565,
+    "accepted": 0
+   },
+   "swap": "not-the-same",
+   "forged": {
+    "another_key": "key-changed",
+    "signature_removed": "key-changed"
+   },
+   "promotion": {
+    "tried": 3,
+    "promoted": 0
+   },
+   "never": {
+    "crossed": "supported",
+    "asked": 3,
+    "grounded": 0
+   }
+  }
+ },
+ "witness": {
+  "file": "vendor/seam/fixtures/ms-verdict.json",
+  "result": {
+   "ok": true,
+   "sealed": "6e5997d37ffa465ef9c003b6a878547e106995a8e256b9fa7d93dfae8596099e",
+   "tried": 15,
+   "accepted": 0
+  }
+ }
+}
