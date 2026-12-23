@@ -46,11 +46,13 @@ export function mountRecord({ el, product, lines, pages, owner }) {
   const say = (msg, bad) => { $('rec-say').innerHTML = msg ? `<span class="${bad ? 'fail' : 'pass'}">${esc(msg)}</span>` : ''; };
   const trouble = (e) => say(`This browser would not open the record (${(e && e.name) || 'unknown reason'}). A private window can block it.`, true);
   const run = (f) => async (...a) => { try { await f(...a); } catch (e) { trouble(e); } };
+  // a run can cite one line twice; it is offered, counted and saved once
+  const offer = () => [...new Map(lines().map((l) => [JSON.stringify([l.about, l.says, l.quote, l.where]), l])).values()];
   let typed = false, asked = false, sure = false;
 
   async function refresh() {
     try {
-      const books = await shelf.list(), offered = lines().length;
+      const books = await shelf.list(), offered = offer().length;
       if (!typed) $('rec-owner').value = owner() || (books.length === 1 ? books[0].owner : $('rec-owner').value);
       $('rec-owners').innerHTML = books.map((b) => `<option value="${esc(b.owner)}">${n(b.lines, 'line')}</option>`).join('');
       const save = $('rec-save');
@@ -64,7 +66,7 @@ export function mountRecord({ el, product, lines, pages, owner }) {
   }
 
   const save = run(async () => {
-    const made = lines().map(R.prove), good = made.filter((m) => m.ok).map((m) => m.entry), refused = made.length - good.length;
+    const made = offer().map(R.prove), good = made.filter((m) => m.ok).map((m) => m.entry), refused = made.length - good.length;
     let r = null;
     await shelf.change(key(), (b) => (r = R.add(b ?? R.newBook($('rec-owner').value), good)).book);
     asked = false; await refresh();
