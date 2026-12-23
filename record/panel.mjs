@@ -24,6 +24,7 @@ const CSS = `
 .rec-line blockquote{margin:0 0 .4rem;font:1rem/1.5 var(--sans);color:var(--ink)}
 .rec-line p{margin:.15rem 0;font:.85rem/1.45 var(--sans);color:var(--muted);overflow-wrap:anywhere}
 .rec-line button{font:600 .8rem/1 var(--sans);color:var(--muted);background:none;border:0;padding:.5rem 0;cursor:pointer;text-decoration:underline}
+.rec-row .btn{max-width:100%;white-space:normal}
 .rec-say{min-height:1.4em}`;
 
 export function mountRecord({ el, product, lines, pages, owner }) {
@@ -36,7 +37,7 @@ export function mountRecord({ el, product, lines, pages, owner }) {
       <div class="rec-row"><label>Look something up<input type="text" id="rec-q" placeholder="for example: backup restored" autocomplete="off"></label>
         <button class="btn ghost" id="rec-ask" type="button">Look it up</button></div>
       <div id="rec-out"></div>
-      <div class="rec-row"><button class="btn ghost" id="rec-check" type="button">Check against the files loaded now</button>
+      <div class="rec-row"><button class="btn ghost" id="rec-check" type="button">Check against loaded files</button>
         <button class="btn ghost" id="rec-export" type="button">Download this record</button>
         <button class="btn ghost" id="rec-drop" type="button">Delete this record</button></div>
     </div>
