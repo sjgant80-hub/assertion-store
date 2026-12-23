@@ -11,7 +11,7 @@
 //              caller. from is the name picked from owner()'s list, or its one name
 //     pages(from)  [{ where, text }] of the files loaded now, to check saved lines against. A product with a reader of its
 //              own names its places its own way, so its lines are never held against another reader's text of the same page
-//     empty()  optional: what to do first when there is no page to check against (a tool that reads files only when it runs)
+//     empty()  optional, for a tool that reads files only when it runs: what to do first, when files are in hand and none is read
 // Nothing is saved until Save is pressed, and nothing leaves the browser.
 import R from './record.mjs';
 import { shelf } from './shelf.mjs';
@@ -57,7 +57,8 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
   const run = (f) => async (...a) => { try { await f(...a); } catch (e) { trouble(e); } };
   const names = () => [...new Set([owner()].flat().filter(Boolean))];
   let box = { from: '', name: '', typedFor: null };   // whose lines, whose record: the rule is record.mjs settle()
-  const unnamed = () => names().length === 0 && (lines('').length > 0 || pages('').length > 0);
+  const unread = () => (empty && empty()) || '';
+  const unnamed = () => names().length === 0 && (unread() !== '' || lines('').length > 0 || pages('').length > 0);
   const from = () => box.from;
   const quoted = (words) => words.slice(0, 8).map((w) => `“${esc(w.length > 40 ? `${w.slice(0, 40)}…` : w)}”`).join(' and ') + (words.length > 8 ? ` and ${words.length - 8} more words` : '');
   // a run can cite one line twice; it is offered, counted and saved once
@@ -108,7 +109,7 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
 
   const check = run(async () => {
     const now = pages(from());
-    if (!now.length) { say((empty && empty()) || 'Load the files first, then check the record against them.', true); return; }
+    if (!now.length) { say(unread() || 'Load the files first, then check the record against them.', true); return; }
     let r = null;
     await shelf.change(key(), (b) => (r = R.recheck(b, now)).book);
     if (asked) await look(); else await refresh();
@@ -155,6 +156,7 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
     await shelf.change(key(), (book) => R.forget(book, b.getAttribute('data-forget')));
     await look(); say('Removed that line.');
   }));
+  addEventListener('focus', refresh);   // another tool, in another tab, may have saved to the same record meanwhile
   refresh();
   return { refresh, fresh() { box = { ...box, typedFor: null, name: '' }; asked = false; say(''); return refresh(); } };
 }
