@@ -36,6 +36,8 @@ const CSS = `
 .rec-row .btn{max-width:100%;white-space:normal}
 .rec-say{min-height:1.4em}`;
 
+const CHECKING = '<span class="dim">Checking against the files…</span>';
+
 export function mountRecord({ el, product, lines, pages, owner, empty }) {
   if (!el) return { refresh() {}, fresh() {} };
   el.innerHTML = `<style>${CSS}</style>
@@ -66,11 +68,16 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
   const quoted = (words) => words.slice(0, 8).map((w) => `“${esc(w.length > 40 ? `${w.slice(0, 40)}…` : w)}”`).join(' and ') + (words.length > 8 ? ` and ${words.length - 8} more words` : '');
   // a run can cite one line twice; it is offered, counted and saved once
   const offer = () => [...new Map(lines(from()).map((l) => [JSON.stringify([l.about, l.says, l.quote, l.where]), l])).values()];
-  let asked = false, sure = false;
+  const blank = () => { $('rec-owner').value = ''; $('rec-save').disabled = true; };   // at once, so nothing can be saved under the last name while the next is looked for
+  let asked = false, sure = null, turn = 0;   // sure: the record whose deletion was asked for once
 
+  // Two looks at the shelf can overlap when files change quickly, and the older one may come back last: only the newest is ever shown. In the same
+  // way, whatever a button does is for the record that was open when it was pressed, and says nothing over another one.
   async function refresh() {
+    const mine = ++turn;
     try {
-      const books = await shelf.list(), all = names(), was = box.name;
+      const books = await shelf.list(); if (mine !== turn) return;
+      const all = names(), was = box.name;
       box = R.settle(box, all, books, unnamed());
       if (box.name !== was) asked = false;
       if ($('rec-owner').value !== box.name) $('rec-owner').value = box.name;
@@ -82,11 +89,11 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
       const save = $('rec-save');
       save.disabled = offered === 0 || key() === '';
       save.textContent = offered ? `Save ${n(offered, 'proved line')}` : 'Save the proved lines';
-      const book = key() ? await shelf.get(key()) : null, t = R.tally(book);
+      const book = key() ? await shelf.get(key()) : null, t = R.tally(book); if (mine !== turn) return;
       $('rec-have').hidden = t.total === 0;
-      sure = false; $('rec-drop').textContent = 'Delete this record';
+      sure = null; $('rec-drop').textContent = 'Delete this record';
       if (!asked) { $('rec-out').innerHTML = t.total ? `<p class="hint">${n(t.total, 'line')} on record for ${esc(book.owner)}: ${Object.entries(t.products).map(([p, k]) => `${k} from ${esc(p)}`).join(', ')}${t.waiting ? `. ${n(t.waiting, 'line')} waiting to be checked against the files` : ''}.</p>` : ''; }
-    } catch (e) { $('rec-say').innerHTML = `<span class="dim">${esc(shut(e))}</span>`; }   // nobody has pressed anything yet, so it is a note, not a failure
+    } catch (e) { if (mine === turn) $('rec-say').innerHTML = `<span class="dim">${esc(shut(e))}</span>`; }   // nobody has pressed anything yet, so it is a note, not a failure
   }
 
   const save = run(async () => {
@@ -103,7 +110,8 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
     return `<div class="rec-line${waits ? ' wait' : ''}"><blockquote>${esc(e.claim.o)}</blockquote><p>${esc(e.claim.s)} ${esc(e.claim.p)}</p><p>${esc(p.where)} · read by ${esc(p.product)}</p>${waits ? `<p><b>${e.status === 'outstanding' ? 'Its page has changed since it was saved, so it is not an answer.' : 'It came from a file and has not been checked against its page here yet.'}</b></p>` : ''}<button type="button" data-forget="${esc(e.sha256)}">Remove this line</button></div>`;
   };
   const look = run(async () => {
-    const r = R.ask(await shelf.get(key()), $('rec-q').value);
+    const at = key(), book = await shelf.get(at); if (key() !== at) return;
+    const r = R.ask(book, $('rec-q').value);
     asked = r.words.length > 0;
     if (!asked) { $('rec-out').innerHTML = '<p class="hint">Type a word or two that the line would hold.</p>'; return; }
     const all = [...r.found, ...r.waiting], words = quoted(r.words);
@@ -112,19 +120,19 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
 
   const check = run(async () => {
     const at = key(), book = await shelf.get(at), coming = pages(from(), (book ? book.entries : []).map((e) => R.placeOf(e).where));
-    if (typeof coming.then === 'function') $('rec-say').innerHTML = '<span class="dim">Checking against the files…</span>';   // a busy tool can take seconds to hand them over
-    const now = await coming;
+    if (typeof coming.then === 'function') $('rec-say').innerHTML = CHECKING;   // a busy tool can take seconds to hand them over
+    const now = await coming; if (key() !== at) { if ($('rec-say').innerHTML === CHECKING) say(''); return; }
     if (!now.length) { say(unread() || 'Load the files first, then check the record against them.', true); return; }
     let r = null;
     await shelf.change(at, (b) => (r = R.recheck(b, now)).book);
     if (asked) await look(); else await refresh();
-    say(`${n(r.same, 'line')} read back the same${r.changed ? `; ${r.changed} no longer ${r.changed === 1 ? 'does' : 'do'}` : ''}${r.absent ? `; ${r.absent} ${r.absent === 1 ? 'was' : 'were'} not checked: ${r.absent === 1 ? 'its file is' : 'their files are'} not loaded here, or another tool read ${r.absent === 1 ? 'it' : 'them'}` : ''}.`, r.changed > 0);
+    if (key() === at) say(`${n(r.same, 'line')} read back the same${r.changed ? `; ${r.changed} no longer ${r.changed === 1 ? 'does' : 'do'}` : ''}${r.absent ? `; ${r.absent} ${r.absent === 1 ? 'was' : 'were'} not checked: ${r.absent === 1 ? 'its file is' : 'their files are'} not loaded here, or another tool read ${r.absent === 1 ? 'it' : 'them'}` : ''}.`, r.changed > 0);
   });
 
   const save2disk = run(async () => {
-    const book = await shelf.get(key()); if (!book) return;
+    const at = key(), book = await shelf.get(at); if (!book) return;
     const url = URL.createObjectURL(new Blob([R.exportBook(book)], { type: 'application/json' })), a = document.createElement('a');
-    a.href = url; a.download = `record-${key().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'book'}.json`;
+    a.href = url; a.download = `record-${at.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'book'}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
     say(`Saved ${n(book.entries.length, 'line')} to your device as ${a.download}.`);
   });
@@ -140,14 +148,14 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
   });
 
   const drop = run(async () => {
-    if (!sure) { const b = await shelf.get(key()); sure = true; $('rec-drop').textContent = `Press again to delete ${n(b ? b.entries.length : 0, 'line')}`; return; }
-    const was = $('rec-owner').value;
-    await shelf.drop(key()); asked = false; await refresh();
+    const at = key(), was = $('rec-owner').value;
+    if (sure !== at) { const b = await shelf.get(at); if (key() !== at) return; sure = at; $('rec-drop').textContent = `Press again to delete ${n(b ? b.entries.length : 0, 'line')}`; return; }
+    await shelf.drop(at); asked = false; await refresh();
     say(`Deleted the record for ${was}.`);
   });
 
   $('rec-owner').addEventListener('input', () => { box = R.named($('rec-owner').value, from(), names()); asked = false; say(''); refresh(); });
-  $('rec-from').addEventListener('change', () => { box = { from: $('rec-from').value, name: '', typedFor: null }; asked = false; say(''); refresh(); });
+  $('rec-from').addEventListener('change', () => { box = { from: $('rec-from').value, name: '', typedFor: null }; asked = false; say(''); blank(); refresh(); });
   $('rec-save').addEventListener('click', save);
   $('rec-ask').addEventListener('click', look);
   $('rec-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); look(); } });
@@ -163,6 +171,6 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
   }));
   addEventListener('focus', refresh);   // another tool, in another tab, may have saved to the same record meanwhile
   refresh();
-  return { refresh, fresh() { box = { ...box, typedFor: null, name: '' }; asked = false; say(''); return refresh(); } };
+  return { refresh, fresh() { box = { ...box, typedFor: null, name: '' }; asked = false; say(''); blank(); return refresh(); } };
 }
 export default mountRecord;
