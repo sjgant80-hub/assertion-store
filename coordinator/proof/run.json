@@ -1,0 +1,332 @@
+{
+ "v": "coordinator-proof/1",
+ "rule": {
+  "v": "coordinator-rule/1",
+  "use": "fixed",
+  "sure": 0.8,
+  "clear": 1400000,
+  "depth": 4,
+  "stream": {
+   "mean": 0.823,
+   "sd": 0.186,
+   "n": 10,
+   "k": 0,
+   "window": 40
+  }
+ },
+ "fixed": {
+  "asked": 150,
+  "stated": 57,
+  "right": 51,
+  "wrong": 6,
+  "person": 93,
+  "first": 21,
+  "among": 27,
+  "reads": 405,
+  "small": 32,
+  "deep": 25,
+  "unanswerable": 60,
+  "held": 57
+ },
+ "gep": {
+  "asked": 150,
+  "stated": 57,
+  "right": 51,
+  "wrong": 6,
+  "person": 93,
+  "first": 21,
+  "among": 27,
+  "reads": 404,
+  "small": 33,
+  "deep": 24,
+  "unanswerable": 60,
+  "held": 57
+ },
+ "always": {
+  "asked": 150,
+  "stated": 73,
+  "right": 62,
+  "wrong": 11,
+  "person": 77,
+  "first": 9,
+  "among": 13,
+  "reads": 1050,
+  "small": 0,
+  "deep": 73,
+  "unanswerable": 60,
+  "held": 55
+ },
+ "byPack": {
+  "matter": {
+   "asked": 50,
+   "stated": 17,
+   "right": 14,
+   "wrong": 3,
+   "person": 33,
+   "first": 7,
+   "among": 10,
+   "reads": 145,
+   "small": 8,
+   "deep": 9,
+   "unanswerable": 20,
+   "held": 19
+  },
+  "records": {
+   "asked": 50,
+   "stated": 20,
+   "right": 18,
+   "wrong": 2,
+   "person": 30,
+   "first": 7,
+   "among": 8,
+   "reads": 130,
+   "small": 11,
+   "deep": 9,
+   "unanswerable": 20,
+   "held": 19
+  },
+  "tender": {
+   "asked": 50,
+   "stated": 20,
+   "right": 19,
+   "wrong": 1,
+   "person": 30,
+   "first": 7,
+   "among": 9,
+   "reads": 130,
+   "small": 13,
+   "deep": 7,
+   "unanswerable": 20,
+   "held": 19
+  }
+ },
+ "byWay": {
+  "absent": {
+   "asked": 30,
+   "stated": 0,
+   "right": 0,
+   "wrong": 0,
+   "person": 30,
+   "first": 0,
+   "among": 0,
+   "reads": 120,
+   "small": 0,
+   "deep": 0,
+   "unanswerable": 30,
+   "held": 30
+  },
+  "near miss": {
+   "asked": 30,
+   "stated": 3,
+   "right": 0,
+   "wrong": 3,
+   "person": 27,
+   "first": 0,
+   "among": 0,
+   "reads": 109,
+   "small": 2,
+   "deep": 1,
+   "unanswerable": 30,
+   "held": 27
+  },
+  "other words": {
+   "asked": 30,
+   "stated": 4,
+   "right": 3,
+   "wrong": 1,
+   "person": 26,
+   "first": 13,
+   "among": 18,
+   "reads": 111,
+   "small": 0,
+   "deep": 4,
+   "unanswerable": 0,
+   "held": 0
+  },
+  "short": {
+   "asked": 28,
+   "stated": 20,
+   "right": 18,
+   "wrong": 2,
+   "person": 8,
+   "first": 7,
+   "among": 7,
+   "reads": 46,
+   "small": 10,
+   "deep": 10,
+   "unanswerable": 0,
+   "held": 0
+  },
+  "their words": {
+   "asked": 32,
+   "stated": 30,
+   "right": 30,
+   "wrong": 0,
+   "person": 2,
+   "first": 1,
+   "among": 2,
+   "reads": 19,
+   "small": 20,
+   "deep": 10,
+   "unanswerable": 0,
+   "held": 0
+  }
+ },
+ "record": {
+  "kept": 57,
+  "back": 57,
+  "same": 57,
+  "called": 0,
+  "changed": 57,
+  "stood": 0
+ },
+ "closed": {
+  "asked": 90,
+  "first": 57,
+  "among": 65
+ },
+ "quotes": {
+  "lines": 511,
+  "lost": 0
+ },
+ "second": {
+  "asked": 150,
+  "same": 150,
+  "apart": []
+ },
+ "traffic": {
+  "requests": 108,
+  "elsewhere": 0,
+  "bodies": 0
+ },
+ "wrong": [
+  {
+   "pack": "records",
+   "q": "How quickly are complaints from patients answered in writing?",
+   "by": "deep",
+   "where": "QP-07_disinfection_and_remakes.txt, page 1",
+   "quote": "A full written reply is sent within fifteen working days of receipt. Where the reply cannot be completed in that time, the Quality Manager writes to explain why and gives a new date.",
+   "answerable": false
+  },
+  {
+   "pack": "records",
+   "q": "Who is the person to go to if somebody is hurt and needs patching up?",
+   "by": "deep",
+   "where": "QP-07_disinfection_and_remakes.txt, page 1",
+   "quote": "Complaints that mention injury to a patient go to the Managing Director on the day they arrive. Patients who contact the laboratory directly are referred back to their dentist, and the call is recorded.",
+   "answerable": true
+  },
+  {
+   "pack": "matter",
+   "q": "Latest date to serve break notice?",
+   "by": "deep",
+   "where": "attendance_note_2026-05.txt, page 1",
+   "quote": "HG to draft break notice by 20 May.",
+   "answerable": true
+  },
+  {
+   "pack": "matter",
+   "q": "Rent-free period?",
+   "by": "small",
+   "where": "side_letter_2021.txt, page 1",
+   "quote": "Service charge and insurance rent remain payable during that period.",
+   "answerable": true
+  },
+  {
+   "pack": "matter",
+   "q": "What was the service charge cost of resurfacing the neighbour's car park?",
+   "by": "small",
+   "where": "attendance_note_2026-05.txt, page 1",
+   "quote": "Oriel believes the 2024/25 charge includes resurfacing the neighbouring owner's car park.",
+   "answerable": false
+  },
+  {
+   "pack": "tender",
+   "q": "What date did they get ISO 45001 certification?",
+   "by": "small",
+   "where": "health_safety_environment.txt, page 1",
+   "quote": "We are working towards ISO 45001 and expect assessment in spring 2027. Our public liability insurance is £10 million and our professional indemnity cover is £1 million.",
+   "answerable": false
+  }
+ ],
+ "moved": [
+  {
+   "pack": "matter",
+   "q": "What total arrears of principal rent does the letter before claim state?",
+   "fixed": "deep",
+   "gep": "small",
+   "right": [
+    true,
+    true
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "pass": true,
+   "got": "51 stated and 21 shown first, against 62",
+   "bar": "no more than 3 fewer"
+  },
+  {
+   "id": "C2",
+   "pass": false,
+   "got": "51 of 57 right (89.5%); 6 wrong against 11",
+   "bar": "93% right, and fewer wrong"
+  },
+  {
+   "id": "C3",
+   "pass": true,
+   "got": "405 lines read against 1050 (38.6%)",
+   "bar": "50% or less"
+  },
+  {
+   "id": "C4",
+   "pass": true,
+   "got": "511 lines, 0 that do not read back",
+   "bar": "0"
+  },
+  {
+   "id": "C5",
+   "pass": true,
+   "got": "57 of 60 (95.0%)",
+   "bar": "90%"
+  },
+  {
+   "id": "C6",
+   "pass": true,
+   "got": "57 of 57 came back with the same line, 0 calls to a reader",
+   "bar": "all of them, 0 calls"
+  },
+  {
+   "id": "C7",
+   "pass": true,
+   "got": "0 of 57 still given from the record",
+   "bar": "0"
+  },
+  {
+   "id": "C8",
+   "pass": true,
+   "got": "150 of 150 the same",
+   "bar": "147 or more"
+  },
+  {
+   "id": "C9",
+   "pass": false,
+   "got": "51 right, 6 wrong, 404 lines read, against 51, 6 and 405",
+   "bar": "no more wrong, no fewer right, and 3 more right or a tenth fewer lines read"
+  },
+  {
+   "id": "C10",
+   "pass": true,
+   "got": "108 requests, 0 to another address, 0 with anything in them",
+   "bar": "0 and 0"
+  },
+  {
+   "id": "C11",
+   "pass": false,
+   "got": "65 of 90 among the three shown (72.2%), 57 of them first",
+   "bar": "75%"
+  }
+ ]
+}
