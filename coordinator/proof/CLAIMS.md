@@ -20,7 +20,7 @@ those and are in `../ladder.mjs`.
 
 ## The test
 
-Three packs of files, a company's records, a lease matter and a tender, each with 30 questions its files answer and 20
+Three packs of files, a company's records, a legal matter and a tender, each with 30 questions its files answer and 20
 they do not. One separate AI author wrote all three, told only the shape of the test: nothing of the engine, its rule, its
 practice files or its results. Of each thirty, at least eight use the files' own words, eight use other words and eight
 are short. Of each twenty, at least eight are about things the files never mention and eight are near misses. The set was
