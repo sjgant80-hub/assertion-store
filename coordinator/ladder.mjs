@@ -26,7 +26,7 @@ import { entropy } from './vendor/femto-cube/law.mjs';
 
 // depth: how many lines the deeper reader takes at most     line: what a standing must be over     after: how many more lines are read once a line stands, in case a better one follows
 export const RULE = Object.freeze({
-  v: 'coordinator-rule/2', use: 'entropy', depth: 4,
+  v: 'coordinator-rule/2', use: 'fixed', depth: 4,
   entropy: Object.freeze({ agree: 0.75, doubt: 1.5, line: 1750000, after: 1 }),
   fixed: Object.freeze({ agree: 0, doubt: 0, line: 1400000, after: 0 }),
 });

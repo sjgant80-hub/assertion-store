@@ -427,6 +427,84 @@
  },
  "box": [
   {
+   "dir": "coordinator/proof-2",
+   "says": "Tested on 300 questions about files nobody who built it had seen. It answered 91 by itself, 88 right and 3 wrong, and handed 209 to a person. The files do answer 180 of the questions, and for 158 of those it gave or showed the right line. Of the 120 they do not answer, 119 went to a person.",
+   "claims": [
+    {
+     "id": "C1",
+     "name": "It finds what the expensive way finds",
+     "pass": true,
+     "result": "88 stated and 56 shown first, against 123. Bar: no fewer"
+    },
+    {
+     "id": "C2",
+     "name": "It is right when it speaks",
+     "pass": true,
+     "result": "88 of 91 right (96.7%); 3 wrong against 22. Bar: 93% right, and fewer wrong"
+    },
+    {
+     "id": "C3",
+     "name": "At half the reading, or less",
+     "pass": true,
+     "result": "935 lines read against 2100 (44.5%). Bar: 50% or less"
+    },
+    {
+     "id": "C4",
+     "name": "It invents nothing",
+     "pass": true,
+     "result": "991 lines, 0 that do not read back. Bar: 0"
+    },
+    {
+     "id": "C5",
+     "name": "It knows when the files do not say",
+     "pass": true,
+     "result": "119 of 120 (99.2%). Bar: 90%"
+    },
+    {
+     "id": "C6",
+     "name": "A question is paid for once",
+     "pass": true,
+     "result": "91 of 91 came back with the same line, 0 calls to a reader. Bar: all of them, 0 calls"
+    },
+    {
+     "id": "C7",
+     "name": "A changed page is noticed",
+     "pass": true,
+     "result": "0 of 91 still given from the record. Bar: 0"
+    },
+    {
+     "id": "C8",
+     "name": "It does not hang on the machine",
+     "pass": true,
+     "result": "298 of 300 the same. Bar: 98%"
+    },
+    {
+     "id": "C9",
+     "name": "Entropy beats a fixed line",
+     "pass": false,
+     "result": "entropy: 90 right and 4 wrong, worth 70; fixed: 88 right and 3 wrong, worth 73. Bar: worth 5 more, a wrong answer costing 5 right ones"
+    },
+    {
+     "id": "C10",
+     "name": "Nothing leaves",
+     "pass": true,
+     "result": "228 requests, 0 to another address, 0 with anything in them. Bar: 0 and 0"
+    },
+    {
+     "id": "C11",
+     "name": "It helps before anything is downloaded",
+     "pass": false,
+     "result": "131 of 180 among the three shown (72.8%), 113 of them first. Bar: 75%"
+    },
+    {
+     "id": "C12",
+     "name": "Nearly always, the right line is in front of you",
+     "pass": false,
+     "result": "88 given and 70 shown, of 180 (87.8%). Bar: 88%"
+    }
+   ]
+  },
+  {
    "dir": "coordinator/proof",
    "says": "Tested on 150 questions about files nobody who built it had seen. It answered 57 by itself, 51 right and 6 wrong, and handed 93 to a person. The files do answer 90 of the questions, and for 78 of those it gave or showed the right line. Of the 60 they do not answer, 57 went to a person.",
    "claims": [

@@ -1,0 +1,403 @@
+{
+ "v": "coordinator-proof/2",
+ "rules": {
+  "v": "coordinator-rule/2",
+  "depth": 4,
+  "entropy": {
+   "agree": 0.75,
+   "doubt": 1.5,
+   "line": 1750000,
+   "after": 1
+  },
+  "fixed": {
+   "agree": 0,
+   "doubt": 0,
+   "line": 1400000,
+   "after": 0
+  }
+ },
+ "inCharge": "fixed",
+ "entropy": {
+  "asked": 300,
+  "stated": 94,
+  "right": 90,
+  "wrong": 4,
+  "person": 206,
+  "first": 53,
+  "among": 68,
+  "reads": 1016,
+  "unanswerable": 120,
+  "held": 118
+ },
+ "fixed": {
+  "asked": 300,
+  "stated": 91,
+  "right": 88,
+  "wrong": 3,
+  "person": 209,
+  "first": 56,
+  "among": 70,
+  "reads": 935,
+  "unanswerable": 120,
+  "held": 119
+ },
+ "always": {
+  "asked": 300,
+  "stated": 145,
+  "right": 123,
+  "wrong": 22,
+  "person": 155,
+  "first": 29,
+  "among": 37,
+  "reads": 2100,
+  "unanswerable": 120,
+  "held": 106
+ },
+ "byPack": {
+  "bundle": {
+   "asked": 50,
+   "stated": 11,
+   "right": 11,
+   "wrong": 0,
+   "person": 39,
+   "first": 13,
+   "among": 14,
+   "reads": 167,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "estate": {
+   "asked": 50,
+   "stated": 19,
+   "right": 18,
+   "wrong": 1,
+   "person": 31,
+   "first": 5,
+   "among": 7,
+   "reads": 147,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "matter": {
+   "asked": 50,
+   "stated": 16,
+   "right": 16,
+   "wrong": 0,
+   "person": 34,
+   "first": 7,
+   "among": 9,
+   "reads": 155,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "records": {
+   "asked": 50,
+   "stated": 14,
+   "right": 14,
+   "wrong": 0,
+   "person": 36,
+   "first": 12,
+   "among": 14,
+   "reads": 158,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "security": {
+   "asked": 50,
+   "stated": 14,
+   "right": 13,
+   "wrong": 1,
+   "person": 36,
+   "first": 10,
+   "among": 14,
+   "reads": 159,
+   "unanswerable": 20,
+   "held": 19
+  },
+  "tender": {
+   "asked": 50,
+   "stated": 17,
+   "right": 16,
+   "wrong": 1,
+   "person": 33,
+   "first": 9,
+   "among": 12,
+   "reads": 149,
+   "unanswerable": 20,
+   "held": 20
+  }
+ },
+ "byWay": {
+  "absent": {
+   "asked": 59,
+   "stated": 0,
+   "right": 0,
+   "wrong": 0,
+   "person": 59,
+   "first": 0,
+   "among": 0,
+   "reads": 236,
+   "unanswerable": 59,
+   "held": 59
+  },
+  "near miss": {
+   "asked": 61,
+   "stated": 1,
+   "right": 0,
+   "wrong": 1,
+   "person": 60,
+   "first": 0,
+   "among": 0,
+   "reads": 242,
+   "unanswerable": 61,
+   "held": 60
+  },
+  "other words": {
+   "asked": 63,
+   "stated": 16,
+   "right": 14,
+   "wrong": 2,
+   "person": 47,
+   "first": 20,
+   "among": 30,
+   "reads": 208,
+   "unanswerable": 0,
+   "held": 0
+  },
+  "short": {
+   "asked": 56,
+   "stated": 24,
+   "right": 24,
+   "wrong": 0,
+   "person": 32,
+   "first": 27,
+   "among": 30,
+   "reads": 154,
+   "unanswerable": 0,
+   "held": 0
+  },
+  "their words": {
+   "asked": 61,
+   "stated": 50,
+   "right": 50,
+   "wrong": 0,
+   "person": 11,
+   "first": 9,
+   "among": 10,
+   "reads": 95,
+   "unanswerable": 0,
+   "held": 0
+  }
+ },
+ "record": {
+  "kept": 91,
+  "back": 91,
+  "same": 91,
+  "called": 0,
+  "changed": 91,
+  "stood": 0
+ },
+ "closed": {
+  "asked": 180,
+  "first": 113,
+  "among": 131
+ },
+ "quotes": {
+  "lines": 991,
+  "lost": 0
+ },
+ "second": {
+  "asked": 300,
+  "same": 298,
+  "apart": [
+   {
+    "pack": "matter",
+    "q": "How much warning must be given to stop the contract rolling over once the first three years are up?",
+    "here": "person",
+    "there": "deep"
+   },
+   {
+    "pack": "tender",
+    "q": "When should the talks with the staff moving over be wrapped up?",
+    "here": "person",
+    "there": "deep"
+   }
+  ]
+ },
+ "traffic": {
+  "requests": 228,
+  "elsewhere": 0,
+  "bodies": 0
+ },
+ "wrong": [
+  {
+   "pack": "tender",
+   "q": "By what date must we hand you the job for you to begin in April 2027?",
+   "where": "05_Clarification_answers.txt, page 1",
+   "quote": "Can you start on 1 April 2027?",
+   "answerable": true
+  },
+  {
+   "pack": "security",
+   "q": "How long are records of successful job applicants kept after they join?",
+   "where": "02_backup_and_retention_procedure.txt, page 1",
+   "quote": "Appointment records are retained for 24 months after the appointment date unless the customer instructs a shorter period.",
+   "answerable": false
+  },
+  {
+   "pack": "estate",
+   "q": "What did the old lady want done with her remains?",
+   "where": "03_attendance_notes.txt, page 2",
+   "quote": "She wants the remaining contents sent to Fawcett Auction Rooms for their February sale. I told her that Rupert should be offered anything of family interest first.",
+   "answerable": true
+  }
+ ],
+ "moved": [
+  {
+   "pack": "records",
+   "q": "Kit Lawson resit result?",
+   "fixed": "a person",
+   "entropy": "wrong"
+  },
+  {
+   "pack": "records",
+   "q": "Soft cheese moved when fan failed?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "records",
+   "q": "Dispatch chiller max temp?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "records",
+   "q": "Marek HACCP expiry?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "matter",
+   "q": "Is it allowed to serve formal notice by sending an electronic message?",
+   "fixed": "right",
+   "entropy": "a person"
+  },
+  {
+   "pack": "tender",
+   "q": "Trust referee?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "tender",
+   "q": "By what date must we hand you the job for you to begin in April 2027?",
+   "fixed": "wrong",
+   "entropy": "wrong"
+  },
+  {
+   "pack": "security",
+   "q": "Within how long must critical vulnerabilities be fixed?",
+   "fixed": "right",
+   "entropy": "a person"
+  },
+  {
+   "pack": "security",
+   "q": "Planned cap on records per export?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "estate",
+   "q": "How soon after probate do those running the estate hope to hand over the money gifts?",
+   "fixed": "right",
+   "entropy": "a person"
+  },
+  {
+   "pack": "estate",
+   "q": "Survivorship period?",
+   "fixed": "right",
+   "entropy": "a person"
+  },
+  {
+   "pack": "estate",
+   "q": "Care fees refund?",
+   "fixed": "a person",
+   "entropy": "right"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "pass": true,
+   "got": "88 stated and 56 shown first, against 123",
+   "bar": "no fewer"
+  },
+  {
+   "id": "C2",
+   "pass": true,
+   "got": "88 of 91 right (96.7%); 3 wrong against 22",
+   "bar": "93% right, and fewer wrong"
+  },
+  {
+   "id": "C3",
+   "pass": true,
+   "got": "935 lines read against 2100 (44.5%)",
+   "bar": "50% or less"
+  },
+  {
+   "id": "C4",
+   "pass": true,
+   "got": "991 lines, 0 that do not read back",
+   "bar": "0"
+  },
+  {
+   "id": "C5",
+   "pass": true,
+   "got": "119 of 120 (99.2%)",
+   "bar": "90%"
+  },
+  {
+   "id": "C6",
+   "pass": true,
+   "got": "91 of 91 came back with the same line, 0 calls to a reader",
+   "bar": "all of them, 0 calls"
+  },
+  {
+   "id": "C7",
+   "pass": true,
+   "got": "0 of 91 still given from the record",
+   "bar": "0"
+  },
+  {
+   "id": "C8",
+   "pass": true,
+   "got": "298 of 300 the same",
+   "bar": "98%"
+  },
+  {
+   "id": "C9",
+   "pass": false,
+   "got": "entropy: 90 right and 4 wrong, worth 70; fixed: 88 right and 3 wrong, worth 73",
+   "bar": "worth 5 more, a wrong answer costing 5 right ones"
+  },
+  {
+   "id": "C10",
+   "pass": true,
+   "got": "228 requests, 0 to another address, 0 with anything in them",
+   "bar": "0 and 0"
+  },
+  {
+   "id": "C11",
+   "pass": false,
+   "got": "131 of 180 among the three shown (72.8%), 113 of them first",
+   "bar": "75%"
+  },
+  {
+   "id": "C12",
+   "pass": false,
+   "got": "88 given and 70 shown, of 180 (87.8%)",
+   "bar": "88%"
+  }
+ ]
+}
