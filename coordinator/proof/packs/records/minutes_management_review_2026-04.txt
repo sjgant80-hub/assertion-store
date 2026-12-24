@@ -1,0 +1,29 @@
+Management Review Meeting
+Quillstone Dental Laboratory Ltd
+Held 22 April 2026 at 4.30 pm in the training room
+Present: Dafydd Rhys-Marlow (Managing Director, chair), Ines Falcao (Operations Director), Rhona Ekpeki (Quality Manager), Bartek Wierzba (Ceramics Lead), Meera Santhanam (CAD/CAM Lead)
+Apologies: Colm Harte (Removables Lead), who sent written comments
+
+1 Actions from the October meeting
+The replacement of the old extraction unit at the trimming bench was completed in January at a cost of £3,240. The review of courier contracts is still open and passes to Ines.
+
+2 Restore test
+The April test restore took eleven hours, which is outside the eight hour target. The delay was caused by the scan file archive downloading over the office broadband line. Ines will obtain a quotation for a local network storage device by 30 June. The meeting agreed that the target stays at eight hours and will not be relaxed to fit the result.
+
+3 Remakes
+The remake rate for the quarter to March was 3.9 per cent against a target of under 3 per cent. Bartek reported that most ceramic remakes traced to shade mismatch on single anterior crowns. From 1 May every single anterior case requires a photograph with a shade tab before layering begins. Colm's note asked that the same rule not be applied to dentures, and this was agreed.
+
+4 Complaints
+Seven complaints were received in the quarter and all were acknowledged on time. One full reply went out four days late because the technician concerned was on leave. The meeting decided that replies will be drafted by the section lead if the technician is away.
+
+5 Staffing
+Meera asked for a second CAD designer. Dafydd approved recruitment with a salary ceiling of £31,500. The post will not be advertised until the accountant has confirmed the half-year figures.
+
+6 Information security
+Rhona reported that two agency accounts had stayed active after the placements ended. Both have been disabled. The automatic 30 day expiry has now been switched on. The penetration test was deferred to the autumn because of the server move.
+
+7 Supplier matters
+The alloy supplier has raised prices by 6 per cent from 1 April. The meeting did not approve a change of supplier. Ines will not renew the confidential waste contract automatically and will seek two other quotations before it ends.
+
+8 Next meeting
+The next review is set for 21 October 2026.

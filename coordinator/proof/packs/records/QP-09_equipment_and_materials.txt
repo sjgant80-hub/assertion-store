@@ -1,0 +1,22 @@
+Quillstone Dental Laboratory Ltd
+QP-09 Equipment, Calibration and Materials
+Issue 5, approved 16 January 2026
+Owner: CAD/CAM Lead
+
+1 Equipment register
+Every item of production equipment has a register number, a named keeper and a service interval. Equipment without a current service label is taken out of use and tagged red. Keepers check the label at the start of each month.
+
+2 Calibration
+The milling machine is calibrated every 200 spindle hours and after any collision or spindle change. Sintering furnaces are temperature checked with reference rings every three months. The desktop scanners are verified weekly using the calibration block supplied by the maker. A scanner that fails verification twice is not used until the maker's engineer has attended.
+
+3 Purchasing
+The CAD/CAM Lead may order consumables up to £750 per order without further approval. Orders between £750 and £5,000 need the Operations Director's signature. Anything above £5,000 goes to the Managing Director, who may approve it only within the annual capital budget.
+
+4 Materials traceability
+The batch number of every alloy, zirconia blank and acrylic is recorded on the case ticket before the case leaves the bench. Deliveries arriving without a batch certificate are held in quarantine on the blue shelf and are not used. Quarantined stock is returned to the supplier if the certificate has not arrived within ten working days. Expired materials are disposed of and are never used for practice pieces on patient cases.
+
+5 Extraction and dust
+Extraction filters are inspected monthly and changed at least every six months. Local exhaust ventilation is examined by an outside engineer every fourteen months. Dry trimming of acrylic outside an extracted bench is forbidden.
+
+6 Breakdown
+A breakdown that will delay cases is reported to the Operations Director within one hour. Affected practices are telephoned before 3 pm on the day the delay is known. Loan or outsourced milling is used only with a supplier already on the approved register.

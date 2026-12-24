@@ -1,0 +1,11 @@
+due_date,item,amount_due,date_paid,amount_paid,note
+2025-10-01,rent October,2833.33,2025-10-01,2833.33,
+2025-11-01,rent November,2833.33,2025-11-03,2833.33,paid two days late
+2025-12-01,rent December,2833.33,2025-12-01,2833.33,
+2026-01-01,rent January,2833.33,2026-01-31,1416.67,first half under 8 January arrangement
+2026-02-01,rent February,2833.33,2026-02-02,2833.33,
+2026-03-01,rent March,2833.33,2026-03-17,2833.33,paid 16 days late
+2026-04-01,rent April,2833.33,2026-04-01,2833.33,
+2026-04-01,insurance rent 2026/27,1284.00,2026-04-22,1284.00,
+2026-04-14,service charge balance 2025/26,1940.00,,0.00,disputed
+2026-05-01,rent May,2833.33,2026-05-01,2833.33,

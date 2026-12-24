@@ -1,0 +1,25 @@
+Quillstone Dental Laboratory Ltd
+QP-04 Access to Systems and Premises
+Issue 6, approved 14 March 2026
+Owner: Operations Director
+
+1 Purpose and scope
+This procedure covers who may enter the laboratory and who may sign in to any system that holds patient prescriptions, shade photographs or intraoral scan files. It applies to employees, agency technicians, placement students and contractors. Couriers are not users under this procedure and are dealt with in section 5.
+
+2 Joining and leaving
+A new starter receives a system account only after the confidentiality undertaking has been signed and returned to the Office Coordinator. Line managers request accounts using form QF-21, and the IT contractor will not create an account from a verbal request. Leavers' accounts are disabled by the end of their last working day. Where a person is dismissed for misconduct, access is removed before the dismissal meeting ends. Agency technicians are given accounts that expire automatically after 30 days unless the Operations Director extends them in writing.
+
+3 Passwords and sign-in
+Passwords must be at least 14 characters long and are not changed on a fixed cycle. A password is changed at once if there is any sign that another person knows it. Multi-factor authentication is mandatory for the case management system, email and any remote connection. The only exception is the milling machine console, which cannot support it and is instead kept inside the locked CAM room. An account is locked after eight failed attempts and can be unlocked only by the IT contractor or the Operations Director.
+
+4 Reviews
+The Operations Director reviews the list of active accounts every quarter and signs the printout. Accounts with administrator rights are reviewed every month by the Quality Manager. Any account unused for 45 days is disabled and is re-enabled only on a fresh QF-21.
+
+5 Doors, visitors and couriers
+External doors are kept locked and are opened by fob. Fobs are not to be lent, including to a colleague who has forgotten their own. Visitors sign the book at reception and are escorted at all times in the production area. Couriers hand over and collect cases at the hatch and do not enter the building beyond the lobby. A lost fob must be reported to the Office Coordinator within four hours so that it can be cancelled. The replacement charge for a lost fob is £18, waived for the first loss in any twelve months.
+
+6 Removable media and personal devices
+USB storage is blocked on all workstations. A practice that can only supply scan files on a memory stick must be asked to use the upload portal, and where that is impossible the Quality Manager may open a single file on the isolated intake laptop. Personal phones may not be used to photograph cases, shade tabs or prescriptions. Company tablets are provided at each ceramics bench for that purpose.
+
+7 Records
+Signed account reviews are kept for three years. Visitor books are kept for twelve months and then shredded on site.

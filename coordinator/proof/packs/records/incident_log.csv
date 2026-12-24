@@ -1,0 +1,8 @@
+ref,date,type,summary,reported_by,personal_data,practice_told,status,action_owner
+IN-031,2025-12-04,near miss,solution at intake bench not renewed from previous day,Priyesh Nandra,no,no,closed,Rhona Ekpeki
+IN-032,2026-01-19,data,prescription emailed to wrong practice and deleted by recipient,Sam Tolliday,yes,yes,closed,Ines Falcao
+IN-033,2026-02-23,injury,burn to left hand from wax knife heater,Colm Harte,no,no,closed,Colm Harte
+IN-034,2026-03-11,equipment,milling spindle fault stopped production for two days,Meera Santhanam,no,yes,closed,Meera Santhanam
+IN-035,2026-04-02,security,agency account still active after placement ended,Rhona Ekpeki,no,no,closed,Ines Falcao
+IN-036,2026-04-29,mix-up,two full denture cases swapped in outgoing boxes,Aoife Brannigan,yes,yes,open,Colm Harte
+IN-037,2026-05-21,fire,extraction filter smouldered and was put out with CO2 extinguisher,Priyesh Nandra,no,no,open,Ines Falcao

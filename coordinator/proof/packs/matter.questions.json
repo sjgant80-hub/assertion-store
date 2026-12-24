@@ -1,0 +1,352 @@
+{
+ "answerable": [
+  {
+   "q": "What is the annual rent under the lease?",
+   "file": "lease_unit7.txt",
+   "line": "2.1 The Tenant shall pay an annual rent of £34,000, exclusive of VAT, by equal quarterly instalments in advance on the usual quarter days.",
+   "must": "£34,000",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What share of the upkeep bill for the whole wharf does the occupier have to pick up?",
+   "file": "lease_unit7.txt",
+   "line": "3.1 The Tenant shall pay 11.5 per cent of the Landlord's costs of maintaining the Estate.",
+   "must": "11.5 per cent",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Forfeiture trigger?",
+   "file": "lease_unit7.txt",
+   "line": "8.1 The Landlord may re-enter the Premises if any rent is unpaid for 21 days after becoming due, whether formally demanded or not.",
+   "must": "unpaid for 21 days",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Is email a valid method of service of a notice?",
+   "file": "lease_unit7.txt",
+   "line": "9.2 Email is not a valid method of service.",
+   "must": "not a valid method",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Up to how much is the personal backer on the hook?",
+   "file": "lease_unit7.txt",
+   "line": "10.2 The Guarantor's liability is limited to a sum equal to eighteen months' rent.",
+   "must": "eighteen months' rent",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Rent-free period?",
+   "file": "side_letter_2021.txt",
+   "line": "No principal rent is payable for the first three months of the term.",
+   "must": "first three months",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How large was the rent deposit paid by the Tenant?",
+   "file": "side_letter_2021.txt",
+   "line": "The Tenant has paid a deposit of £8,500, which we hold in a separate account.",
+   "must": "£8,500",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How powerful a firing oven did the owners agree could go in the back room?",
+   "file": "side_letter_2021.txt",
+   "line": "We consent to the installation of one electric kiln of up to 18 kilowatts in the rear workshop, subject to the electrician's certificate required by clause 5.5.",
+   "must": "18 kilowatts",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "New service charge cap?",
+   "file": "deed_of_variation_2024.txt",
+   "line": "2.1 In clause 3.2 the figure of £4,800 is replaced by £6,200 for service charge years beginning on or after 1 April 2024.",
+   "must": "£6,200",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What break fee must the Tenant pay under the deed of variation?",
+   "file": "deed_of_variation_2024.txt",
+   "line": "3.3 A new condition is added that the Tenant must pay to the Landlord a break fee of £5,667 not later than the break date.",
+   "must": "£5,667",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Since the 2024 changes, how many days a week can they sell to the public from the premises?",
+   "file": "deed_of_variation_2024.txt",
+   "line": "4.1 In clause 5.2 retail sales are permitted on no more than four days in any week.",
+   "must": "four days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Latest date to serve break notice?",
+   "file": "attendance_note_2026-05.txt",
+   "line": "Proper notice for a February 2027 break must reach the Landlord's registered office no later than 28 August 2026.",
+   "must": "28 August 2026",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What value does Oriel put on the stock ruined on 9 November 2025?",
+   "file": "attendance_note_2026-05.txt",
+   "line": "Oriel values that stock at £4,150 at wholesale prices and has photographs but no stock sheet from before the leak.",
+   "must": "£4,150",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What is the client's cover provider for damaged goods called?",
+   "file": "attendance_note_2026-05.txt",
+   "line": "Jonah mentioned that the company's stock insurer, Holloway Mutual, has not yet been told about the November damage.",
+   "must": "Holloway Mutual",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Fee estimate?",
+   "file": "attendance_note_2026-05.txt",
+   "line": "Fee estimate given: £3,500 to £5,000 plus VAT to the end of mediation, excluding surveyor's fees.",
+   "must": "£3,500 to £5,000 plus VAT",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the estimated cost of replacing the two affected sheets?",
+   "file": "inspection_notes_2026-06.txt",
+   "line": "A lasting repair needs the two affected sheets replaced, which I estimate at £7,800 plus VAT.",
+   "must": "£7,800 plus VAT",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why did the autumn patch-up job not hold, according to the building expert?",
+   "file": "inspection_notes_2026-06.txt",
+   "line": "The November repair was a surface sealant applied over wet or dirty metal and it has lifted.",
+   "must": "surface sealant applied over wet or dirty metal",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Size of damp patch?",
+   "file": "inspection_notes_2026-06.txt",
+   "line": "Damp staining to plasterboard below the leak extends to about three square metres.",
+   "must": "about three square metres",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What total arrears of principal rent does the letter before claim state?",
+   "file": "letter_before_claim.txt",
+   "line": "Our client's records show arrears of principal rent of £4,250 as at the date of this letter.",
+   "must": "£4,250",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long were the clients given to pay before court action is started?",
+   "file": "letter_before_claim.txt",
+   "line": "Unless all sums are paid within 14 days of the date of this letter, our client will issue proceedings against the company and the guarantor without further notice.",
+   "must": "within 14 days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Stanhope Reed ref?",
+   "file": "letter_before_claim.txt",
+   "line": "Our ref: DK/BRK/188",
+   "must": "DK/BRK/188",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "When was written notice of the breach of clause 4.2 first given, according to the reply?",
+   "file": "letter_reply.txt",
+   "line": "The claim for disrepair arises from the Landlord's breach of clause 4.2, of which written notice was first given on 14 October 2025.",
+   "must": "14 October 2025",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How does our side suggest the go-between's bill is paid?",
+   "file": "letter_reply.txt",
+   "line": "We propose mediation during July 2026 and suggest that the cost of the mediator be shared equally.",
+   "must": "shared equally",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Which date did Dariusz Kowalczyk suggest for the mediation?",
+   "file": "telephone_note_2026-06.txt",
+   "line": "He suggested Wednesday 22 July and a mediator from the Northern Property Panel.",
+   "must": "22 July",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "When did the March payment actually reach the landlord?",
+   "file": "rent_ledger.csv",
+   "line": "2026-03-01,rent March,2833.33,2026-03-17,2833.33,paid 16 days late",
+   "must": "2026-03-17",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Insurance rent 2026/27 amount?",
+   "file": "rent_ledger.csv",
+   "line": "2026-04-01,insurance rent 2026/27,1284.00,2026-04-22,1284.00,",
+   "must": "1284.00",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How much was paid against the January rent on 31 January 2026?",
+   "file": "rent_ledger.csv",
+   "line": "2026-01-01,rent January,2833.33,2026-01-31,1416.67,first half under 8 January arrangement",
+   "must": "1416.67",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Is the outstanding top-up on the estate costs for last year recorded as contested?",
+   "file": "rent_ledger.csv",
+   "line": "2026-04-14,service charge balance 2025/26,1940.00,,0.00,disputed",
+   "must": "disputed",
+   "way": "other words",
+   "also": [
+    {
+     "file": "letter_reply.txt",
+     "line": "The service charge demand is disputed.",
+     "must": "disputed"
+    }
+   ]
+  },
+  {
+   "q": "Pardew visit date after cancellation?",
+   "file": "email_chain.txt",
+   "line": "They are now booked for 24 November.",
+   "must": "24 November",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "On what conditions did Peregrine offer to accept the January rent in halves?",
+   "file": "email_chain.txt",
+   "line": "We will accept the January rent in two halves, on 31 January and 28 February, without interest, provided February's and March's rent are paid on time.",
+   "must": "February's and March's rent are paid on time",
+   "way": "their words",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "Who holds the keys to the yard gate?",
+   "kind": "absent",
+   "why": "No file mentions a yard gate or its keys."
+  },
+  {
+   "q": "What is the Energy Performance Certificate rating of the unit?",
+   "kind": "absent",
+   "why": "No energy rating appears in any file."
+  },
+  {
+   "q": "Asbestos survey date?",
+   "kind": "absent",
+   "why": "Asbestos is never mentioned."
+  },
+  {
+   "q": "Can the Tenant sublet part of the unit with consent?",
+   "kind": "absent",
+   "why": "The lease extracts contain no covenant on assignment or underletting."
+  },
+  {
+   "q": "What business rates are payable on the premises?",
+   "kind": "absent",
+   "why": "Business rates are not mentioned."
+  },
+  {
+   "q": "Which court would proceedings be issued in?",
+   "kind": "absent",
+   "why": "No court is named in any file."
+  },
+  {
+   "q": "Schedule of dilapidations total?",
+   "kind": "absent",
+   "why": "No schedule of dilapidations or figure for it exists."
+  },
+  {
+   "q": "What hours may the workshop operate?",
+   "kind": "absent",
+   "why": "No restriction on working hours is stated."
+  },
+  {
+   "q": "Did the neighbours complain about kiln fumes?",
+   "kind": "absent",
+   "why": "No neighbour complaint about fumes is recorded."
+  },
+  {
+   "q": "What is the monthly cost of the temporary storage the client is renting?",
+   "kind": "absent",
+   "why": "No temporary storage is mentioned."
+  },
+  {
+   "q": "What did the independent surveyor decide the reviewed rent should be?",
+   "kind": "near miss",
+   "why": "The lease provides for review and referral but no reviewed rent or decision appears."
+  },
+  {
+   "q": "What was the service charge cost of resurfacing the neighbour's car park?",
+   "kind": "near miss",
+   "why": "Oriel believes the charge includes it but no amount for that work is given."
+  },
+  {
+   "q": "When was the second kiln installed?",
+   "kind": "near miss",
+   "why": "The notes record its presence and the telephone note says the date still has to be asked."
+  },
+  {
+   "q": "What is the mediator's name?",
+   "kind": "near miss",
+   "why": "A panel is suggested but the note says no person was named."
+  },
+  {
+   "q": "How much would full replacement of the roof covering cost?",
+   "kind": "near miss",
+   "why": "Only the two-sheet repair is priced."
+  },
+  {
+   "q": "On what date was the rent deposit returned?",
+   "kind": "near miss",
+   "why": "The letter sets the condition and time for return but nothing records that it was returned."
+  },
+  {
+   "q": "Notice the Landlord must give to move the loading door?",
+   "kind": "near miss",
+   "why": "The fourteen days in the side letter relates to moving parking bays, not a door."
+  },
+  {
+   "q": "When was the formal break notice served on the registered office?",
+   "kind": "near miss",
+   "why": "Only an email and a task to draft a notice appear, with no service."
+  },
+  {
+   "q": "What is the surveyor's fee for the inspection?",
+   "kind": "near miss",
+   "why": "The fee estimate expressly excludes the surveyor's fees and no figure is given."
+  },
+  {
+   "q": "Which contractor will now price the sheet replacement?",
+   "kind": "near miss",
+   "why": "The note says a different contractor will be used but does not name it."
+  }
+ ]
+}

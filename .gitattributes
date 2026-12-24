@@ -2,3 +2,4 @@
 *.png -text
 *.woff2 -text
 vendor/light/** -text
+coordinator/proof/packs/** -text

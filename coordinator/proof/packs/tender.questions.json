@@ -1,0 +1,358 @@
+{
+ "answerable": [
+  {
+   "q": "What is the tendered price for the first contract year?",
+   "file": "cover_letter.txt",
+   "line": "Our tendered price for the first contract year is £412,600 excluding VAT.",
+   "must": "£412,600",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long does the council have to say yes before the bid lapses?",
+   "file": "cover_letter.txt",
+   "line": "Our tender remains open for acceptance for 120 days from the closing date.",
+   "must": "120 days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Annual price rise cap?",
+   "file": "cover_letter.txt",
+   "line": "The price is fixed for the first two years and is then adjusted each April by the Consumer Prices Index, capped at 4 per cent.",
+   "must": "4 per cent",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How often are sports pitches cut during the playing season?",
+   "file": "method_statement.txt",
+   "line": "Sports pitches are cut weekly during the playing season.",
+   "must": "weekly",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How close to a burial service will they run machinery?",
+   "file": "method_statement.txt",
+   "line": "No mowing or strimming takes place within 50 metres of a funeral in progress.",
+   "must": "within 50 metres",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Salt stock level for reorder?",
+   "file": "method_statement.txt",
+   "line": "We will hold 180 tonnes of rock salt at our depot by 15 October each year, and reorder when stock falls to 60 tonnes.",
+   "must": "60 tonnes",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "By when is the monthly report with photographs sent?",
+   "file": "method_statement.txt",
+   "line": "A monthly report with photographs is sent by the seventh of the following month.",
+   "must": "by the seventh of the following month",
+   "way": "their words",
+   "also": [
+    {
+     "file": "key_performance_table.csv",
+     "line": "KPI5,monthly report delivered by seventh,100%,date received,monthly,no deduction but raised at review",
+     "must": "by seventh"
+    }
+   ]
+  },
+  {
+   "q": "Where do the grass clippings and prunings end up?",
+   "file": "method_statement.txt",
+   "line": "Arisings are taken to the licensed composting site at Mossbank Farm.",
+   "must": "Mossbank Farm",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Gritting standby pay?",
+   "file": "staffing_and_training.txt",
+   "line": "Gritting standby is paid at £32 per night whether or not a run is called.",
+   "must": "£32 per night",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How many seasonal operatives are added between April and September?",
+   "file": "staffing_and_training.txt",
+   "line": "Between April and September we add four seasonal operatives.",
+   "must": "four",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Who steps in when the person running the contract is off?",
+   "file": "staffing_and_training.txt",
+   "line": "If the contract manager is away, Owen Brathwaite, senior supervisor, acts in their place.",
+   "must": "Owen Brathwaite",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Why no enhanced checks?",
+   "file": "staffing_and_training.txt",
+   "line": "We do not ask for enhanced checks because the work does not involve regulated activity with children.",
+   "must": "does not involve regulated activity with children",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Who audits two sites a month without warning?",
+   "file": "health_safety_environment.txt",
+   "line": "Day to day advice is given by our retained adviser, Corinne Vale of Vale Safety Services, who audits two sites a month without warning.",
+   "must": "Corinne Vale",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What is the longest one worker will spend with a trimmer on any one shift?",
+   "file": "health_safety_environment.txt",
+   "line": "Exposure to hand arm vibration is logged per operative per day, and no one exceeds four hours of strimming in a shift.",
+   "must": "four hours",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "ISO 14001 expiry?",
+   "file": "health_safety_environment.txt",
+   "line": "We hold ISO 14001 certification, valid until May 2028.",
+   "must": "May 2028",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What annual value is the Wickenby Town Council contract?",
+   "file": "case_studies.txt",
+   "line": "The Wickenby contract has an annual value of about £185,000.",
+   "must": "£185,000",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why did the housing association work come to an end?",
+   "file": "case_studies.txt",
+   "line": "The contract ended when the association brought the service in house.",
+   "must": "brought the service in house",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Volunteer hours offered per year?",
+   "file": "case_studies.txt",
+   "line": "We propose to offer the borough 150 hours a year and two work experience places each summer.",
+   "must": "150 hours",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How quickly will a supervisor be on site for an out of hours emergency?",
+   "file": "clarification_answers.txt",
+   "line": "A supervisor will be on site within 90 minutes of the call.",
+   "must": "within 90 minutes",
+   "way": "their words",
+   "also": [
+    {
+     "file": "key_performance_table.csv",
+     "line": "KPI6,emergency attendance within 90 minutes,95%,call log and tablet,quarterly,£300 per quarter",
+     "must": "within 90 minutes"
+    }
+   ]
+  },
+  {
+   "q": "What does an extra pair of hands cost per hour on a Saturday?",
+   "file": "clarification_answers.txt",
+   "line": "£24.50 per operative hour on weekdays and £36.75 at weekends and on bank holidays.",
+   "must": "£36.75",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Vandalised plants: charge?",
+   "file": "clarification_answers.txt",
+   "line": "Losses from vandalism are replaced only on the council's order and charged at cost plus 10 per cent.",
+   "must": "cost plus 10 per cent",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Who is the owner of the TUPE information exchange task?",
+   "file": "mobilisation_plan.csv",
+   "line": "M2,TUPE information exchange,Graham Ollerton,2027-01-18,2027-02-12,M1,legal advice from outside firm",
+   "must": "Graham Ollerton",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What is the delivery wait on the new cutting machines?",
+   "file": "mobilisation_plan.csv",
+   "line": "M3,order two ride-on mowers,Owen Brathwaite,2027-01-18,2027-03-19,M1,eight week lead time",
+   "must": "eight week",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Contract start date?",
+   "file": "mobilisation_plan.csv",
+   "line": "M8,contract start,Nadia Kerslake,2027-04-01,2027-04-01,M7,",
+   "must": "2027-04-01",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the deduction for a failed priority gritting run?",
+   "file": "key_performance_table.csv",
+   "line": "KPI4,priority gritting routes completed within three hours,98%,vehicle tracking,per winter month,£500 per failed run",
+   "must": "£500 per failed run",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What money is taken off if a weekly playground look-over is not written down?",
+   "file": "key_performance_table.csv",
+   "line": "KPI2,play area weekly checks recorded,100%,inspection log,monthly,£150 per missed check",
+   "must": "£150",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Landfill diversion target?",
+   "file": "key_performance_table.csv",
+   "line": "KPI7,waste diverted from landfill,98%,weighbridge tickets,annually,improvement plan",
+   "must": "98%",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Up to what value may a supervisor agree extra work on site?",
+   "file": "quality_and_continuity.txt",
+   "line": "A supervisor may agree extra work up to £500 with the council's contract officer on site.",
+   "must": "£500",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If their base is out of action, where do the trucks and grit go?",
+   "file": "quality_and_continuity.txt",
+   "line": "If our depot cannot be used, vehicles and salt will be moved to the yard of our supplier at Gorsey Lane under a standing agreement.",
+   "must": "Gorsey Lane",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Complaint data deleted when?",
+   "file": "quality_and_continuity.txt",
+   "line": "Those records are deleted two years after the complaint is closed.",
+   "must": "two years after the complaint is closed",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "What is the company's annual turnover?",
+   "kind": "absent",
+   "why": "No turnover or accounts figure is given."
+  },
+  {
+   "q": "How will snow clearance on school premises be priced?",
+   "kind": "absent",
+   "why": "School premises are not mentioned anywhere."
+  },
+  {
+   "q": "Modern slavery statement?",
+   "kind": "absent",
+   "why": "Modern slavery is not addressed in any file."
+  },
+  {
+   "q": "Who empties the litter bins in the parks?",
+   "kind": "absent",
+   "why": "Litter and bin emptying are never mentioned."
+  },
+  {
+   "q": "What is the parent company?",
+   "kind": "absent",
+   "why": "No parent or group company is referred to."
+  },
+  {
+   "q": "How are invasive weeds such as Japanese knotweed handled?",
+   "kind": "absent",
+   "why": "No file mentions invasive species."
+  },
+  {
+   "q": "What performance bond will be provided?",
+   "kind": "absent",
+   "why": "No bond or guarantee is mentioned."
+  },
+  {
+   "q": "Uniform and high visibility clothing issue?",
+   "kind": "absent",
+   "why": "Clothing issue is not described."
+  },
+  {
+   "q": "How many women are on the management team?",
+   "kind": "absent",
+   "why": "No diversity figures are given."
+  },
+  {
+   "q": "Is the firm a member of an industry trade association?",
+   "kind": "absent",
+   "why": "No membership is stated."
+  },
+  {
+   "q": "What is the price for Lot 1?",
+   "kind": "near miss",
+   "why": "The bidder states it is not bidding for Lot 1 and prices only Lot 2."
+  },
+  {
+   "q": "What date did they get ISO 45001 certification?",
+   "kind": "near miss",
+   "why": "They are only working towards it, with assessment expected in 2027."
+  },
+  {
+   "q": "How much would footway gritting cost per run?",
+   "kind": "near miss",
+   "why": "Footway gritting is excluded and ordered at day-works, with only labour hourly rates and no per run price."
+  },
+  {
+   "q": "How soon is a leaning headstone repaired?",
+   "kind": "near miss",
+   "why": "Leaning stones are cordoned and reported the same day, but no repair time is given."
+  },
+  {
+   "q": "What was the Marram Business Park complaint count after they took over?",
+   "kind": "near miss",
+   "why": "Complaint counts are given only for Wickenby."
+  },
+  {
+   "q": "When will the two electric gritters arrive?",
+   "kind": "near miss",
+   "why": "Gritters stay diesel and the electric vehicles are vans."
+  },
+  {
+   "q": "Night standby pay for supervisors during emergencies?",
+   "kind": "near miss",
+   "why": "Only gritting standby pay is stated, with nothing on supervisor emergency pay."
+  },
+  {
+   "q": "How many complaints did the council receive about Lot 2 last May?",
+   "kind": "near miss",
+   "why": "Only a general concern about May and June is noted, with no figure."
+  },
+  {
+   "q": "Which firm is giving the legal advice on the staff transfer?",
+   "kind": "near miss",
+   "why": "The plan says an outside firm but does not name it."
+  },
+  {
+   "q": "Annual value of the second apprentice's wage?",
+   "kind": "near miss",
+   "why": "Apprentices are promised at least the real Living Wage but no amount is given."
+  }
+ ]
+}

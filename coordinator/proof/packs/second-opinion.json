@@ -1,0 +1,1382 @@
+{
+ "v": "coordinator-audit/1",
+ "model": "Qwen2.5 7B Instruct",
+ "asked": "every line of the pack, numbered, none marked; which lines state the answer, or none",
+ "said": [
+  {
+   "pack": "records",
+   "q": "Implant device statements kept how long?",
+   "said": "21",
+   "lines": [
+    {
+     "where": "QP-07_disinfection_and_remakes.txt, page 1",
+     "text": "A statement of manufacture accompanies every custom-made device. The laboratory keeps its own copy for ten years, or fifteen years where the device is implant-retained."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "UPS runtime for server?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "How quickly are complaints from patients answered in writing?",
+   "said": "20",
+   "lines": [
+    {
+     "where": "QP-07_disinfection_and_remakes.txt, page 1",
+     "text": "A complaint from a practice is acknowledged within three working days. A full written reply is sent within fifteen working days of receipt. Where the reply cannot be completed in that time, the Quality Manager writes to explain why and gives a new date. Complaints that mention injury to a patient go to the Managing Director on the day they arrive. Patients who contact the laboratory directly are referred back to their dentist, and the call is recorded. Complaint files are retained for eight years."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Whistleblowing contact?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Replacement charge for a damaged company tablet?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Who looks over the accounts that have full admin powers?",
+   "said": "9",
+   "lines": [
+    {
+     "where": "QP-04_access_control.txt, page 1",
+     "text": "External doors are kept locked and are opened by fob. Fobs are not to be lent, including to a colleague who has forgotten their own. Visitors sign the book at reception and are escorted at all times in the production area. Couriers hand over and collect cases at the hatch and do not enter the building beyond the lobby. A lost fob must be reported to the Office Coordinator within four hours so that it can be cancelled. The replacement charge for a lost fob is £18, waived for the first loss in any twelve months."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Who is the person to go to if somebody is hurt and needs patching up?",
+   "said": "65",
+   "lines": [
+    {
+     "where": "minutes_management_review_2026-04.txt, page 1",
+     "text": "Rhona reported that two agency accounts had stayed active after the placements ended. Both have been disabled. The automatic 30 day expiry has now been switched on. The penetration test was deferred to the autumn because of the server move."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Impression soak time?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What is the hourly rate paid to agency technicians?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What happens to deliveries arriving without a batch certificate?",
+   "said": "30",
+   "lines": [
+    {
+     "where": "QP-09_equipment_and_materials.txt, page 1",
+     "text": "Extraction filters are inspected monthly and changed at least every six months. Local exhaust ventilation is examined by an outside engineer every fourteen months. Dry trimming of acrylic outside an extracted bench is forbidden."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "How often must staff complete phishing awareness training?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What is Colm Harte's infection control renewal date after retaking it?",
+   "said": "83",
+   "lines": [
+    {
+     "where": "training_log.csv, page 1",
+     "text": "name: Colm Harte; role: Removables Lead; course: infection control; date_completed: 2025-03-19; expires: 2026-03-19; result: pass; note: overdue at April review"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What did the October restore test take in hours?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What is the policy on working from home?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "How long are cloud backups kept?",
+   "said": "36",
+   "lines": [
+    {
+     "where": "QP-11_backup_and_continuity.txt, page 1",
+     "text": "The case management database is backed up every night at 01:00 to the cloud service and every Friday to an encrypted drive held in the fire safe. Scan files are backed up every four hours during the working day. Cloud backups are kept for 35 days. The Friday drives are rotated on a four-week cycle."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What did the new extraction unit for the CAM room cost?",
+   "said": "60",
+   "lines": [
+    {
+     "where": "minutes_management_review_2026-04.txt, page 1",
+     "text": "The replacement of the old extraction unit at the trimming bench was completed in January at a cost of £3,240. The review of courier contracts is still open and passes to Ines."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Who is the appointed data protection officer?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "If the building burns down, which outside firm takes on the crowns and bridges?",
+   "said": "40",
+   "lines": [
+    {
+     "where": "QP-11_backup_and_continuity.txt, page 1",
+     "text": "If the building cannot be used, fixed prosthodontic work is transferred to Ashgrove Ceramics under the reciprocal arrangement dated June 2024. Removable work is paused, not transferred. The reciprocal partner may not contact our practices directly."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Which system is the only exception to multi-factor authentication?",
+   "said": "7",
+   "lines": [
+    {
+     "where": "QP-04_access_control.txt, page 1",
+     "text": "Passwords and sign-in Passwords must be at least 14 characters long and are not changed on a fixed cycle. A password is changed at once if there is any sign that another person knows it. Multi-factor authentication is mandatory for the case management system, email and any remote connection. The only exception is the milling machine console, which cannot support it and is instead kept inside the locked CAM room. An account is locked after eight failed attempts and can be unlocked only by the IT contractor or the Operations Director."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What is the minimum password length?",
+   "said": "7",
+   "lines": [
+    {
+     "where": "QP-04_access_control.txt, page 1",
+     "text": "Passwords and sign-in Passwords must be at least 14 characters long and are not changed on a fixed cycle. A password is changed at once if there is any sign that another person knows it. Multi-factor authentication is mandatory for the case management system, email and any remote connection. The only exception is the milling machine console, which cannot support it and is instead kept inside the locked CAM room. An account is locked after eight failed attempts and can be unlocked only by the IT contractor or the Operations Director."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Redmire notice period?",
+   "said": "76",
+   "lines": [
+    {
+     "where": "supplier_register.csv, page 1",
+     "text": "supplier: Redmire Couriers; supplies: collection and delivery; approval_status: conditional; last_evaluated: 2026-03-09; next_evaluation: 2026-07-09; contract_end: 2026-09-30; notice_period: 4 weeks; handles_patient_data: no; note: two late collections in February"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Larkfield breach notification window?",
+   "said": "70",
+   "lines": [
+    {
+     "where": "note_rhona_audit_prep.txt, page 1",
+     "text": "We cannot show a signed account review for the last quarter of 2025 because Ines was off and nobody picked it up. I would not try to reconstruct it after the fact. Larkfield's contract asks us to tell them about any personal data breach within 24 hours of becoming aware of it, which is tighter than what we do for other practices. Our general rule for other customers is 48 hours. Please do not offer them a tour of the CAM room without Meera, the mill is often mid-job. They account for roughly a fifth of our crown work so it is worth tidying the intake bench. R."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Q1 remake rate?",
+   "said": "62",
+   "lines": [
+    {
+     "where": "minutes_management_review_2026-04.txt, page 1",
+     "text": "The remake rate for the quarter to March was 3.9 per cent against a target of under 3 per cent. Bartek reported that most ceramic remakes traced to shade mismatch on single anterior crowns. From 1 May every single anterior case requires a photograph with a shade tab before layering begins. Colm's note asked that the same rule not be applied to dentures, and this was agreed."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "IN-036 status?",
+   "said": "56",
+   "lines": [
+    {
+     "where": "minutes_management_review_2026-04.txt, page 1",
+     "text": "Management Review Meeting"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Holiday request deadline for December?",
+   "said": "46",
+   "lines": [
+    {
+     "where": "email_ines_to_all_2026-05.txt, page 1",
+     "text": "Holiday requests for August must be in by 12 June and I will only approve two people from any one section being away at the same time. The car park barrier code changes on 1 June, new code from Sam at the desk, please don't write it on the box lids. Thanks,"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "When is the yearly drill for getting everyone out of the building?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Why has the implant parts firm been put on hold?",
+   "said": "80",
+   "lines": [
+    {
+     "where": "training_log.csv, page 1",
+     "text": "name,role,course,date_completed,expires,result,note"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "How much did the local network storage device cost?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What score did Aoife Brannigan get on the data protection induction?",
+   "said": "87",
+   "lines": [
+    {
+     "where": "training_log.csv, page 1",
+     "text": "name: Aoife Brannigan; role: trainee technician; course: data protection induction; date_completed: 2026-04-06; expires: 2027-04-06; result: retake needed; note: scored 62% against pass mark of 75%"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "How fast must someone own up to mislaying the gadget that lets them through the outside doors?",
+   "said": "9",
+   "lines": [
+    {
+     "where": "QP-04_access_control.txt, page 1",
+     "text": "External doors are kept locked and are opened by fob. Fobs are not to be lent, including to a colleague who has forgotten their own. Visitors sign the book at reception and are escorted at all times in the production area. Couriers hand over and collect cases at the hatch and do not enter the building beyond the lobby. A lost fob must be reported to the Office Coordinator within four hours so that it can be cancelled. The replacement charge for a lost fob is £18, waived for the first loss in any twelve months."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Mill calibration interval?",
+   "said": "27",
+   "lines": [
+    {
+     "where": "QP-09_equipment_and_materials.txt, page 1",
+     "text": "The milling machine is calibrated every 200 spindle hours and after any collision or spindle change. Sintering furnaces are temperature checked with reference rings every three months. The desktop scanners are verified weekly using the calibration block supplied by the maker. A scanner that fails verification twice is not used until the maker's engineer has attended."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "When is the outside engineer next due to examine the ventilation?",
+   "said": "30",
+   "lines": [
+    {
+     "where": "QP-09_equipment_and_materials.txt, page 1",
+     "text": "Extraction filters are inspected monthly and changed at least every six months. Local exhaust ventilation is examined by an outside engineer every fourteen months. Dry trimming of acrylic outside an extracted bench is forbidden."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "If a mended denture, not a brand new one, fails again, for how long will the lab redo it for nothing?",
+   "said": "29",
+   "lines": [
+    {
+     "where": "QP-09_equipment_and_materials.txt, page 1",
+     "text": "The batch number of every alloy, zirconia blank and acrylic is recorded on the case ticket before the case leaves the bench. Deliveries arriving without a batch certificate are held in quarantine on the blue shelf and are not used. Quarantined stock is returned to the supplier if the certificate has not arrived within ten working days. Expired materials are disposed of and are never used for practice pieces on patient cases."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Cyber insurance limit?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What is the most the firm is prepared to pay the extra design hire each year?",
+   "said": "46",
+   "lines": [
+    {
+     "where": "email_ines_to_all_2026-05.txt, page 1",
+     "text": "Holiday requests for August must be in by 12 June and I will only approve two people from any one section being away at the same time. The car park barrier code changes on 1 June, new code from Sam at the desk, please don't write it on the box lids. Thanks,"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What is the next evaluation date for Pennant IT Services?",
+   "said": "74",
+   "lines": [
+    {
+     "where": "supplier_register.csv, page 1",
+     "text": "supplier: Pennant IT Services; supplies: IT support and backup; approval_status: approved; last_evaluated: 2026-02-05; next_evaluation: 2026-08-05; contract_end: 2026-12-31; notice_period: 90 days; handles_patient_data: yes; note: six-monthly evaluation because of data access"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "How much is the product liability cover?",
+   "said": "70",
+   "lines": [
+    {
+     "where": "note_rhona_audit_prep.txt, page 1",
+     "text": "We cannot show a signed account review for the last quarter of 2025 because Ines was off and nobody picked it up. I would not try to reconstruct it after the fact. Larkfield's contract asks us to tell them about any personal data breach within 24 hours of becoming aware of it, which is tighter than what we do for other practices. Our general rule for other customers is 48 hours. Please do not offer them a tour of the CAM room without Meera, the mill is often mid-job. They account for roughly a fifth of our crown work so it is worth tidying the intake bench. R."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Is the lab certified to ISO 13485?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What time does the afternoon courier collection move to from 1 June?",
+   "said": "45",
+   "lines": [
+    {
+     "where": "email_ines_to_all_2026-05.txt, page 1",
+     "text": "Furnace 2 is out of use until the engineer has replaced the thermocouple, so please do NOT run anything in it even though it powers up. He is booked for Thursday. From Monday 1 June the afternoon courier collection moves from 4.45 to 4.15, which means outgoing boxes need to be at the hatch by 4.00. The staff fridge is being cleared last Friday of each month. Anything without a name goes in the bin, no appeals. Rhona asked me to remind you that the intake bench is not a place for tea. Or anywhere within two metres of it."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Why did the April test restore overrun?",
+   "said": "61",
+   "lines": [
+    {
+     "where": "minutes_management_review_2026-04.txt, page 1",
+     "text": "The April test restore took eleven hours, which is outside the eight hour target. The delay was caused by the scan file archive downloading over the office broadband line. Ines will obtain a quotation for a local network storage device by 30 June. The meeting agreed that the target stays at eight hours and will not be relaxed to fit the result."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Why mustn't anyone switch on the second oven at the moment?",
+   "said": "46",
+   "lines": [
+    {
+     "where": "email_ines_to_all_2026-05.txt, page 1",
+     "text": "Holiday requests for August must be in by 12 June and I will only approve two people from any one section being away at the same time. The car park barrier code changes on 1 June, new code from Sam at the desk, please don't write it on the box lids. Thanks,"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Who is the action owner for the extraction filter smouldering incident?",
+   "said": "55",
+   "lines": [
+    {
+     "where": "incident_log.csv, page 1",
+     "text": "ref: IN-037; date: 2026-05-21; type: fire; summary: extraction filter smouldered and was put out with CO2 extinguisher; reported_by: Priyesh Nandra; personal_data: no; practice_told: no; status: open; action_owner: Ines Falcao"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Unused account disabled after?",
+   "said": "8",
+   "lines": [
+    {
+     "where": "QP-04_access_control.txt, page 1",
+     "text": "The Operations Director reviews the list of active accounts every quarter and signs the printout. Accounts with administrator rights are reviewed every month by the Quality Manager. Any account unused for 45 days is disabled and is re-enabled only on a fresh QF-21."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Which quarter has no signed-off check of who holds logins?",
+   "said": "59",
+   "lines": [
+    {
+     "where": "minutes_management_review_2026-04.txt, page 1",
+     "text": "Present: Dafydd Rhys-Marlow (Managing Director, chair), Ines Falcao (Operations Director), Rhona Ekpeki (Quality Manager), Bartek Wierzba (Ceramics Lead), Meera Santhanam (CAD/CAM Lead) Apologies: Colm Harte (Removables Lead), who sent written comments 1 Actions from the October meeting"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Which supplier has been chosen to take over confidential waste?",
+   "said": "77",
+   "lines": [
+    {
+     "where": "supplier_register.csv, page 1",
+     "text": "supplier: Oxbow Secure Shred; supplies: confidential waste; approval_status: approved; last_evaluated: 2025-09-30; next_evaluation: 2026-09-30; contract_end: 2026-10-14; notice_period: 60 days; handles_patient_data: yes; note: do not auto-renew"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What is the biggest purchase of everyday supplies the design-and-milling head can sign off alone?",
+   "said": "28",
+   "lines": [
+    {
+     "where": "QP-09_equipment_and_materials.txt, page 1",
+     "text": "The CAD/CAM Lead may order consumables up to £750 per order without further approval. Orders between £750 and £5,000 need the Operations Director's signature. Anything above £5,000 goes to the Managing Director, who may approve it only within the annual capital budget."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Within how long is a complaint from a practice acknowledged?",
+   "said": "20",
+   "lines": [
+    {
+     "where": "QP-07_disinfection_and_remakes.txt, page 1",
+     "text": "A complaint from a practice is acknowledged within three working days. A full written reply is sent within fifteen working days of receipt. Where the reply cannot be completed in that time, the Quality Manager writes to explain why and gives a new date. Complaints that mention injury to a patient go to the Managing Director on the day they arrive. Patients who contact the laboratory directly are referred back to their dentist, and the call is recorded. Complaint files are retained for eight years."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What anti-virus product runs on the workstations?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "How long is CCTV footage held?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "When did the penetration test take place?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What hours may the workshop operate?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "How long were the clients given to pay before court action is started?",
+   "said": "97",
+   "lines": [
+    {
+     "where": "letter_before_claim.txt, page 1",
+     "text": "Our client's records show arrears of principal rent of £4,250 as at the date of this letter. The instalment arrangement offered on 8 January 2026 lapsed because the March rent was paid late. Interest is claimed under clause 2.5 at the Interest Rate. Our client also claims £1,940 of service charge for the year ending 31 March 2026. Unless all sums are paid within 14 days of the date of this letter, our client will issue proceedings against the company and the guarantor without further notice."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Since the 2024 changes, how many days a week can they sell to the public from the premises?",
+   "said": "19",
+   "lines": [
+    {
+     "where": "deed_of_variation_2024.txt, page 1",
+     "text": "In clause 5.2 retail sales are permitted on no more than four days in any week."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What break fee must the Tenant pay under the deed of variation?",
+   "said": "18",
+   "lines": [
+    {
+     "where": "deed_of_variation_2024.txt, page 1",
+     "text": "A new condition is added that the Tenant must pay to the Landlord a break fee of £5,667 not later than the break date."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "How large was the rent deposit paid by the Tenant?",
+   "said": "130",
+   "lines": [
+    {
+     "where": "side_letter_2021.txt, page 1",
+     "text": "The Tenant has paid a deposit of £8,500, which we hold in a separate account. Interest earned on the deposit belongs to the Tenant. The deposit is to be returned within 28 days after the third anniversary of the term if no rent has been paid more than seven days late in the preceding twelve months."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Pardew visit date after cancellation?",
+   "said": "30",
+   "lines": [
+    {
+     "where": "email_chain.txt, page 1",
+     "text": "Sorry. Pardew cancelled on us. They are now booked for 24 November. Please don't withhold anything, the lease doesn't allow it."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Latest date to serve break notice?",
+   "said": "16",
+   "lines": [
+    {
+     "where": "deed_of_variation_2024.txt, page 1",
+     "text": "The break date in clause 7.1 is changed to 28 February 2027."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Insurance rent 2026/27 amount?",
+   "said": "120",
+   "lines": [
+    {
+     "where": "rent_ledger.csv, page 1",
+     "text": "due_date: 2026-04-01; item: insurance rent 2026/27; amount_due: 1284.00; date_paid: 2026-04-22; amount_paid: 1284.00"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What business rates are payable on the premises?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Up to how much is the personal backer on the hook?",
+   "said": "88",
+   "lines": [
+    {
+     "where": "lease_unit7.txt, page 1",
+     "text": "The Guarantor's liability is limited to a sum equal to eighteen months' rent."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "When was the formal break notice served on the registered office?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Who holds the keys to the yard gate?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What value does Oriel put on the stock ruined on 9 November 2025?",
+   "said": "2",
+   "lines": [
+    {
+     "where": "attendance_note_2026-05.txt, page 1",
+     "text": "Oriel said the roof had leaked on at least nine separate days since October. The worst was 9 November 2025 when about sixty finished pieces for a department store order were ruined. Oriel values that stock at £4,150 at wholesale prices and has photographs but no stock sheet from before the leak. Jonah said the client wants to leave. I explained that the February email is very unlikely to be valid notice because of clause 9. Proper notice for a February 2027 break must reach the Landlord's registered office no later than 28 August 2026."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Size of damp patch?",
+   "said": "46",
+   "lines": [
+    {
+     "where": "inspection_notes_2026-06.txt, page 1",
+     "text": "Damp staining to plasterboard below the leak extends to about three square metres. The first floor office is dry."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What share of the upkeep bill for the whole wharf does the occupier have to pick up?",
+   "said": "65",
+   "lines": [
+    {
+     "where": "lease_unit7.txt, page 1",
+     "text": "The Tenant's share of those costs shall not exceed £4,800 in any service charge year, excluding insurance."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "When was written notice of the breach of clause 4.2 first given, according to the reply?",
+   "said": "109",
+   "lines": [
+    {
+     "where": "letter_reply.txt, page 1",
+     "text": "We act for Marrow and Finch Ceramics Limited and for Oriel Marrow. Our client will pay the outstanding half of the January rent, £1,416.66, by 1 June 2026 without admission of any interest. The balance of the figure in your letter is not accepted, because it takes no account of the dates on which your client accepted payment. The service charge demand is disputed. It appears to include works to land outside the Estate, and we require copies of the supporting invoices under clause 3.5. Under clause 11.1 your client may not issue proceedings for service charge before mediation."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Did the neighbours complain about kiln fumes?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Forfeiture trigger?",
+   "said": "89",
+   "lines": [
+    {
+     "where": "lease_unit7.txt, page 2",
+     "text": "Any dispute about service charge shall be referred first to mediation, and no proceedings may be issued until 28 days after the mediation has ended."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Is email a valid method of service of a notice?",
+   "said": "86 NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What total arrears of principal rent does the letter before claim state?",
+   "said": "97",
+   "lines": [
+    {
+     "where": "letter_before_claim.txt, page 1",
+     "text": "Our client's records show arrears of principal rent of £4,250 as at the date of this letter. The instalment arrangement offered on 8 January 2026 lapsed because the March rent was paid late. Interest is claimed under clause 2.5 at the Interest Rate. Our client also claims £1,940 of service charge for the year ending 31 March 2026. Unless all sums are paid within 14 days of the date of this letter, our client will issue proceedings against the company and the guarantor without further notice."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "How much would full replacement of the roof covering cost?",
+   "said": "44",
+   "lines": [
+    {
+     "where": "inspection_notes_2026-06.txt, page 1",
+     "text": "The leak above the glazing bench is from a failed lap joint and two corroded fixings on the rear slope. The November repair was a surface sealant applied over wet or dirty metal and it has lifted. A lasting repair needs the two affected sheets replaced, which I estimate at £7,800 plus VAT. Full replacement of the roof covering is not yet necessary in my view, but should be expected within five years."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What is the annual rent under the lease?",
+   "said": "60",
+   "lines": [
+    {
+     "where": "lease_unit7.txt, page 1",
+     "text": "The rent is reviewed on 1 September 2026 to the open market rent, and the review is upward only."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Which court would proceedings be issued in?",
+   "said": "97",
+   "lines": [
+    {
+     "where": "letter_before_claim.txt, page 1",
+     "text": "Our client's records show arrears of principal rent of £4,250 as at the date of this letter. The instalment arrangement offered on 8 January 2026 lapsed because the March rent was paid late. Interest is claimed under clause 2.5 at the Interest Rate. Our client also claims £1,940 of service charge for the year ending 31 March 2026. Unless all sums are paid within 14 days of the date of this letter, our client will issue proceedings against the company and the guarantor without further notice."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What is the estimated cost of replacing the two affected sheets?",
+   "said": "44",
+   "lines": [
+    {
+     "where": "inspection_notes_2026-06.txt, page 1",
+     "text": "The leak above the glazing bench is from a failed lap joint and two corroded fixings on the rear slope. The November repair was a surface sealant applied over wet or dirty metal and it has lifted. A lasting repair needs the two affected sheets replaced, which I estimate at £7,800 plus VAT. Full replacement of the roof covering is not yet necessary in my view, but should be expected within five years."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "How does our side suggest the go-between's bill is paid?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Which date did Dariusz Kowalczyk suggest for the mediation?",
+   "said": "139",
+   "lines": [
+    {
+     "where": "telephone_note_2026-06.txt, page 1",
+     "text": "HG speaking to Dariusz Kowalczyk of Stanhope Reed, at his request He rang about mediation. His client will agree to mediate but wants the disrepair claim dealt with at the same sitting, not later. I said I would take instructions. He suggested Wednesday 22 July and a mediator from the Northern Property Panel. He did not name a person. Venue to be neutral, possibly the panel's rooms. He confirmed, \"for now\", that no forfeiture step will be taken before the mediation has ended. He would not put that in writing until he had spoken to Peregrine Ashcombe."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Stanhope Reed ref?",
+   "said": "92",
+   "lines": [
+    {
+     "where": "letter_before_claim.txt, page 1",
+     "text": "Our ref: DK/BRK/188"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Asbestos survey date?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "How much was paid against the January rent on 31 January 2026?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Schedule of dilapidations total?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "When was the second kiln installed?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What did the independent surveyor decide the reviewed rent should be?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Which contractor will now price the sheet replacement?",
+   "said": "140",
+   "lines": [
+    {
+     "where": "telephone_note_2026-06.txt, page 1",
+     "text": "I said a written undertaking is needed and that I would not rely on the call. On the second kiln he said his client had only just learned of it and reserves all rights. I made no comment and need to ask Oriel when it was installed and whether an electrician signed it off. He said Pardew Roofing are no longer instructed and a different contractor will price the two sheets. No date given."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Rent-free period?",
+   "said": "127",
+   "lines": [
+    {
+     "where": "side_letter_2021.txt, page 1",
+     "text": "No principal rent is payable for the first three months of the term. Service charge and insurance rent remain payable during that period."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "On what conditions did Peregrine offer to accept the January rent in halves?",
+   "said": "36",
+   "lines": [
+    {
+     "where": "email_chain.txt, page 1",
+     "text": "I am disappointed. We will accept the January rent in two halves, on 31 January and 28 February, without interest, provided February's and March's rent are paid on time. If either condition is missed the arrangement falls away. This email does not waive any other right."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What is the client's cover provider for damaged goods called?",
+   "said": "9",
+   "lines": [
+    {
+     "where": "attendance_note_2026-05.txt, page 1",
+     "text": "JF to notify the insurer."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What is the monthly cost of the temporary storage the client is renting?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Is the outstanding top-up on the estate costs for last year recorded as contested?",
+   "said": "111",
+   "lines": [
+    {
+     "where": "letter_reply.txt, page 1",
+     "text": "Hesper Goddard"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "On what date was the rent deposit returned?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Notice the Landlord must give to move the loading door?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Can the Tenant sublet part of the unit with consent?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What is the surveyor's fee for the inspection?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "When did the March payment actually reach the landlord?",
+   "said": "117",
+   "lines": [
+    {
+     "where": "rent_ledger.csv, page 1",
+     "text": "due_date: 2026-02-01; item: rent February; amount_due: 2833.33; date_paid: 2026-02-02; amount_paid: 2833.33"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What was the service charge cost of resurfacing the neighbour's car park?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What is the mediator's name?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "How powerful a firing oven did the owners agree could go in the back room?",
+   "said": "128",
+   "lines": [
+    {
+     "where": "side_letter_2021.txt, page 1",
+     "text": "We consent to the installation of one electric kiln of up to 18 kilowatts in the rear workshop, subject to the electrician's certificate required by clause 5.5."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Why did the autumn patch-up job not hold, according to the building expert?",
+   "said": "44",
+   "lines": [
+    {
+     "where": "inspection_notes_2026-06.txt, page 1",
+     "text": "The leak above the glazing bench is from a failed lap joint and two corroded fixings on the rear slope. The November repair was a surface sealant applied over wet or dirty metal and it has lifted. A lasting repair needs the two affected sheets replaced, which I estimate at £7,800 plus VAT. Full replacement of the roof covering is not yet necessary in my view, but should be expected within five years."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "New service charge cap?",
+   "said": "15",
+   "lines": [
+    {
+     "where": "deed_of_variation_2024.txt, page 1",
+     "text": "In clause 3.2 the figure of £4,800 is replaced by £6,200 for service charge years beginning on or after 1 April 2024."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Fee estimate?",
+   "said": "3",
+   "lines": [
+    {
+     "where": "attendance_note_2026-05.txt, page 1",
+     "text": "I advised serving by hand and by recorded delivery well before then, and not leaving it to August. I advised that clause 2.4 makes withholding rent risky even where the Landlord is in breach. Oriel accepted the advice reluctantly and agreed to pay the arrears once the figure has been checked. The client's counterclaim for damaged stock should be pursued separately. Jonah mentioned that the company's stock insurer, Holloway Mutual, has not yet been told about the November damage. I asked Jonah to notify them this week. The client has not inspected any service charge invoices."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What is the Energy Performance Certificate rating of the unit?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Up to what value may a supervisor agree extra work on site?",
+   "said": "72",
+   "lines": [
+    {
+     "where": "quality_and_continuity.txt, page 1",
+     "text": "A supervisor may agree extra work up to £500 with the council's contract officer on site. Anything above that is priced in writing by the contract manager and is not started until a purchase order is received. Changes to the annual cutting schedule need the written agreement of both parties."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How many seasonal operatives are added between April and September?",
+   "said": "80",
+   "lines": [
+    {
+     "where": "staffing_and_training.txt, page 1",
+     "text": "The core team is 11 full time equivalent staff: one contract manager, two working supervisors, seven grounds operatives and one apprentice. Between April and September we add four seasonal operatives. Gritting is covered by a standby rota of six qualified drivers, two of whom are on call on any given night."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Who empties the litter bins in the parks?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Is the firm a member of an industry trade association?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "ISO 14001 expiry?",
+   "said": "37",
+   "lines": [
+    {
+     "where": "health_safety_environment.txt, page 1",
+     "text": "We hold ISO 14001 certification, valid until May 2028. We are working towards ISO 45001 and expect assessment in spring 2027. Our public liability insurance is £10 million and our professional indemnity cover is £1 million."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How are invasive weeds such as Japanese knotweed handled?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What is the price for Lot 1?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Annual value of the second apprentice's wage?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "How often are sports pitches cut during the playing season?",
+   "said": "41",
+   "lines": [
+    {
+     "where": "key_performance_table.csv, page 1",
+     "text": "kpi: KPI3; measure: complaints resolved within five working days; target: 90%; measured_by: complaints register; frequency: quarterly; deduction_if_missed: £250 per quarter"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How long does the council have to say yes before the bid lapses?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What is the parent company?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Uniform and high visibility clothing issue?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Where do the grass clippings and prunings end up?",
+   "said": "54",
+   "lines": [
+    {
+     "where": "method_statement.txt, page 1",
+     "text": "Hedges are trimmed twice a year, outside the main bird nesting season of 1 March to 31 August. Tree surgery above three metres is carried out by Hawkmoor Arboriculture. Fallen branches blocking a highway are cleared within four hours at any time of day."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What is the delivery wait on the new cutting machines?",
+   "said": "63",
+   "lines": [
+    {
+     "where": "mobilisation_plan.csv, page 1",
+     "text": "step: M4; task: staff one to one meetings; owner: Nadia Kerslake; start: 2027-02-15; finish: 2027-02-26; depends_on: M2"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What is the longest one worker will spend with a trimmer on any one shift?",
+   "said": "31",
+   "lines": [
+    {
+     "where": "health_safety_environment.txt, page 1",
+     "text": "Exposure to hand arm vibration is logged per operative per day, and no one exceeds four hours of strimming in a shift."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How close to a burial service will they run machinery?",
+   "said": "28",
+   "lines": [
+    {
+     "where": "health_safety_environment.txt, page 1",
+     "text": "Graham Ollerton holds overall responsibility for health and safety. Day to day advice is given by our retained adviser, Corinne Vale of Vale Safety Services, who audits two sites a month without warning."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "When will the two electric gritters arrive?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Which firm is giving the legal advice on the staff transfer?",
+   "said": "61",
+   "lines": [
+    {
+     "where": "mobilisation_plan.csv, page 1",
+     "text": "step: M2; task: TUPE information exchange; owner: Graham Ollerton; start: 2027-01-18; finish: 2027-02-12; depends_on: M1; note: legal advice from outside firm"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What is the deduction for a failed priority gritting run?",
+   "said": "42",
+   "lines": [
+    {
+     "where": "key_performance_table.csv, page 1",
+     "text": "kpi: KPI4; measure: priority gritting routes completed within three hours; target: 98%; measured_by: vehicle tracking; frequency: per winter month; deduction_if_missed: £500 per failed run"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Night standby pay for supervisors during emergencies?",
+   "said": "11",
+   "lines": [
+    {
+     "where": "clarification_answers.txt, page 1",
+     "text": "No. We will operate from our own depot at Saltings Trade Park, which is 4 miles from the centre of the eastern wards. Q5 What is your day-works rate for additional labour? £24.50 per operative hour on weekdays and £36.75 at weekends and on bank holidays. Q6 Who pays for replacement planting?"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Modern slavery statement?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Contract start date?",
+   "said": "68",
+   "lines": [
+    {
+     "where": "mobilisation_plan.csv, page 1",
+     "text": "step: M9; task: salt delivery for first winter; owner: Owen Brathwaite; start: 2027-09-27; finish: 2027-10-15; depends_on: M8"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What annual value is the Wickenby Town Council contract?",
+   "said": "1",
+   "lines": [
+    {
+     "where": "case_studies.txt, page 1",
+     "text": "Case study 1: Wickenby Town Council Contract period: April 2021 to present. The Wickenby contract has an annual value of about £185,000. We maintain 22 hectares of parks and the town cemetery. When we took over, the town received around 40 grounds complaints each summer, and in summer 2025 there were nine. The council extended our contract by two years in January 2026. Referee: the Town Clerk."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How many complaints did the council receive about Lot 2 last May?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Annual price rise cap?",
+   "said": "41",
+   "lines": [
+    {
+     "where": "key_performance_table.csv, page 1",
+     "text": "kpi: KPI3; measure: complaints resolved within five working days; target: 90%; measured_by: complaints register; frequency: quarterly; deduction_if_missed: £250 per quarter"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Vandalised plants: charge?",
+   "said": "15",
+   "lines": [
+    {
+     "where": "cover_letter.txt, page 1",
+     "text": "Fernlow Grounds and Highways Care Ltd"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How much would footway gritting cost per run?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Complaint data deleted when?",
+   "said": "75",
+   "lines": [
+    {
+     "where": "quality_and_continuity.txt, page 1",
+     "text": "We hold residents' names and addresses only where needed to answer a complaint. Those records are deleted two years after the complaint is closed. Photographs taken for reports do not include identifiable members of the public, and any that do are cropped before sending."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What performance bond will be provided?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What money is taken off if a weekly playground look-over is not written down?",
+   "said": "40 NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "How will snow clearance on school premises be priced?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What was the Marram Business Park complaint count after they took over?",
+   "said": "3",
+   "lines": [
+    {
+     "where": "case_studies.txt, page 1",
+     "text": "Case study 3: Marram Business Park Contract period: November 2022 to present. Annual value about £54,000. We provide landscaping and gritting across the park. In the January 2025 freeze we completed eleven consecutive night runs with no missed calls. Referee: the Facilities Director."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Salt stock level for reorder?",
+   "said": "65",
+   "lines": [
+    {
+     "where": "mobilisation_plan.csv, page 1",
+     "text": "step: M6; task: tablet set-up and reporting test; owner: Owen Brathwaite; start: 2027-03-01; finish: 2027-03-12; depends_on: M5"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Who steps in when the person running the contract is off?",
+   "said": "86",
+   "lines": [
+    {
+     "where": "staffing_and_training.txt, page 1",
+     "text": "Holiday during May and June is limited to one person per crew. Where absence leaves a crew below three people, a supervisor from our private contracts is moved across."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What is the company's annual turnover?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What does an extra pair of hands cost per hour on a Saturday?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "By when is the monthly report with photographs sent?",
+   "said": "47",
+   "lines": [
+    {
+     "where": "method_statement.txt, page 1",
+     "text": "Fernlow Grounds and Highways Care Ltd"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How soon is a leaning headstone repaired?",
+   "said": "53",
+   "lines": [
+    {
+     "where": "method_statement.txt, page 1",
+     "text": "Each play area receives a recorded visual check every week and an operational inspection every quarter. The annual independent inspection is commissioned and paid for by the council. A defect that presents an immediate danger is made safe or fenced off within two hours of being found."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Volunteer hours offered per year?",
+   "said": "5",
+   "lines": [
+    {
+     "where": "case_studies.txt, page 1",
+     "text": "In 2025 our staff gave 120 hours to volunteer planting at primary schools. We propose to offer the borough 150 hours a year and two work experience places each summer."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How many women are on the management team?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Who is the owner of the TUPE information exchange task?",
+   "said": "62",
+   "lines": [
+    {
+     "where": "mobilisation_plan.csv, page 1",
+     "text": "step: M3; task: order two ride-on mowers; owner: Owen Brathwaite; start: 2027-01-18; finish: 2027-03-19; depends_on: M1; note: eight week lead time"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Landfill diversion target?",
+   "said": "46",
+   "lines": [
+    {
+     "where": "method_statement.txt, page 1",
+     "text": "Method Statement"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "If their base is out of action, where do the trucks and grit go?",
+   "said": "74",
+   "lines": [
+    {
+     "where": "quality_and_continuity.txt, page 1",
+     "text": "If our depot cannot be used, vehicles and salt will be moved to the yard of our supplier at Gorsey Lane under a standing agreement. A supplier failure on rock salt is covered by a second supplier with whom we hold an account. Paper route maps are kept in every gritter in case the tracking system fails."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How quickly will a supervisor be on site for an out of hours emergency?",
+   "said": "9",
+   "lines": [
+    {
+     "where": "clarification_answers.txt, page 1",
+     "text": "Q1 The specification refers to 58 hectares of amenity grass in one place and 64 in another. Which have you priced? We have priced 64 hectares, which the council confirmed on 12 August is correct. Q2 Will you accept liability for damage caused by tree roots? We asked for liability for root damage from trees we have not been instructed to work on to be excluded, and the council agreed this in its addendum of 14 August. Q3 How quickly can you attend an emergency out of hours?"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Why no enhanced checks?",
+   "said": "83",
+   "lines": [
+    {
+     "where": "staffing_and_training.txt, page 1",
+     "text": "Staff working in play areas or cemeteries have a basic disclosure check before they start. We do not ask for enhanced checks because the work does not involve regulated activity with children."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Why did the housing association work come to an end?",
+   "said": "3",
+   "lines": [
+    {
+     "where": "case_studies.txt, page 1",
+     "text": "Case study 3: Marram Business Park Contract period: November 2022 to present. Annual value about £54,000. We provide landscaping and gritting across the park. In the January 2025 freeze we completed eleven consecutive night runs with no missed calls. Referee: the Facilities Director."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What date did they get ISO 45001 certification?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What is the tendered price for the first contract year?",
+   "said": "21",
+   "lines": [
+    {
+     "where": "cover_letter.txt, page 1",
+     "text": "We are pleased to submit our tender for Lot 2 of the above contract. We are not bidding for Lot 1 or Lot 3. Our tendered price for the first contract year is £412,600 excluding VAT. The price is fixed for the first two years and is then adjusted each April by the Consumer Prices Index, capped at 4 per cent. Our tender remains open for acceptance for 120 days from the closing date. The contract manager for Lot 2 will be Nadia Kerslake, who has managed municipal grounds work for eleven years. The person authorised to sign the contract on our behalf is Graham Ollerton, Managing Director."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Gritting standby pay?",
+   "said": "82",
+   "lines": [
+    {
+     "where": "staffing_and_training.txt, page 1",
+     "text": "No employee on this contract will be paid less than the real Living Wage, including the apprentice. Gritting standby is paid at £32 per night whether or not a run is called."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Who audits two sites a month without warning?",
+   "said": "28",
+   "lines": [
+    {
+     "where": "health_safety_environment.txt, page 1",
+     "text": "Graham Ollerton holds overall responsibility for health and safety. Day to day advice is given by our retained adviser, Corinne Vale of Vale Safety Services, who audits two sites a month without warning."
+    }
+   ]
+  }
+ ]
+}

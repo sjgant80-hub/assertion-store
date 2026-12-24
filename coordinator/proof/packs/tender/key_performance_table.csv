@@ -1,0 +1,8 @@
+kpi,measure,target,measured_by,frequency,deduction_if_missed
+KPI1,grass cuts completed within cycle,95%,tablet attendance records,monthly,£400 per month
+KPI2,play area weekly checks recorded,100%,inspection log,monthly,£150 per missed check
+KPI3,complaints resolved within five working days,90%,complaints register,quarterly,£250 per quarter
+KPI4,priority gritting routes completed within three hours,98%,vehicle tracking,per winter month,£500 per failed run
+KPI5,monthly report delivered by seventh,100%,date received,monthly,no deduction but raised at review
+KPI6,emergency attendance within 90 minutes,95%,call log and tablet,quarterly,£300 per quarter
+KPI7,waste diverted from landfill,98%,weighbridge tickets,annually,improvement plan

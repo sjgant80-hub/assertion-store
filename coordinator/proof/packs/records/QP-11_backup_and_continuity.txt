@@ -1,0 +1,22 @@
+Quillstone Dental Laboratory Ltd
+QP-11 Backup and Business Continuity
+Issue 3, approved 9 September 2025
+Owner: Operations Director
+
+1 Backup
+The case management database is backed up every night at 01:00 to the cloud service and every Friday to an encrypted drive held in the fire safe. Scan files are backed up every four hours during the working day. Cloud backups are kept for 35 days. The Friday drives are rotated on a four-week cycle.
+
+2 Restore testing
+A test restore is carried out twice a year, normally in April and October, and the time taken is written on the test sheet. A test is counted as passed only if a technician can open three randomly chosen scan files in the design software.
+
+3 Recovery targets
+The case management system is to be restored within eight hours of a decision to invoke this plan. No more than one working day of case data may be lost. These targets were agreed at management review and have not been promised in any customer contract.
+
+4 Invoking the plan
+Only the Managing Director or the Operations Director may invoke the plan. If neither can be reached within one hour, the Quality Manager may invoke it. Practices with cases due in the next three working days are telephoned first.
+
+5 Loss of premises
+If the building cannot be used, fixed prosthodontic work is transferred to Ashgrove Ceramics under the reciprocal arrangement dated June 2024. Removable work is paused, not transferred. The reciprocal partner may not contact our practices directly.
+
+6 Power and equipment
+The sintering furnaces are not on the battery supply and any cycle interrupted by a power cut is treated as failed. The server has a battery supply giving about twenty minutes, after which it shuts itself down cleanly.

@@ -1,7 +1,7 @@
 // coordinator-proof.mjs — the coordinator's sealed test: take the readings, work out the result, and check it.
 //   node tools/coordinator-proof.mjs --read <pack> <folder of the readers' files>     the readings that count: real Chrome, desk.mjs and readers.js, one pack (writes proof/readings/<pack>.json; never twice)
 //   node tools/coordinator-proof.mjs --rule      works the result out from the readings and writes proof/run.json
-//   node tools/coordinator-proof.mjs --check     CI: the claims, files, questions and judge are the ones that were sealed; the pages are the files; and the result, worked out again here, is run.json exactly
+//   node tools/coordinator-proof.mjs --check     CI: the claims, files, questions and judge are the ones that were sealed, and the files are the ones locked before the rule was written; the pages are the files; and the result, worked out again here, is run.json exactly
 //   node tools/coordinator-proof.mjs --seal      writes proof/SEAL.json, once
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
@@ -45,6 +45,7 @@ else if (cmd === '--seal') { if (existsSync(at('SEAL.json'))) stop('it is sealed
 else if (cmd === '--check') {
   if (!existsSync(at('SEAL.json'))) { console.log('not sealed yet'); process.exit(0); }
   const seal = json(at('SEAL.json')), now = marks(fixed()), bad = [...new Set([...Object.keys(seal.fixed), ...Object.keys(now)])].filter((f) => seal.fixed[f] !== now[f]); if (bad.length) stop(`changed since the seal: ${bad.join(', ')}`);
+  if (existsSync(at('packs', 'LOCK.json'))) { const L = json(at('packs', 'LOCK.json')).files, moved = Object.keys(L).filter((f) => !existsSync(at('packs', f)) || sha(readFileSync(at('packs', f))) !== L[f]); if (moved.length) stop(`not the files that were locked before the rule was written: ${moved.join(', ')}`); }
   for (const n of names) { const sq = (s) => s.replace(/\s+/g, ' ').trim(), F = filesOf(json(at('packs', `${n}.pages.json`))); for (const f of readdirSync(at('packs', n))) if (!F.has(f) || sq(F.get(f).text) !== sq(readFileSync(at('packs', n, f), 'utf8'))) stop(`${n}: the pages of ${f} are not the file`); }
   const later = KERNELS.filter((f) => seal.kernels[f] !== lf(join(ROOT, f)));
   if (!existsSync(at('run.json'))) { console.log('sealed, and not read yet'); process.exit(0); }

@@ -1,0 +1,9 @@
+supplier,supplies,approval_status,last_evaluated,next_evaluation,contract_end,notice_period,handles_patient_data,note
+Varrow Alloys,casting and milling alloys,approved,2025-11-12,2026-11-12,rolling,30 days,no,price rise of 6% from April 2026
+Cindermoss Zirconia,zirconia blanks,approved,2026-01-20,2027-01-20,2027-03-31,3 months,no,batch certificates required with every delivery
+Pennant IT Services,IT support and backup,approved,2026-02-05,2026-08-05,2026-12-31,90 days,yes,six-monthly evaluation because of data access
+Ashgrove Ceramics,reciprocal continuity cover,approved,2025-06-18,2026-06-18,2027-06-30,6 months,yes,fixed work only
+Redmire Couriers,collection and delivery,conditional,2026-03-09,2026-07-09,2026-09-30,4 weeks,no,two late collections in February
+Oxbow Secure Shred,confidential waste,approved,2025-09-30,2026-09-30,2026-10-14,60 days,yes,do not auto-renew
+Hollin Dental Supplies,gypsum and waxes,approved,2025-12-01,2026-12-01,rolling,none,no,account limit £4000
+Brightwell Implant Parts,implant components,suspended,2026-04-15,2026-07-15,rolling,30 days,no,suspended pending answer on counterfeit screw query

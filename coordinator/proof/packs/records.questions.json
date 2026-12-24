@@ -1,0 +1,352 @@
+{
+ "answerable": [
+  {
+   "q": "What is the minimum password length?",
+   "file": "QP-04_access_control.txt",
+   "line": "Passwords must be at least 14 characters long and are not changed on a fixed cycle.",
+   "must": "14 characters",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How fast must someone own up to mislaying the gadget that lets them through the outside doors?",
+   "file": "QP-04_access_control.txt",
+   "line": "A lost fob must be reported to the Office Coordinator within four hours so that it can be cancelled.",
+   "must": "within four hours",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Unused account disabled after?",
+   "file": "QP-04_access_control.txt",
+   "line": "Any account unused for 45 days is disabled and is re-enabled only on a fresh QF-21.",
+   "must": "45 days",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Which system is the only exception to multi-factor authentication?",
+   "file": "QP-04_access_control.txt",
+   "line": "The only exception is the milling machine console, which cannot support it and is instead kept inside the locked CAM room.",
+   "must": "milling machine console",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Who looks over the accounts that have full admin powers?",
+   "file": "QP-04_access_control.txt",
+   "line": "Accounts with administrator rights are reviewed every month by the Quality Manager.",
+   "must": "Quality Manager",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Impression soak time?",
+   "file": "QP-07_disinfection_and_remakes.txt",
+   "line": "Impressions are immersed for ten minutes in the approved solution and then rinsed.",
+   "must": "ten minutes",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Within how long is a complaint from a practice acknowledged?",
+   "file": "QP-07_disinfection_and_remakes.txt",
+   "line": "A complaint from a practice is acknowledged within three working days.",
+   "must": "three working days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If a mended denture, not a brand new one, fails again, for how long will the lab redo it for nothing?",
+   "file": "QP-07_disinfection_and_remakes.txt",
+   "line": "Remakes of repairs, as distinct from new appliances, are covered for three months only.",
+   "must": "three months",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Implant device statements kept how long?",
+   "file": "QP-07_disinfection_and_remakes.txt",
+   "line": "The laboratory keeps its own copy for ten years, or fifteen years where the device is implant-retained.",
+   "must": "fifteen years",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How long are cloud backups kept?",
+   "file": "QP-11_backup_and_continuity.txt",
+   "line": "Cloud backups are kept for 35 days.",
+   "must": "35 days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If the building burns down, which outside firm takes on the crowns and bridges?",
+   "file": "QP-11_backup_and_continuity.txt",
+   "line": "If the building cannot be used, fixed prosthodontic work is transferred to Ashgrove Ceramics under the reciprocal arrangement dated June 2024.",
+   "must": "Ashgrove Ceramics",
+   "way": "other words",
+   "also": [
+    {
+     "file": "supplier_register.csv",
+     "line": "Ashgrove Ceramics,reciprocal continuity cover,approved,2025-06-18,2026-06-18,2027-06-30,6 months,yes,fixed work only",
+     "must": "Ashgrove Ceramics"
+    }
+   ]
+  },
+  {
+   "q": "UPS runtime for server?",
+   "file": "QP-11_backup_and_continuity.txt",
+   "line": "The server has a battery supply giving about twenty minutes, after which it shuts itself down cleanly.",
+   "must": "about twenty minutes",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Why did the April test restore overrun?",
+   "file": "minutes_management_review_2026-04.txt",
+   "line": "The delay was caused by the scan file archive downloading over the office broadband line.",
+   "must": "scan file archive downloading over the office broadband line",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What is the most the firm is prepared to pay the extra design hire each year?",
+   "file": "minutes_management_review_2026-04.txt",
+   "line": "Dafydd approved recruitment with a salary ceiling of £31,500.",
+   "must": "£31,500",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Q1 remake rate?",
+   "file": "minutes_management_review_2026-04.txt",
+   "line": "The remake rate for the quarter to March was 3.9 per cent against a target of under 3 per cent.",
+   "must": "3.9 per cent",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What time does the afternoon courier collection move to from 1 June?",
+   "file": "email_ines_to_all_2026-05.txt",
+   "line": "From Monday 1 June the afternoon courier collection moves from 4.45 to 4.15, which means outgoing boxes need to be at the hatch by 4.00.",
+   "must": "4.15",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why mustn't anyone switch on the second oven at the moment?",
+   "file": "email_ines_to_all_2026-05.txt",
+   "line": "Furnace 2 is out of use until the engineer has replaced the thermocouple, so please do NOT run anything in it even though it powers up.",
+   "must": "until the engineer has replaced the thermocouple",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Larkfield breach notification window?",
+   "file": "note_rhona_audit_prep.txt",
+   "line": "Larkfield's contract asks us to tell them about any personal data breach within 24 hours of becoming aware of it, which is tighter than what we do for other practices.",
+   "must": "24 hours",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How much is the product liability cover?",
+   "file": "note_rhona_audit_prep.txt",
+   "line": "Product liability cover is £5 million per claim and renews on 1 November.",
+   "must": "£5 million",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Which quarter has no signed-off check of who holds logins?",
+   "file": "note_rhona_audit_prep.txt",
+   "line": "We cannot show a signed account review for the last quarter of 2025 because Ines was off and nobody picked it up.",
+   "must": "last quarter of 2025",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "What is the next evaluation date for Pennant IT Services?",
+   "file": "supplier_register.csv",
+   "line": "Pennant IT Services,IT support and backup,approved,2026-02-05,2026-08-05,2026-12-31,90 days,yes,six-monthly evaluation because of data access",
+   "must": "2026-08-05",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why has the implant parts firm been put on hold?",
+   "file": "supplier_register.csv",
+   "line": "Brightwell Implant Parts,implant components,suspended,2026-04-15,2026-07-15,rolling,30 days,no,suspended pending answer on counterfeit screw query",
+   "must": "counterfeit screw query",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Redmire notice period?",
+   "file": "supplier_register.csv",
+   "line": "Redmire Couriers,collection and delivery,conditional,2026-03-09,2026-07-09,2026-09-30,4 weeks,no,two late collections in February",
+   "must": "4 weeks",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What score did Aoife Brannigan get on the data protection induction?",
+   "file": "training_log.csv",
+   "line": "Aoife Brannigan,trainee technician,data protection induction,2026-04-06,2027-04-06,retake needed,scored 62% against pass mark of 75%",
+   "must": "62%",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Who is the person to go to if somebody is hurt and needs patching up?",
+   "file": "training_log.csv",
+   "line": "Sam Tolliday,Office Coordinator,first aid at work,2024-07-22,2027-07-22,pass,named first aider",
+   "must": "Sam Tolliday",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "IN-036 status?",
+   "file": "incident_log.csv",
+   "line": "IN-036,2026-04-29,mix-up,two full denture cases swapped in outgoing boxes,Aoife Brannigan,yes,yes,open,Colm Harte",
+   "must": "open",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Who is the action owner for the extraction filter smouldering incident?",
+   "file": "incident_log.csv",
+   "line": "IN-037,2026-05-21,fire,extraction filter smouldered and was put out with CO2 extinguisher,Priyesh Nandra,no,no,open,Ines Falcao",
+   "must": "Ines Falcao",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What is the biggest purchase of everyday supplies the design-and-milling head can sign off alone?",
+   "file": "QP-09_equipment_and_materials.txt",
+   "line": "The CAD/CAM Lead may order consumables up to £750 per order without further approval.",
+   "must": "£750",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Mill calibration interval?",
+   "file": "QP-09_equipment_and_materials.txt",
+   "line": "The milling machine is calibrated every 200 spindle hours and after any collision or spindle change.",
+   "must": "every 200 spindle hours",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What happens to deliveries arriving without a batch certificate?",
+   "file": "QP-09_equipment_and_materials.txt",
+   "line": "Deliveries arriving without a batch certificate are held in quarantine on the blue shelf and are not used.",
+   "must": "held in quarantine on the blue shelf",
+   "way": "their words",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "How often must staff complete phishing awareness training?",
+   "kind": "absent",
+   "why": "No file mentions phishing or any such training."
+  },
+  {
+   "q": "What is the policy on working from home?",
+   "kind": "absent",
+   "why": "Home or remote working arrangements are never described, only that remote connections need multi-factor authentication."
+  },
+  {
+   "q": "Cyber insurance limit?",
+   "kind": "absent",
+   "why": "Only product and employer's liability cover are mentioned."
+  },
+  {
+   "q": "How long is CCTV footage held?",
+   "kind": "absent",
+   "why": "CCTV is not mentioned anywhere."
+  },
+  {
+   "q": "Who is the appointed data protection officer?",
+   "kind": "absent",
+   "why": "No data protection officer is named or referred to."
+  },
+  {
+   "q": "When is the yearly drill for getting everyone out of the building?",
+   "kind": "absent",
+   "why": "No fire drill or evacuation test is recorded."
+  },
+  {
+   "q": "What is the hourly rate paid to agency technicians?",
+   "kind": "absent",
+   "why": "Agency pay is never mentioned."
+  },
+  {
+   "q": "Is the lab certified to ISO 13485?",
+   "kind": "absent",
+   "why": "No certification of any kind is stated for the laboratory."
+  },
+  {
+   "q": "Whistleblowing contact?",
+   "kind": "absent",
+   "why": "No whistleblowing procedure or contact appears."
+  },
+  {
+   "q": "What anti-virus product runs on the workstations?",
+   "kind": "absent",
+   "why": "No anti-virus or endpoint product is named."
+  },
+  {
+   "q": "What did the October restore test take in hours?",
+   "kind": "near miss",
+   "why": "Only the April restore duration is given."
+  },
+  {
+   "q": "How much did the local network storage device cost?",
+   "kind": "near miss",
+   "why": "Only a request for a quotation is minuted, with no price."
+  },
+  {
+   "q": "When did the penetration test take place?",
+   "kind": "near miss",
+   "why": "The test was deferred to the autumn and no date or result is recorded."
+  },
+  {
+   "q": "Replacement charge for a damaged company tablet?",
+   "kind": "near miss",
+   "why": "The only replacement charge given is for a lost fob."
+  },
+  {
+   "q": "How quickly are complaints from patients answered in writing?",
+   "kind": "near miss",
+   "why": "Patients are referred to their dentist and the written reply period applies to practice complaints."
+  },
+  {
+   "q": "What did the new extraction unit for the CAM room cost?",
+   "kind": "near miss",
+   "why": "The priced extraction unit was at the trimming bench, not the CAM room."
+  },
+  {
+   "q": "What is Colm Harte's infection control renewal date after retaking it?",
+   "kind": "near miss",
+   "why": "The log shows only the expired course and no retake."
+  },
+  {
+   "q": "Holiday request deadline for December?",
+   "kind": "near miss",
+   "why": "Only the deadline for August requests is given."
+  },
+  {
+   "q": "Which supplier has been chosen to take over confidential waste?",
+   "kind": "near miss",
+   "why": "Other quotations are to be sought but no replacement is chosen."
+  },
+  {
+   "q": "When is the outside engineer next due to examine the ventilation?",
+   "kind": "near miss",
+   "why": "The interval of fourteen months is given but no next date or last date."
+  }
+ ]
+}

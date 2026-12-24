@@ -1,0 +1,10 @@
+step,task,owner,start,finish,depends_on,note
+M1,contract award and kick-off meeting,Nadia Kerslake,2027-01-11,2027-01-15,none,
+M2,TUPE information exchange,Graham Ollerton,2027-01-18,2027-02-12,M1,legal advice from outside firm
+M3,order two ride-on mowers,Owen Brathwaite,2027-01-18,2027-03-19,M1,eight week lead time
+M4,staff one to one meetings,Nadia Kerslake,2027-02-15,2027-02-26,M2,
+M5,site surveys and risk assessments,Lise Haldorsen,2027-02-01,2027-03-12,M1,all 14 play areas first
+M6,tablet set-up and reporting test,Owen Brathwaite,2027-03-01,2027-03-12,M5,
+M7,induction for new and transferred staff,Corinne Vale,2027-03-15,2027-03-26,M4,
+M8,contract start,Nadia Kerslake,2027-04-01,2027-04-01,M7,
+M9,salt delivery for first winter,Owen Brathwaite,2027-09-27,2027-10-15,M8,
