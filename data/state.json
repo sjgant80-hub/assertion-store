@@ -425,6 +425,77 @@
    "tasks_sha256": "c438df3ffdac9ed378f2923110a1c0ddaa9fbeedb4b91cffe46df7dd8fc14ab8"
   }
  },
+ "box": {
+  "says": "Tested on 150 questions about files nobody who built it had seen. It answered 57 by itself, 51 right and 6 wrong, and handed 93 to a person. The files do answer 90 of the questions, and for 78 of those it gave or showed the right line. Of the 60 they do not answer, 57 went to a person.",
+  "claims": [
+   {
+    "id": "C1",
+    "name": "It finds what the expensive way finds",
+    "pass": true,
+    "result": "51 stated and 21 shown first, against 62. Bar: no more than 3 fewer"
+   },
+   {
+    "id": "C2",
+    "name": "It is right when it speaks",
+    "pass": false,
+    "result": "51 of 57 right (89.5%); 6 wrong against 11. Bar: 93% right, and fewer wrong"
+   },
+   {
+    "id": "C3",
+    "name": "At half the reading, or less",
+    "pass": true,
+    "result": "405 lines read against 1050 (38.6%). Bar: 50% or less"
+   },
+   {
+    "id": "C4",
+    "name": "It invents nothing",
+    "pass": true,
+    "result": "511 lines, 0 that do not read back. Bar: 0"
+   },
+   {
+    "id": "C5",
+    "name": "It knows when the files do not say",
+    "pass": true,
+    "result": "57 of 60 (95.0%). Bar: 90%"
+   },
+   {
+    "id": "C6",
+    "name": "A question is paid for once",
+    "pass": true,
+    "result": "57 of 57 came back with the same line, 0 calls to a reader. Bar: all of them, 0 calls"
+   },
+   {
+    "id": "C7",
+    "name": "A changed page is noticed",
+    "pass": true,
+    "result": "0 of 57 still given from the record. Bar: 0"
+   },
+   {
+    "id": "C8",
+    "name": "It does not hang on the machine",
+    "pass": true,
+    "result": "150 of 150 the same. Bar: 147 or more"
+   },
+   {
+    "id": "C9",
+    "name": "Entropy sets the line better than a fixed number",
+    "pass": false,
+    "result": "51 right, 6 wrong, 404 lines read, against 51, 6 and 405. Bar: no more wrong, no fewer right, and 3 more right or a tenth fewer lines read"
+   },
+   {
+    "id": "C10",
+    "name": "Nothing leaves",
+    "pass": true,
+    "result": "108 requests, 0 to another address, 0 with anything in them. Bar: 0 and 0"
+   },
+   {
+    "id": "C11",
+    "name": "It helps before anything is downloaded",
+    "pass": false,
+    "result": "65 of 90 among the three shown (72.2%), 57 of them first. Bar: 75%"
+   }
+  ]
+ },
  "cost": {
   "counts": {
    "claims": 354,

@@ -92,7 +92,11 @@ function render() {
   [$('subLine').textContent, $('provedLine').textContent, $('readLine').textContent] = lines();
   $('receipts').innerHTML = receipts();
   $('waiting').innerHTML = waitingHTML();
-  $('claimStack').innerHTML = V.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : '<span class="tag gd">run to come</span>'}</div></div>`).join('');
+  const row = (v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : '<span class="tag gd">run to come</span>'}</div></div>`;
+  $('claimStack').innerHTML = V.map(row).join('');
+  const B = st && st.box;
+  $('boxStack').innerHTML = !B ? 'The test is sealed. The run is still to come.' : B.claims.map(row).join('');
+  $('boxLine').innerHTML = !B ? 'The questions are locked and sealed.' : `${esc(B.says)} ${B.claims.filter((c) => c.pass).length} of its ${B.claims.length} claims passed. <a href="coordinator/proof/CLAIMS.md">The claims</a>, <a href="coordinator/proof/AUDIT.md">the audit of the questions</a>, <a href="coordinator/proof/run.json">the result</a> and <a href="https://github.com/sjgant80-hub/assertion-store/tree/main/coordinator/proof">every question and reading ↗</a> are on file.`;
   const sl = st && st.seal;
   $('sealLine').innerHTML = !sl ? 'The seal comes before the run.' : `Seal ${esc(sl.sha256.slice(0, 12))} fixes ${sl.files} files by hash: the claims, the seed, the controls, both sources, every kernel and the run. ${sl.holds ? 'Every sealed file still matches.' : 'THE SEAL DOES NOT HOLD: ' + esc(sl.wrong.join('; ')) + '.'} <a href="https://github.com/sjgant80-hub/assertion-store/commits/main/SEAL.json">When it was pushed ↗</a>`;
   $('bars').innerHTML = (st ? st.claims : []).map((c) => `<p><b>${c.id} · ${esc(c.name)}.</b> ${esc(c.bar[0].toUpperCase() + c.bar.slice(1))}.</p>`).join('') + '<p>Written in full in <a href="CLAIMS.md">the page of claims</a>, sealed and pushed before the run.</p>';

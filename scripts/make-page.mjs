@@ -26,7 +26,7 @@ export const KERNELS = [
 export const MIRROR = [...['SHA256', 'ELEMENTS', 'STORE', 'MANIFEST', 'NODECRYPTO', 'ASSERTION', 'FAREND'].map((ns) => KERNELS.find(([k]) => k === ns)), ['SEAMSTORE', 'kernel/seamstore.mjs']];
 const ALIAS = { 'node:crypto': 'NODECRYPTO' };
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'subLine', 'provedLine', 'receipts', 'readLine', 'waiting', 'claimStack', 'sealLine', 'bars', 'trace', 'simStack', 'drillStack', 'manifestBox', 'seamStats'];
+export const BAKED = ['facet', 'subLine', 'provedLine', 'receipts', 'readLine', 'waiting', 'claimStack', 'boxLine', 'boxStack', 'sealLine', 'bars', 'trace', 'simStack', 'drillStack', 'manifestBox', 'seamStats'];
 const LF = (s) => s.split('\r\n').join('\n');
 // nsOf(spec, from) → the scope an import reads: the kernel at that exact path, else the one file of that name
 const nsOf = (spec, from) => {

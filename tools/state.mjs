@@ -6,8 +6,17 @@ import { CLAIMS, verdicts } from '../kernel/claims.mjs';
 import { ringsOf } from '../kernel/store.mjs';
 import { wageOf, cost, ASSUMED_SECONDS } from '../kernel/cost.mjs';
 import { check as sealCheck } from './seal.mjs';
+import { sentence } from '../coordinator/proof/words.mjs';
 
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
+
+// the question box's sealed test: its result in one sentence, and each claim under the name it was sealed with
+function boxOf(root) {
+  const at = (f) => join(root, 'coordinator', 'proof', f);
+  if (!existsSync(at('run.json'))) return null;
+  const r = json(at('run.json')), names = new Map([...readFileSync(at('CLAIMS.md'), 'utf8').matchAll(/^- \*\*(C\d+) · ([^*]+)\.\*\*/gm)].map((m) => [m[1], m[2]]));
+  return { says: sentence(r), claims: r.claims.map((c) => ({ id: c.id, name: names.get(c.id), pass: c.pass, result: `${c.got}. Bar: ${c.bar}` })) };
+}
 
 export function state(root = '.') {
   const runPath = join(root, 'data', 'run.json'), run = existsSync(runPath) ? json(runPath) : null;
@@ -25,6 +34,7 @@ export function state(root = '.') {
     waiting: recs.filter((r) => r.status !== 'retained').map((r) => ({ label: label(r.subject), relation: r.relation, value: r.value, other: r.other, verdict: r.verdict, why: r.why })),
     trace: run ? [trace(26, 'symbol'), trace(13, 'name')] : [],
     manifest: existsSync(join(root, 'data', 'manifest.json')) ? json(join(root, 'data', 'manifest.json')) : null,
+    box: boxOf(root),
     cost: counts && wage ? { counts, wage, seconds: ASSUMED_SECONDS, at: cost(counts, wage, ASSUMED_SECONDS) } : null,
     sim: {
       worlds: sim.seeds, healthyFalse: T.healthy.all.falseRetained, noSecond: T.healthy['no second source'].falseRetained, trueWaiting: T.healthy.all.trueOutstanding,

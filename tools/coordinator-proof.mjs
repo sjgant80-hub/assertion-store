@@ -2,6 +2,7 @@
 //   node tools/coordinator-proof.mjs --read <pack> <folder of the readers' files>     the readings that count: real Chrome, desk.mjs and readers.js, one pack (writes proof/readings/<pack>.json; never twice)
 //   node tools/coordinator-proof.mjs --rule      works the result out from the readings and writes proof/run.json
 //   node tools/coordinator-proof.mjs --check     CI: the claims, files, questions and judge are the ones that were sealed, and the files are the ones locked before the rule was written; the pages are the files; and the result, worked out again here, is run.json exactly
+//   node tools/coordinator-proof.mjs --words     writes the result's one sentence into coordinator/measured.mjs, which the products carry
 //   node tools/coordinator-proof.mjs --seal      writes proof/SEAL.json, once
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
@@ -10,6 +11,7 @@ import { join, normalize, extname, sep, resolve } from 'node:path';
 import { chrome } from './walk/chrome.mjs';
 import { setOf } from '../coordinator/desk.mjs';
 import { PACKS, filesOf, measure, ruling } from '../coordinator/proof/score.mjs';
+import { file } from '../coordinator/proof/words.mjs';
 
 const ROOT = normalize(join(import.meta.dirname, '..')), PROOF = process.env.PROOF ? resolve(process.env.PROOF) : join(ROOT, 'coordinator', 'proof'), at = (...f) => join(PROOF, ...f), json = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const [cmd, ...args] = process.argv.slice(2), sha = (b) => createHash('sha256').update(b).digest('hex'), lf = (f) => sha(readFileSync(f, 'utf8').replace(/\r\n/g, '\n')), stop = (m) => { console.error(m); process.exit(1); };
@@ -41,6 +43,7 @@ const marks = (list) => Object.fromEntries(list.map((f) => [f, lf(join(ROOT, f))
 
 if (cmd === '--read') await read(args[0], args[1]);
 else if (cmd === '--rule') { const r = await result(); writeFileSync(at('run.json'), JSON.stringify(r, null, 1) + '\n'); for (const c of r.claims) console.log(`${c.pass ? 'PASS' : 'RED '} ${c.id}  ${c.got}   (bar: ${c.bar})`); }
+else if (cmd === '--words') { writeFileSync(join(ROOT, 'coordinator', 'measured.mjs'), file(json(at('run.json')))); console.log('coordinator/measured.mjs written'); }
 else if (cmd === '--seal') { if (existsSync(at('SEAL.json'))) stop('it is sealed already: a test is sealed once'); if (existsSync(at('readings'))) stop('there are readings on file: a test is sealed before it is read'); writeFileSync(at('SEAL.json'), JSON.stringify({ v: 'coordinator-seal/1', fixed: marks(fixed()), kernels: marks(KERNELS) }, null, 1) + '\n'); console.log('sealed', Object.keys(marks(fixed())).length, 'files and', KERNELS.length, 'kernels'); }
 else if (cmd === '--check') {
   if (!existsSync(at('SEAL.json'))) { console.log('not sealed yet'); process.exit(0); }
@@ -50,5 +53,6 @@ else if (cmd === '--check') {
   const later = KERNELS.filter((f) => seal.kernels[f] !== lf(join(ROOT, f)));
   if (!existsSync(at('run.json'))) { console.log('sealed, and not read yet'); process.exit(0); }
   if (JSON.stringify(await result(), null, 1) !== readFileSync(at('run.json'), 'utf8').replace(/\r\n/g, '\n').trimEnd()) stop('the result worked out here is not the one on file');
+  if (readFileSync(join(ROOT, 'coordinator', 'measured.mjs'), 'utf8').replace(/\r\n/g, '\n') !== file(json(at('run.json')))) stop('coordinator/measured.mjs does not say what run.json says: run --words');
   console.log(`the seal holds, and the result comes out the same here${later.length ? ` (mended since: ${later.join(', ')})` : ''}`);
 } else if (cmd) stop(`no such step: ${cmd}`);
