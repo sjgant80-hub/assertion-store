@@ -13,6 +13,8 @@
 //   asLine({ question, by, person, files, line, product })         → that answer as a line for record.mjs prove(), for a product that saves several at once
 //   said(entry)                     → what a kept line says of its question, or null for a line of any other kind
 //   waiting(book)                   → the questions left for a person: [{ question, entry }]      same(a, b) → whether two lines { quote, where } are one answer
+//   earlier(entry, text)            → an answer kept before, held against the files open now: { line, who, is } or null    is: 'stands' its words are still there | 'gone' they are not | 'none' a person said the files do not answer it
+//   against(was, line)              → why a new answer needs a person when that one was given before, or '' when it does not
 //   settles(look, rule, base)       → whether the small reader may settle it      sheet(rows) → the answers as a table file
 // The rule is fixed numbers (rule.use 'fixed'). The other rule in here lets the entropy of the questions so far set the line instead (rule.use 'stream', the law in vendor/femto-cube): it is put to the same sealed
 // questions, and takes over when it beats the fixed one. Pure but for the hands it is given; input it cannot read goes to a person, never a throw.
@@ -102,11 +104,23 @@ export const settles = (look, rule, base) => look.agree === true && look.h <= (r
 export const same = (a, b) => a.quote === b.quote || (a.where === b.where && (a.quote.includes(b.quote) || b.quote.includes(a.quote)));     // the same words are the same answer, whichever tool named the page
 export const lineOf = (entry) => ({ quote: entry.claim.o, where: R.placeOf(entry).where });
 
+// An answer already kept is never replaced quietly. The same words again are the same answer, wherever they stand now; anything else is for a person, and so is every answer to a question a person said the files do not answer
+export function earlier(entry, text) {
+  const s = said(entry); if (!s) return null;
+  const line = lineOf(entry), who = READER[s.by] || s.person;
+  return { line: { ...line, label: `answered before by ${who}` }, who, is: s.kind === 'none' ? 'none' : R.readBack(entry, text(line.where)).ok ? 'stands' : 'gone' };
+}
+export function against(was, line) {
+  if (!was || (was.is !== 'none' && same(was.line, line))) return '';
+  return `${was.is === 'none' ? `${was.who} said the files do not answer it` : was.is === 'gone' ? 'it was answered before with words these files no longer hold' : 'it was answered before with another line'}, so a person decides`;
+}
+
 export async function climb({ question, book, files, hands, rule = RULE, base = null, again = false, onStep = () => {} } = {}) {
   const path = [], q = tidy(question); let reads = 0, now = base || baseline(rule.stream);
   const tell = (doing) => onStep(path.map((x) => ({ ...x })), doing), step = (who, did) => { path.push({ who, did }); };
   const end = (by, kind, more) => { const out = { question: q, by, kind, line: null, near: [], why: '', entry: null, reads, path, base: now, ...more }; tell(null); return out; };
-  const toPerson = (why, line, near) => { step('person', why); return end('person', 'ask', { why, line, near: arr(near).filter((x) => !line || !same(x, line)).slice(0, 3) }); };
+  let was = null, first = [];     // first: the answer kept before, when its words are still in the files: a person sees it before the nearest lines
+  const toPerson = (why, line, near) => { step('person', why); return end('person', 'ask', { why, line, near: [...first, ...arr(near).filter((x) => !first.some((w) => same(x, w)))].filter((x) => !line || !same(x, line)).slice(0, 3) }); };
   if (keyOf(q) === '') return toPerson('there is no question', null, []);
   tell('record');
   const held = recall(book, q, files), had = again && held.kind ? { ...held, kind: null, before: held.entry, why: 'answered before, and asked again' } : held;
@@ -114,10 +128,8 @@ export async function climb({ question, book, files, hands, rule = RULE, base = 
   if (had.kind) return end('record', had.kind, { line: lineOf(had.entry), entry: had.entry, why: had.why });
   if (!files) return toPerson('there is nothing open to read', null, []);
   try {
-    tell('small');
-    const L = await hands.look(q), was = had.before ? lineOf(had.before) : null;
-    // an answer already kept is never replaced quietly: when a reader now points somewhere else, a person decides between the two
-    const settle = (by, line) => (was && !same(was, line) ? toPerson('it was answered before with another line, so a person decides', line, [was, ...L.near]) : end(by, 'answer', { line, near: L.near }));
+    was = earlier(had.before, files.text); first = was && was.is === 'stands' ? [was.line] : []; tell('small');
+    const L = await hands.look(q), settle = (by, line) => { const why = against(was, line); return why ? toPerson(why, line, L.near) : end(by, 'answer', { line, near: L.near }); };
     if (!L.open) { step('small', 'looked by words alone: the readers are not open'); return toPerson('the readers are not open', null, L.near); }
     const sure = settles(L, rule, now); now = observe(now, L.h, rule.stream.window);
     if (sure) { step('small', 'words and meaning agree on one line'); return settle('small', L.pick); }
@@ -139,4 +151,4 @@ export async function climb({ question, book, files, hands, rule = RULE, base = 
 const cell = (v) => { const t = String(v ?? ''), s = /^[=+\-@\t]/.test(t) ? `'${t}` : t; return /[",\n]/.test(s) ? `"${s.split('"').join('""')}"` : s; };     // a cell that a spreadsheet would run as a formula is kept as words
 export const sheet = (rows) => ['Question,Answer,File and page,Answered by', ...arr(rows).map((r) => [r.question, r.answer, r.where, r.who].map(cell).join(','))].join('\r\n') + '\r\n';
 
-export default { RULE, keyOf, said, recall, onRecord, asLine, lineOf, keep, waiting, settles, same, climb, sheet };
+export default { RULE, keyOf, said, recall, onRecord, asLine, lineOf, keep, waiting, settles, same, earlier, against, climb, sheet };
