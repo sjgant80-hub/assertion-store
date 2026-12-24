@@ -4,7 +4,7 @@
 //        readers   { start, base, request } for desk.mjs     pages()   the open pages, or a promise of them     todo()   what to say when there are none
 //        open()    every page in hand, when a question may not be put to all of them: the record's lines are read beside the pages only for pages that are not in hand     apart()   what to say about the rest, or ''
 //   cards({ out, me, product, record, setNow, say, again })    → { list, put(x, at), clear(), keepAll() }     the answers, and every button on them
-//        x         { question, files, r, todo }     r: what climb() gave     me: the field that holds the person's name     setNow(): the mark of the pages open now
+//        x         { question, files, r, todo }     r: what climb() gave     files.find(words): for a product that keeps its pages elsewhere, the page that holds pasted words     me: the field that holds the person's name     setNow(): the mark of the pages open now
 //        record    { key(), owner(), get(), change(f), keep(), needName(), changed() }     the panel's: whose record is open, and how it is read and written
 // Nothing is saved until a button says so, and nothing leaves the browser.
 import R from '../record/record.mjs';
@@ -47,7 +47,7 @@ export function cards({ out, me, product, record, setNow, say, again, bare = fal
     if (does === 'keep') made = await keep([[x, x.r.line]], '');
     else if (does === 'line') made = await keep([[x, near[+b.dataset.k]]], 'person');
     else if (does === 'none' || does === 'waiting') made = await keep([[x, x.r.kind === 'ask' && near.length ? near[0] : x.r.line]], does);
-    else if (does === 'words') { const line = find(x.files, card.querySelector('[data-words]').value); if (line) made = await keep([[x, line]], 'person'); else say('Those words are not on any open page, word for word.', true); }
+    else if (does === 'words') { const words = card.querySelector('[data-words]').value, line = await (x.files.find ?? ((w) => find(x.files, w)))(words); if (line) made = await keep([[x, line]], 'person'); else say('Those words are not on any open page, word for word.', true); }
     else if (does === 'again') { await again(x, i); return; }
     else if (does === 'drop') { await record.change(record.key(), (book) => R.forget(book, x.r.entry.sha256)); list.splice(i, 1); card.remove(); say('Removed from the record.'); await record.changed(); return; }
     if (made.length && out.children[i]) out.children[i].focus();     // the button that was pressed is gone, so the reader's place is kept on its card

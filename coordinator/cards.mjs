@@ -50,7 +50,7 @@ const quote = (l) => `<blockquote>${esc(l.quote)}</blockquote>${place(l)}`;
 /** others(r) → the lines a person may choose instead: the likeliest first, and never the one already given as the answer */
 export const others = (r) => [...(r.kind === 'ask' && r.line ? [r.line] : []), ...r.near.filter((a) => !r.line || a.quote !== r.line.quote || a.where !== r.line.where)];
 
-/** cardOf(x, bare) → one question and what became of it. bare: the product shows the answer itself, so only the way there and the buttons */
+/** cardOf(x, bare) → one question and what became of it. bare: the product shows its own answer itself, so only the way there and the buttons; what a person chose is shown here all the same */
 export function cardOf(x, bare = false) {
   const { r } = x, a = answerOf(r), some = others(r), b = (act, words, kind = 'btn ghost', k = '') => `<button type="button" class="${kind}" data-act="${act}"${k === '' ? '' : ` data-k="${k}"`}>${words}</button>`;
   const choose = `${some.length ? '' : '<p>No line here is near it.</p>'}${some.map((l, k) => `<div class="ask-one">${quote(l)}${b('line', 'This line answers it', 'btn ghost', k)}</div>`).join('')}
@@ -60,7 +60,7 @@ export function cardOf(x, bare = false) {
     : r.by === 'record' ? `<div class="rec-row">${x.files ? b('again', 'Ask the files again') : ''}${b('drop', 'Remove it from the record')}</div>`
       : !x.files ? `<p>${esc(x.todo)}</p>`
         : r.kind === 'ask' ? choose : `<div class="rec-row">${b('keep', 'Keep this answer')}</div><details><summary>Choose another line</summary>${choose}</details>`;
-  return `<article class="rec-line ask-card${r.kind === 'ask' ? ' wait' : ''}" tabindex="-1">${bare ? '' : `<h4>${esc(x.question)}</h4>`}${r.kind === 'ask' ? (bare ? '' : `<p><b>${esc(a.says)}</b></p>`) : `${bare ? '' : quote(r.line)}<p><b>${esc(a.says)}</b></p>`}
+  return `<article class="rec-line ask-card${r.kind === 'ask' ? ' wait' : ''}" tabindex="-1">${bare ? '' : `<h4>${esc(x.question)}</h4>`}${r.kind === 'ask' ? (bare ? '' : `<p><b>${esc(a.says)}</b></p>`) : `${bare && r.by !== 'person' ? '' : quote(r.line)}<p><b>${esc(a.says)}</b></p>`}
     <details><summary>How it got here</summary><ol>${r.path.map((p) => `<li><b>${STEPS[p.who]}:</b> ${esc(p.did)}.</li>`).join('')}</ol></details>${does}</article>`;
 }
 

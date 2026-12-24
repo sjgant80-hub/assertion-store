@@ -10,8 +10,9 @@
 //   recall(book, question, files)   → what the record holds for this question: { kind, entry, said, before, why }
 //   onRecord(book, pages)           → the record's proved lines on pages that are not among these: [{ where, kept: [[about, words]] }], for the readers
 //   keep(book, { question, by, person, files, line, product })   → { ok, book, entry } | { ok: false, why }     by: 'small' | 'deep' | 'person' | 'none' | 'waiting'
+//   asLine({ question, by, person, files, line, product })         → that answer as a line for record.mjs prove(), for a product that saves several at once
 //   said(entry)                     → what a kept line says of its question, or null for a line of any other kind
-//   waiting(book)                   → the questions left for a person: [{ question, entry }]
+//   waiting(book)                   → the questions left for a person: [{ question, entry }]      same(a, b) → whether two lines { quote, where } are one answer
 //   settles(look, rule, base)       → whether the small reader may settle it      sheet(rows) → the answers as a table file
 // The rule is fixed numbers (rule.use 'fixed'). The other rule in here lets the entropy of the questions so far set the line instead (rule.use 'stream', the law in vendor/femto-cube): it is put to the same sealed
 // questions, and takes over when it beats the fixed one. Pure but for the hands it is given; input it cannot read goes to a person, never a throw.
@@ -72,13 +73,15 @@ export function onRecord(book, pages, most = SEARCHABLE) {
   return [...at].map(([where, kept]) => ({ where, kept }));
 }
 
+export const asLine = ({ question, by, person, files, line, product }) => ({ product, about: question, says: SAYS[by](files, person), quote: line.quote, source: files.text(line.where), where: line.where });
+
 export function keep(book, { question, by, person = '', files, line, product } = {}) {
   const who = tidy(person).slice(0, 80);
   if (keyOf(question) === '') return no('there is no question to keep it under');
   if (!Object.hasOwn(SAYS, by)) return no('nobody is named as having answered it');
   if ((by === 'person' || by === 'none') && who === '') return no('say who you are first: a person’s answer carries their name');
   if (!isObj(files) || !isObj(line)) return no('there is no line of an open file to keep it with');
-  const made = R.prove({ product, about: question, says: SAYS[by](files, who), quote: line.quote, source: files.text(line.where), where: line.where });
+  const made = R.prove(asLine({ question, by, person: who, files, line, product }));
   if (!made.ok) return made;
   const entry = by === 'waiting' ? { ...made.entry, status: 'outstanding' } : made.entry;
   // it no longer waits, and a line kept again becomes the newest; every other answer kept for the question stays where it is
@@ -96,8 +99,8 @@ export function waiting(book) {
 /** The small reader settles a question when everything it looks by agrees and it is not torn between the nearest lines: how torn is too torn is the rule's number, or the running baseline of the questions so far. */
 export const settles = (look, rule, base) => look.agree === true && look.h <= (rule.use === 'stream' ? threshold(base, rule.stream.k) : rule.sure);
 
-const same = (a, b) => a.quote === b.quote || (a.where === b.where && (a.quote.includes(b.quote) || b.quote.includes(a.quote)));     // the same words are the same answer, whichever tool named the page
-const lineOf = (entry) => ({ quote: entry.claim.o, where: R.placeOf(entry).where });
+export const same = (a, b) => a.quote === b.quote || (a.where === b.where && (a.quote.includes(b.quote) || b.quote.includes(a.quote)));     // the same words are the same answer, whichever tool named the page
+export const lineOf = (entry) => ({ quote: entry.claim.o, where: R.placeOf(entry).where });
 
 export async function climb({ question, book, files, hands, rule = RULE, base = null, again = false, onStep = () => {} } = {}) {
   const path = [], q = tidy(question); let reads = 0, now = base || baseline(rule.stream);
@@ -136,4 +139,4 @@ export async function climb({ question, book, files, hands, rule = RULE, base = 
 const cell = (v) => { const t = String(v ?? ''), s = /^[=+\-@\t]/.test(t) ? `'${t}` : t; return /[",\n]/.test(s) ? `"${s.split('"').join('""')}"` : s; };     // a cell that a spreadsheet would run as a formula is kept as words
 export const sheet = (rows) => ['Question,Answer,File and page,Answered by', ...arr(rows).map((r) => [r.question, r.answer, r.where, r.who].map(cell).join(','))].join('\r\n') + '\r\n';
 
-export default { RULE, keyOf, said, recall, onRecord, keep, waiting, settles, climb, sheet };
+export default { RULE, keyOf, said, recall, onRecord, asLine, lineOf, keep, waiting, settles, same, climb, sheet };

@@ -40,6 +40,11 @@ test('what is kept says who answered, from how many pages, and reads back as tha
   for (const p of [`xwas answered by the small reader, from 2 pages (set ${SET})`, `was answered by the small reader, from 2 pages (set ${SET})x`, `was answered by the small reader, from 2 pages (set ${SET}0)`, `was answered by a robot, from 2 pages (set ${SET})`, `xis not answered in 2 pages (set ${SET}), says D. The nearest line is`, `is not answered in 2 pages (set ${SET}), says D. The nearest line is x`, `xwaits for a person, after 2 pages (set ${SET}). The nearest line is`, `waits for a person, after 2 pages (set ${SET}). The nearest line is x`]) assert.equal(said({ claim: { s: 'q', p, o: 'o' } }), null, p);
 });
 
+test('an answer saved with several others is the very line that keeping it alone would put on the record', () => {
+  const one = { question: 'Who pays the rent?', by: 'deep', person: '', files: files(), line: RENT, product: 'privilege' }, made = R.prove(L.asLine(one)); assert.equal(made.ok, true, made.why);
+  assert.deepEqual(made.entry, keep(EMPTY, one).entry); assert.equal(R.add(keep(EMPTY, one).book, [made.entry]).already, 1);
+});
+
 test('nothing is kept without a question, a name where one is owed, and a line that reads back', () => {
   const ask = { question: 'Who pays the rent?', by: 'person', person: 'Dana Price', files: files(), line: RENT, product: 'Sovereign Law' };
   const why = (more) => { const r = keep(EMPTY, { ...ask, ...more }); assert.equal(r.ok, false); assert.equal(r.book, undefined); return r.why; };
@@ -244,4 +249,4 @@ test('the answers leave as a table, and a cell is never run as a formula', () =>
   assert.equal(sheet(null), 'Question,Answer,File and page,Answered by\r\n');
 });
 
-test('the default export is the whole of it', () => { assert.deepEqual(Object.keys(L), ['RULE', 'keyOf', 'said', 'recall', 'onRecord', 'keep', 'waiting', 'settles', 'climb', 'sheet']); assert.equal(line(3).id, 3); });
+test('the default export is the whole of it', () => { assert.deepEqual(Object.keys(L), ['RULE', 'keyOf', 'said', 'recall', 'onRecord', 'asLine', 'lineOf', 'keep', 'waiting', 'settles', 'same', 'climb', 'sheet']); assert.equal(line(3).id, 3); });

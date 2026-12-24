@@ -59,6 +59,7 @@ test('the buttons on a card are the ones that make sense for it', () => {
 
 test('a product that shows the answer itself gets the way there and the buttons alone', () => {
   const bare = cardOf(x(res()), true); assert.ok(!bare.includes('<h4>')); assert.ok(!bare.split('<details>')[0].includes(RENT.quote)); assert.ok(bare.includes('Answered by the small reader.')); assert.deepEqual(buttons(bare), ['keep', 'line', 'words', 'none']);
+  for (const [kind, says] of [['answer', 'Answered by Dana Price.'], ['none', 'Dana Price says the files do not answer it.']]) { const chosen = cardOf(x(res({ by: 'person', who: 'Dana Price', kind }), { kept: 'Kept on the record for Q.' }), true); assert.ok(chosen.split('<details>')[0].includes(RENT.quote), 'the line a person chose is nowhere else on the page'); assert.ok(chosen.includes(says)); assert.ok(!chosen.includes('<h4>')); }
   const asks = cardOf(x(ask()), true); assert.ok(!asks.includes('A person decides')); assert.deepEqual(buttons(asks), ['line', 'line', 'words', 'none', 'waiting']);
 });
 
