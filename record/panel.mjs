@@ -176,7 +176,7 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
     await look(); say('Removed that line.');
   }));
   addEventListener('focus', refresh);   // another tool, in another tab, may have saved to the same record meanwhile
-  refresh();
+  holds(); refresh();   // said before the record is shown, so no button moves as it is being pressed
   return { refresh, fresh() { box = { ...box, typedFor: null, name: '' }; asked = false; say(''); blank(); return refresh(); } };
 }
 export default mountRecord;
