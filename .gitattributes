@@ -3,3 +3,4 @@
 *.woff2 -text
 vendor/light/** -text
 coordinator/proof/packs/** -text
+coordinator/proof-2/packs/** -text

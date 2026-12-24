@@ -88,7 +88,9 @@ test('a row of a table is shown with its column names under it; any other line n
   assert.ok(cardOf({ question: 'q', files: {}, kept: '', r: { by: 'person', kind: 'ask', line: null, near: [row], reads: 0, why: 'x', path: [] } }).includes('class="ask-row"'));
 });
 
-test('the fold says what the rule does, and what was measured once it has been', () => {
-  assert.ok(how('').includes('at most four,')); assert.equal(RULE.depth, 4); assert.ok(!how('').includes('undefined')); assert.ok(how('It was right 9 times in 10.').includes('<p>It was right 9 times in 10.</p>'));
+test('the fold says what the rule in use does, and what was measured once it has been', () => {
+  const at = (use, more) => how('', { ...RULE, use, ...more }).replace(/<[^>]+>/g, ''), open = at('entropy'), plain = at('fixed'); assert.equal(how(''), how('', RULE));
+  assert.ok(open.includes('one at a time, at most four, and one more after a clear yes. Nothing is stated without its yes.')); assert.ok(open.includes('measured as entropy, the estate’s reading of GEP by Gary W. Floyd.')); assert.ok(plain.includes('one at a time, at most four, and stops at the first clear yes. Nothing is stated without its yes.')); assert.ok(!plain.includes('entropy')); assert.ok(at('fixed', { depth: 6 }).includes('at most six,'));
+  for (const t of [open, plain]) { assert.ok(!/undefined|null|NaN/.test(t)); assert.ok(t.includes('It never answers by itself.')); assert.ok(t.split('\n').every((p) => p.split(/\s+/).length <= 50), 'no wall of words'); } assert.ok(how('It was right 9 times in 10.').includes('<p>It was right 9 times in 10.</p>'));
   assert.deepEqual(Object.keys(STEPS), ['record', 'small', 'deep', 'person']); assert.equal(KEPT, 'on the record');
 });

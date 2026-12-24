@@ -15,8 +15,14 @@ jobs:
         run: if [ -f data/run.json ]; then node tools/populate.mjs --check; else echo "the run that counts has not been made yet"; fi
       - name: the learning manifest is this run's batch exactly
         run: node tools/manifest.mjs --check
-      - name: the coordinator stands on the pinned files, its readers are their build exactly, and its sealed test comes out the same here
+      - name: the coordinator stands on the pinned files, its readers are their build exactly, and its second sealed test comes out the same here
         run: node tools/vendor-coordinator.mjs --check && node tools/build-readers.mjs --check && node tools/coordinator-proof.mjs --check
+      - name: round one of that test is as it was, and comes out the same here with the kernels it was made with
+        run: |
+          one=27650d7a9affd7239182f59eb83beca9a8c23137
+          git fetch -q --depth 1 origin $one
+          git diff --exit-code $one HEAD -- coordinator/proof ':!coordinator/proof/score.test.mjs' ':!coordinator/proof/README.md'
+          git worktree add -q /tmp/round-one $one && cd /tmp/round-one && node tools/coordinator-proof.mjs --check
       - name: the record and the question box in a real Chrome, every button pressed
         run: node tools/walk.mjs
       - name: the seam's receipts are what the kernels give now (the attacks, and a real crossing over HTTP)
@@ -33,6 +39,6 @@ jobs:
             node /tmp/witness/witness.mjs mutate vendor/seam/$k.mjs --cap 600 --timeout 120000 --test node --test vendor/seam/$k.test.mjs || exit 1
           done
           node /tmp/witness/witness.mjs mutate record/record.mjs --cap 600 --timeout 120000 --test node --test record/record.test.mjs || exit 1
-          for k in reading ladder desk cards proof/score; do
+          for k in reading kind other ladder desk cards proof-2/score; do
             node /tmp/witness/witness.mjs mutate coordinator/$k.mjs --cap 600 --timeout 120000 --test node --test coordinator/$k.test.mjs || exit 1
           done

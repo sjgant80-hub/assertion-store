@@ -1,7 +1,8 @@
 // The ladder: which step settles a question, what is kept of it, and what comes back when it is asked again.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import L, { RULE, keyOf, said, recall, onRecord, keep, waiting, settles, climb, sheet } from './ladder.mjs';
+import L, { RULE, keyOf, said, recall, onRecord, keep, waiting, likeliest, standing, climb, sheet } from './ladder.mjs';
+import { asksFor } from './kind.mjs';
 import R from '../record/record.mjs';
 
 const SET = 'a1b2c3d4e5f6', OTHER = '0f0f0f0f0f0f';
@@ -131,9 +132,9 @@ test('lines any tool proved on pages that are not open are read too, and only th
 });
 
 test('an answer from the record alone says so, and is good until files are open', async () => {
-  const alone = { pages: 0, set: SET, kept: 3, text: (w) => ({ 'Backup.pdf, page 1': 'Backups are tested every quarter.' })[w] }, line = { quote: 'Backups are tested every quarter.', where: 'Backup.pdf, page 1' }, h = hands({ pick: line });
+  const alone = { pages: 0, set: SET, kept: 3, text: (w) => ({ 'Backup.pdf, page 1': 'Backups are tested every quarter.' })[w] }, line = { quote: 'Backups are tested every quarter.', where: 'Backup.pdf, page 1' }, h = hands({}, { 0: { ...yes(2000000), line } });
   const r = await climb({ question: 'Are backups tested?', book: EMPTY, files: alone, hands: h });
-  assert.equal(r.by, 'small'); assert.deepEqual(r.path[0], { who: 'record', did: 'not asked before. The 3 lines it holds from other files are read too' });
+  assert.equal(r.by, 'deep'); assert.deepEqual(r.line, line); assert.deepEqual(r.path[0], { who: 'record', did: 'not asked before. The 3 lines it holds from other files are read too' });
   assert.equal((await climb({ question: 'Are backups tested?', book: EMPTY, files: { ...alone, kept: 1 }, hands: h })).path[0].did, 'not asked before. The line it holds from other files is read too');
   assert.equal((await climb({ question: 'Are backups tested?', book: EMPTY, files: { ...alone, kept: 0 }, hands: h })).path[0].did, 'not asked before');
   for (const [by, p, s] of [['small', 'was answered by the small reader, from the record alone', 'answer'], ['none', 'is not answered in the record alone, says Dana Price. The nearest line is', 'none'], ['waiting', 'waits for a person, after the record alone. The nearest line is', 'waiting']]) {
@@ -144,21 +145,41 @@ test('an answer from the record alone says so, and is good until files are open'
   }
 });
 
-test('the small reader settles only when everything points at one line and it is not torn', () => {
-  assert.equal(settles({ agree: true, h: 0.8 }, RULE, null), true); assert.equal(settles({ agree: true, h: 0.81 }, RULE, null), false);
-  assert.equal(settles({ agree: false, h: 0.1 }, RULE, null), false); assert.equal(settles({ agree: 'yes', h: 0.1 }, RULE, null), false); assert.equal(settles({ agree: true, h: NaN }, RULE, null), false);
-  const stream = { ...RULE, use: 'stream' }, base = { n: 10, mean: 0.5, v: 0.01 };
-  assert.equal(settles({ agree: true, h: 0.5 }, stream, base), true); assert.equal(settles({ agree: true, h: 0.51 }, stream, base), false);
-  assert.equal(settles({ agree: true, h: 0.55 }, { ...stream, stream: { ...RULE.stream, k: 1 } }, base), true);
-  assert.deepEqual([RULE.use, RULE.sure, RULE.clear, RULE.depth], ['fixed', 0.8, 1400000, 4]);
-  assert.deepEqual(RULE.stream, { mean: 0.823, sd: 0.186, n: 10, k: 0, window: 40 });
+const LINES = [RENT, DEPOSIT, NOTICE, { quote: 'x one', where: 'A, page 1' }, { quote: 'x two', where: 'A, page 1' }, { quote: 'x three', where: 'A, page 1' }];
+const yes = (score) => ({ verdict: 'ANSWER', score });
+// a stand-in for the two readers. The small one passes on six lines, sure of the first and of no other; the deeper one says yes to the first and no to the rest, unless it is told otherwise
+const SURE = { 0: yes(2000000) }, hands = (look, reads = SURE) => { const calls = []; return { calls, look: async (q) => { calls.push(`look ${q}`); return { open: true, asks: null, lines: 143, read: LINES.map((line, id) => ({ id, agree: id === 0 ? 1 : 0, line })), near: LINES.slice(0, 3), ...look }; }, read: async (q, id) => { calls.push(`read ${id}`); return { verdict: 'REFUSE', score: -1000000, line: null, ...(reads[id] ? { line: LINES[id], ...reads[id] } : {}) }; } }; };
+const ENTROPY = { ...RULE, use: 'entropy' }, FIXED = { ...RULE, use: 'fixed' };      // each test names its rule: which of the two is in charge was settled by the sealed test
+const go = async (h, more = {}) => { const seen = [], r = await climb({ question: ' Who  pays the rent? ', book: EMPTY, files: files(), hands: h, rule: ENTROPY, onStep: (path, doing) => seen.push([path.map((x) => x.who).join('>'), doing]), ...more }); return { ...r, seen, calls: h ? h.calls : [] }; };
+const did = (r) => r.path.map((x) => x.did), about = (x, y) => assert.ok(Math.abs(x - y) < 1e-3, `${x} is not ${y}`);
+
+test('the rule’s numbers, fixed before the test was opened', () => {
+  assert.deepEqual(RULE, { v: 'coordinator-rule/2', use: RULE.use, depth: 4, entropy: { agree: 0.75, doubt: 1.5, line: 1750000, after: 1 }, fixed: { agree: 0, doubt: 0, line: 1400000, after: 0 } });
+  assert.ok(['entropy', 'fixed'].includes(RULE.use)); assert.ok([RULE, RULE.entropy, RULE.fixed].every(Object.isFrozen));
 });
 
-const line = (id, base = NOTICE) => ({ ...base, id });
-const LINES = [RENT, DEPOSIT, NOTICE, { quote: 'x one', where: 'A, page 1' }, { quote: 'x two', where: 'A, page 1' }, { quote: 'x three', where: 'A, page 1' }];
-const hands = (look, reads = {}) => { const calls = []; return { calls, look: async (q) => { calls.push(`look ${q}`); return { open: true, pick: LINES[0], agree: true, h: 0.5, order: [0, 1, 2, 3, 4, 5], near: [LINES[0], LINES[1], LINES[2], LINES[3]], ...look }; }, read: async (q, id) => { calls.push(`read ${id}`); return { verdict: 'REFUSE', score: -1, line: LINES[id], ...(reads[id] || {}) }; } }; };
-const go = async (h, more = {}) => { const seen = [], r = await climb({ question: ' Who  pays the rent? ', book: EMPTY, files: files(), hands: h, onStep: (path, doing) => seen.push([path.map((x) => x.who).join('>'), doing]), ...more }); return { ...r, seen, calls: h ? h.calls : [] }; };
-const yes = (score) => ({ verdict: 'ANSWER', score });
+test('the rule in charge is the one a product gets without asking', async () => { assert.equal((await climb({ question: 'Who pays the rent?', book: EMPTY, files: files(), hands: hands() })).reads, 1 + RULE[RULE.use].after); });
+
+test('the likeliest line is the surest yes, and the earlier of two alike', () => {
+  const x = (score, yes = true) => ({ score, yes }), a = x(3), b = x(5), c = x(5), d = x(9, false);
+  assert.equal(likeliest([a, b, c, d]), b); assert.equal(likeliest([c, a]), c); assert.equal(likeliest([d]), null); assert.equal(likeliest([]), null);
+});
+
+test('a line stands by its score, raised by what agrees on it and lowered by how open the choice is', () => {
+  const by = RULE.entropy, x = (score, agree, quote, yes = true) => ({ score, agree, yes, line: { quote } }), best = x(2000000, 0.5, '£5 a day'), h = (...p) => -p.reduce((t, v) => t + v * Math.log(v), 0) / Math.log(p.length);
+  about(standing(best, [best], by), 2000000 * 1.375); about(standing(x(2000000, 0, 'a'), [], by), 2000000); about(standing(best, [best], RULE.fixed), 2000000);
+  const alike = x(2000000, 1, '£9 a day'); about(standing(best, [best, alike], by), 2000000 * (1.375 - 1.5)); about(standing(best, [best, alike], RULE.fixed), 2000000);
+  const behind = x(1750000, 1, '£9 a day'), p = 1 / (1 + Math.exp(-1)); about(standing(best, [behind, best], by), 2000000 * (1.375 - 1.5 * h(p, 1 - p)));      // a quarter of a million behind is e to one
+  const no = x(-1000000, 1, 'z', false), q = 1 / (1 + Math.exp(-12)); about(standing(best, [best, no], by), 2000000 * (1.375 - 1.5 * h(q, 1 - q)));
+  const three = [best, alike, x(2000000, 0, '£7 a day')]; about(standing(best, three, by), 2000000 * (1.375 - 1.5)); about(standing(best, [...three, no], by), 2000000 * (1.375 - 1.5 * h(...[1, 1, 1, Math.exp(-12)].map((v) => v / (3 + Math.exp(-12))))));
+});
+
+test('a line that gives the same value, or the same words, is no rival: it says the same', () => {
+  const by = RULE.entropy, asks = asksFor('How much is it?'), x = (quote, yes = true) => ({ score: 2000000, agree: 0, yes, line: { quote } }), best = x('It is £5 a day.');
+  about(standing(best, [best, x('We charge £5.')], by, asks), 2000000); about(standing(best, [best, x('We charge £6.')], by, asks), -1000000); about(standing(best, [best, x('We charge £5.')], by), -1000000); about(standing(best, [best, x('It is £5 a day.')], by), 2000000);
+  about(standing(best, [best, x('We charge £5.', false)], by, asks), -1000000);      // a line it says no to backs nothing up, whatever it holds
+  about(standing(best, [best, x('We charge £5.'), x('We charge £6.')], by, asks), -1000000);
+});
 
 test('step 1: the record answers and no reader is touched', async () => {
   const h = hands(), r = await go(h, { book: kept(EMPTY, 'Who pays the rent?', 'deep', RENT) });
@@ -168,73 +189,91 @@ test('step 1: the record answers and no reader is touched', async () => {
   assert.equal(none.by, 'record'); assert.equal(none.kind, 'none');
 });
 
-test('step 2: the small reader settles a plain one; words alone never do', async () => {
-  const r = await go(hands());
-  assert.equal(r.by, 'small'); assert.equal(r.kind, 'answer'); assert.deepEqual(r.line, RENT); assert.equal(r.reads, 0); assert.deepEqual(r.calls, ['look Who pays the rent?']); assert.equal(r.entry, null); assert.equal(r.near.length, 4);
-  assert.deepEqual(r.path, [{ who: 'record', did: 'not asked before' }, { who: 'small', did: 'words and meaning agree on one line' }]);
-  assert.deepEqual(r.seen, [['', 'record'], ['record', 'small'], ['record>small', null]]);
-  const shut = await go(hands({ open: false }));
-  assert.equal(shut.by, 'person'); assert.equal(shut.kind, 'ask'); assert.equal(shut.why, 'the readers are not open'); assert.equal(shut.line, null); assert.deepEqual(shut.near, [RENT, DEPOSIT, NOTICE]);
+test('step 2: the small reader narrows it down, and never answers by itself', async () => {
+  const shut = await go(hands({ open: false, read: [] }));
+  assert.equal(shut.by, 'person'); assert.equal(shut.kind, 'ask'); assert.equal(shut.why, 'the readers are not open'); assert.equal(shut.line, null); assert.deepEqual(shut.near, [RENT, DEPOSIT, NOTICE]); assert.deepEqual(shut.calls, ['look Who pays the rent?']);
   assert.deepEqual(shut.path.map((x) => `${x.who}: ${x.did}`), ['record: not asked before', 'small: looked by words alone: the readers are not open', 'person: the readers are not open']);
+  const nothing = await go(hands({ read: [] })); assert.equal(nothing.by, 'person'); assert.equal(nothing.reads, 0); assert.deepEqual(did(nothing), ['not asked before', 'weighed 143 lines, and none of them could be the answer', 'no line here could be the answer']); assert.deepEqual(nothing.near, [RENT, DEPOSIT, NOTICE]); assert.equal(nothing.line, null);
+  const sum = await go(hands({ read: [], lines: 1 }), { question: 'How much is the rent?' }); assert.deepEqual(did(sum).slice(1), ['weighed 1 line, and none of them holds an amount', 'no line here holds an amount']);
 });
 
-test('step 3: the deeper reader stops at the first clear yes', async () => {
-  const torn = { h: 0.95 }, r = await go(hands(torn, { 0: yes(900000), 1: yes(1400001), 2: yes(9000000) }));
-  assert.equal(r.by, 'deep'); assert.deepEqual(r.line, DEPOSIT); assert.equal(r.reads, 2); assert.deepEqual(r.calls, ['look Who pays the rent?', 'read 0', 'read 1']);
-  assert.deepEqual(r.path.map((x) => x.did), ['not asked before', 'too close to call between the nearest lines', 'read 2 lines and found a clear answer']);
+test('step 3: the deeper reader reads the likeliest, and one more after a clear yes', async () => {
+  const r = await go(hands());
+  assert.equal(r.by, 'deep'); assert.equal(r.kind, 'answer'); assert.deepEqual(r.line, RENT); assert.equal(r.reads, 2); assert.deepEqual(r.calls, ['look Who pays the rent?', 'read 0', 'read 1']); assert.equal(r.entry, null); assert.deepEqual(r.near, [DEPOSIT, NOTICE, LINES[3]], 'the one it read beside it, then the likeliest it did not read'); assert.equal(r.why, '');
+  assert.deepEqual(did(r), ['not asked before', 'weighed 143 lines by words and by meaning, and passed on the likeliest 4', 'read 2 lines and found a clear answer']);
   assert.deepEqual(r.seen, [['', 'record'], ['record', 'small'], ['record>small', 'deep'], ['record>small', 'deep'], ['record>small>deep', null]]);
-  const one = await go(hands({ agree: false }, { 0: yes(2000000) }));
-  assert.equal(one.path[1].did, 'words and meaning point at different lines'); assert.equal(one.path[2].did, 'read 1 line and found a clear answer');
+  const second = await go(hands({}, { 1: yes(2000000) })); assert.deepEqual(second.line, DEPOSIT); assert.equal(second.reads, 3);
+  const last = await go(hands({}, { 3: yes(2000000) })); assert.equal(last.by, 'deep'); assert.deepEqual(last.line, LINES[3]); assert.equal(last.reads, 4, 'the last it may read needs none after it'); assert.deepEqual(last.near, [RENT, DEPOSIT, NOTICE]);
+  assert.equal((await go(hands({}, { 4: yes(9000000) }))).kind, 'ask', 'a fifth line is never read');
+  const only = await go(hands({ asks: 'an amount', read: [{ id: 1, agree: 0, line: DEPOSIT }] }, { 1: yes(2000000) }), { question: 'How much is the deposit?' }); assert.deepEqual(did(only), ['not asked before', 'weighed 143 lines by words and by meaning, and passed on the likeliest one that holds an amount', 'read 1 line and found a clear answer']);
+  assert.equal((await go(hands(), { question: 'How long is it?' })).path[1].did, 'weighed 143 lines by words and by meaning, and passed on the likeliest 4 that hold a length of time');
+});
+
+test('the line it must stand over, exactly; and a score that agreement lifts over it', async () => {
+  const at = (score, agree) => go(hands({ read: [{ id: 0, agree, line: RENT }] }, { 0: yes(score) }));
+  assert.equal((await at(1750000, 0)).why, 'the likeliest line is not clear enough to state'); assert.equal((await at(1750001, 0)).kind, 'answer'); assert.equal((await at(1000001, 1)).kind, 'answer'); assert.equal((await at(1000000, 1)).kind, 'ask');
+  const plain = (score, more) => go(hands({ read: [{ id: 0, agree: 1, line: RENT }, { id: 1, agree: 0, line: DEPOSIT }] }, { 0: yes(score), ...more }), { rule: FIXED });
+  assert.equal((await plain(1400000)).kind, 'ask'); const f = await plain(1400001); assert.equal(f.kind, 'answer'); assert.equal(f.reads, 1, 'the fixed rule stops at the first clear yes'); assert.deepEqual((await plain(1400001, { 1: yes(9000000) })).line, RENT);
+});
+
+test('when more than one line could be the answer a person decides, and when they say the same it stands', async () => {
+  const two = { 0: yes(2000000), 1: yes(2000000) }, half = { read: LINES.map((line, id) => ({ id, agree: id === 0 ? 0.5 : 0, line })) }, torn = await go(hands(half, two)); assert.equal(torn.by, 'person'); assert.equal(torn.why, 'more than one line could be the answer'); assert.deepEqual(torn.line, RENT); assert.deepEqual(torn.near, [DEPOSIT, NOTICE]); assert.equal(torn.reads, 4); assert.equal(did(torn)[2], 'read 4 lines and found more than one that could be it');
+  assert.equal((await go(hands({}, two))).kind, 'answer', 'words, meaning and its own choice all on one of the two settle it');
+  const sums = [{ quote: 'The deposit is £500.', where: 'A, page 1' }, { quote: 'We hold £500 of theirs.', where: 'B, page 1' }], told = { 0: { ...yes(2000000), line: sums[0] }, 1: { ...yes(1900000), line: sums[1] } };
+  const same = await go(hands({}, told), { question: 'How much is the deposit?' }); assert.equal(same.by, 'deep'); assert.deepEqual(same.line, sums[0]); assert.deepEqual(same.near, [sums[1], RENT, DEPOSIT]); assert.equal(same.reads, 2);
+  assert.equal((await go(hands(half, told), { question: 'How much is the deposit?' })).kind, 'answer'); assert.equal((await go(hands(half, told), { question: 'Who has the deposit?' })).kind, 'ask', 'who has it is not a sum');
+  const better = await go(hands({}, { 0: yes(2000000), 1: yes(9000000) })); assert.equal(better.by, 'deep'); assert.deepEqual(better.line, DEPOSIT); assert.equal(better.reads, 3); assert.deepEqual(better.near, [RENT, NOTICE, LINES[3]]);
+});
+
+test('a line two readers quote in two ways is shown once, in the words the deeper one pointed at', async () => {
+  const at = (id, quote) => ({ id, quote, where: 'A, page 1' }), read = [at(0, 'one a'), at(1, 'two a'), at(2, 'three a')].map((line) => ({ id: line.id, agree: 0, line })), told = { 0: { score: -9, line: at(0, 'one b') }, 1: { score: -8, line: at(1, 'two b') }, 2: { score: -7, line: null } };
+  assert.deepEqual((await go(hands({ read, near: [at(0, 'one a'), at(9, 'nine')] }, told))).near, [at(2, 'three a'), at(1, 'two b'), at(0, 'one b')]);
+  assert.deepEqual((await go(hands({ read, near: [at(0, 'one a'), at(9, 'nine')] }, { ...told, 2: { ...yes(2000000), line: at(2, 'three b') } }))).near, [at(1, 'two b'), at(0, 'one b'), at(9, 'nine')]);
 });
 
 test('step 4: what is not clear goes to a person, with the likeliest line first', async () => {
-  const torn = { h: 0.95 }, weak = await go(hands(torn, { 1: yes(1400000), 2: yes(300000), 4: yes(9000000) }));
+  const weak = await go(hands({}, { 1: yes(1000000), 2: { score: -5, line: NOTICE }, 4: yes(9000000) }));
   assert.equal(weak.by, 'person'); assert.equal(weak.kind, 'ask'); assert.deepEqual(weak.line, DEPOSIT); assert.equal(weak.reads, 4); assert.equal(weak.why, 'the likeliest line is not clear enough to state');
-  assert.deepEqual(weak.near, [RENT, NOTICE, LINES[3]]); assert.equal(weak.path[2].did, 'read 4 lines and found a likely one, not a clear one');
-  assert.deepEqual((await go(hands(torn, { 1: yes(300000), 3: yes(300000) }))).line, DEPOSIT);        // of two alike, the likelier one
-  const none = await go(hands(torn, { 0: { verdict: 'ABSTAIN', score: 9000000 }, 1: { ...yes(9000000), line: null } }));
-  assert.equal(none.by, 'person'); assert.equal(none.line, null); assert.equal(none.why, 'no line it read answers the question'); assert.equal(none.path[2].did, 'read 4 lines and none of them answers it'); assert.deepEqual(none.near, [RENT, DEPOSIT, NOTICE]);
+  assert.deepEqual(weak.near, [NOTICE, RENT], 'then the one that came nearest to a yes'); assert.equal(did(weak)[2], 'read 4 lines and found a likely one, not a clear one');
+  assert.deepEqual((await go(hands({}, { 1: yes(300000), 3: yes(300000) }))).line, DEPOSIT);        // of two alike, the likelier one
+  assert.deepEqual((await go(hands({}, { 0: { score: 9 }, 2: yes(900000), 3: yes(500000) }))).near, [LINES[3], RENT], 'a yes comes before any no');
+  const none = await go(hands({}, { 0: { verdict: 'ABSTAIN', score: 9000000 }, 1: { ...yes(9000000), line: null } }));
+  assert.equal(none.by, 'person'); assert.equal(none.line, null); assert.equal(none.why, 'no line it read answers the question'); assert.equal(did(none)[2], 'read 4 lines and none of them answers it'); assert.deepEqual(none.near, [RENT, DEPOSIT, NOTICE]);
   const shut = await go(null, { files: null, hands: null });
   assert.equal(shut.why, 'there is nothing open to read'); assert.equal(shut.by, 'person');
   const blank = await go(hands(), { question: ' ?' });
   assert.equal(blank.why, 'there is no question'); assert.deepEqual(blank.calls, []); assert.deepEqual(blank.path, [{ who: 'person', did: 'there is no question' }]);
 });
 
+const said600 = (line) => hands({}, { 0: { ...yes(2000000), line } });
 test('an answer already kept is never replaced quietly', async () => {
   const before = kept(EMPTY, 'Who pays the rent?', 'person', DEPOSIT, { files: files({ set: OTHER }) });
   const r = await go(hands(), { book: before });
-  assert.equal(r.by, 'person'); assert.equal(r.why, 'it was answered before with another line, so a person decides'); assert.deepEqual(r.line, RENT); assert.deepEqual(r.near[0], { ...DEPOSIT, label: 'answered before by Dana Price' }); assert.equal(r.near.length, 3);
-  assert.equal(r.path[0].did, 'answered before, but not from these files as they are now');
-  const deep = await go(hands({ agree: false }, { 0: yes(2000000) }), { book: before });
-  assert.equal(deep.by, 'person'); assert.deepEqual(deep.line, RENT);
-  const agrees = await go(hands({ pick: { ...DEPOSIT, quote: 'The deposit is £500' } }), { book: before });       // the same line, a little less of it
-  assert.equal(agrees.by, 'small');
-  const more = await go(hands({ pick: { ...DEPOSIT, quote: `${RENT.quote} ${DEPOSIT.quote}` } }), { book: before });
-  assert.equal(more.by, 'small');
-  const elsewhere = await go(hands({ pick: { ...DEPOSIT, where: 'Lease.pdf, page 2', quote: 'The deposit is £500' } }), { book: before });
-  assert.equal(elsewhere.by, 'person');
-  const named = await go(hands({ pick: { ...DEPOSIT, where: 'files/Lease.pdf, page 1' } }), { book: before });               // another tool names the page its own way: the words are the same
-  assert.equal(named.by, 'small');
+  assert.equal(r.by, 'person'); assert.equal(r.why, 'it was answered before with another line, so a person decides'); assert.deepEqual(r.line, RENT); assert.deepEqual(r.near, [{ ...DEPOSIT, label: 'answered before by Dana Price' }, NOTICE]);
+  assert.equal(r.path[0].did, 'answered before, but not from these files as they are now'); assert.equal(r.path.at(-2).did, 'read 2 lines and found a clear answer');
+  assert.equal((await go(said600({ ...DEPOSIT, quote: 'The deposit is £500' }), { book: before })).by, 'deep', 'the same line, a little less of it'); assert.equal((await go(said600({ ...DEPOSIT, quote: `${RENT.quote} ${DEPOSIT.quote}` }), { book: before })).by, 'deep');
+  assert.equal((await go(said600({ ...DEPOSIT, where: 'Lease.pdf, page 2', quote: 'The deposit is £500' }), { book: before })).by, 'person');
+  assert.equal((await go(said600({ ...DEPOSIT, where: 'files/Lease.pdf, page 1' }), { book: before })).by, 'deep', 'another tool names the page its own way: the words are the same');
 });
 
 test('an answer whose words the files no longer hold is not offered again, and what is read now is for a person', async () => {
   const before = kept(EMPTY, 'Who pays the rent?', 'deep', DEPOSIT, { files: files({ set: OTHER }) }), now = files({ text: (w) => (PAGES[w] || '').replace('£500', '£600') }), at600 = { ...DEPOSIT, quote: 'The deposit is £600 and is held by the agent.' };
   assert.deepEqual(L.earlier(before.entries[0], now.text), { line: { ...DEPOSIT, label: 'answered before by the deeper reader' }, who: 'the deeper reader', is: 'gone' }); assert.equal(L.earlier(before.entries[0], () => undefined).is, 'gone');
-  const r = await go(hands({ pick: at600 }), { book: before, files: now }); assert.equal(r.by, 'person'); assert.equal(r.why, 'it was answered before with words these files no longer hold, so a person decides'); assert.deepEqual(r.line, at600);
+  const r = await go(said600(at600), { book: before, files: now }); assert.equal(r.by, 'person'); assert.equal(r.why, 'it was answered before with words these files no longer hold, so a person decides'); assert.deepEqual(r.line, at600);
   assert.ok(r.near.length > 0 && !r.near.some((x) => x.label === 'answered before by the deeper reader'));
-  const moved = await go(hands({ pick: { ...DEPOSIT, where: 'Lease.pdf, page 2' } }), { book: before, files: files({ text: (w) => (w === 'Lease.pdf, page 2' ? PAGES['Lease.pdf, page 1'] : '') }) }); assert.equal(moved.by, 'small', 'the same words on another page are the same answer');
+  const moved = await go(said600({ ...DEPOSIT, where: 'Lease.pdf, page 2' }), { book: before, files: files({ text: (w) => (w === 'Lease.pdf, page 2' ? PAGES['Lease.pdf, page 1'] : '') }) }); assert.equal(moved.by, 'deep', 'the same words on another page are the same answer');
 });
 
 test('when a person said the files do not answer it, no reader overrules them, whatever line it finds', async () => {
   const before = kept(EMPTY, 'Who pays the rent?', 'none', RENT, { files: files({ set: OTHER }) }), was = L.earlier(before.entries[0], files().text); assert.deepEqual([was.is, was.who], ['none', 'Dana Price']);
-  for (const pick of [RENT, DEPOSIT]) { const r = await go(hands({ pick }), { book: before }); assert.equal(r.by, 'person'); assert.equal(r.why, 'Dana Price said the files do not answer it, so a person decides'); assert.deepEqual(r.line, pick); assert.ok(!r.near.some((x) => /^answered before/.test(x.label))); }
+  for (const line of [RENT, DEPOSIT]) { const r = await go(said600(line), { book: before }); assert.equal(r.by, 'person'); assert.equal(r.why, 'Dana Price said the files do not answer it, so a person decides'); assert.deepEqual(r.line, line); assert.ok(!r.near.some((x) => /^answered before/.test(x.label))); }
   const again = await go(hands(), { book: kept(EMPTY, 'Who pays the rent?', 'none', RENT), again: true }); assert.equal(again.by, 'person'); assert.equal(again.path.at(-1).did, 'Dana Price said the files do not answer it, so a person decides');
   assert.equal(L.against(null, RENT), ''); assert.equal(L.earlier(null, files().text), null); assert.equal(L.earlier({ claim: { p: 'was proved' } }, files().text), null);
 });
 
 test('an earlier answer that still reads the same is the first thing a person is shown, once', async () => {
   const before = kept(EMPTY, 'Who pays the rent?', 'person', NOTICE, { files: files({ set: OTHER }) }), mine = { ...NOTICE, label: 'answered before by Dana Price' };
-  const nothing = await go(hands({ agree: false }), { book: before }); assert.equal(nothing.kind, 'ask'); assert.deepEqual(nothing.near[0], mine); assert.equal(nothing.near.filter((x) => x.quote === NOTICE.quote).length, 1); assert.equal(nothing.near.length, 3);
+  const nothing = await go(hands({}, {}), { book: before }); assert.equal(nothing.kind, 'ask'); assert.deepEqual(nothing.near, [mine, RENT, DEPOSIT]);
   const shut = await go(hands({ open: false }), { book: before }); assert.equal(shut.why, 'the readers are not open'); assert.deepEqual(shut.near[0], mine);
   const stopped = await go({ calls: [], look: async () => { throw new Error('out of memory'); } }, { book: before }); assert.deepEqual(stopped.near, [mine]);
 });
@@ -242,7 +281,7 @@ test('an earlier answer that still reads the same is the first thing a person is
 test('asked again, the files are read though the record holds an answer, and the two are held side by side', async () => {
   const book = kept(EMPTY, 'Who pays the rent?', 'person', DEPOSIT), r = await go(hands(), { book, again: true });
   assert.equal(r.path[0].did, 'answered before, and asked again'); assert.equal(r.by, 'person'); assert.deepEqual(r.line, RENT); assert.deepEqual(r.near[0], { ...DEPOSIT, label: 'answered before by Dana Price' });
-  const same = await go(hands(), { book: kept(EMPTY, 'Who pays the rent?', 'small', RENT), again: true }); assert.equal(same.by, 'small'); assert.equal(same.calls.length, 1);
+  const same = await go(hands(), { book: kept(EMPTY, 'Who pays the rent?', 'small', RENT), again: true }); assert.equal(same.by, 'deep'); assert.equal(same.calls.length, 3);
   assert.equal((await go(hands(), { again: true })).path[0].did, 'not asked before');
 });
 
@@ -254,15 +293,9 @@ test('a reader that stops hands the question to a person, and nothing throws', a
   assert.equal((await climb()).by, 'person'); assert.equal((await climb({ question: 'Who?' })).why, 'there is nothing open to read');
 });
 
-test('the same question, pages and readers take the same path every time, and the running baseline moves on', async () => {
-  const a = await go(hands({ h: 0.95 }, { 2: yes(2000000) })), b = await go(hands({ h: 0.95 }, { 2: yes(2000000) }));
-  assert.deepEqual(a, b);
-  assert.equal(a.base.n, 11); assert.ok(Math.abs(a.base.mean - (0.823 + (0.95 - 0.823) / 11)) < 1e-12);
-  const next = await go(hands({ h: 0.2 }), { base: a.base }); assert.equal(next.base.n, 12);
-  const hit = await go(hands(), { book: kept(EMPTY, 'Who pays the rent?', 'deep', RENT), base: a.base }); assert.deepEqual(hit.base, a.base);       // the record answered: no reader looked, nothing to learn
-  const stream = { ...RULE, use: 'stream' }, low = await go(hands({ h: 0.6 }), { rule: stream, base: { n: 40, mean: 0.5, v: 0 } });
-  assert.equal(low.by, 'person'); assert.equal((await go(hands({ h: 0.5 }), { rule: stream, base: { n: 40, mean: 0.5, v: 0 } })).by, 'small');
-  assert.equal((await go(hands({ h: 0.9 }), { rule: { ...RULE, stream: { ...RULE.stream, window: 5 } }, base: { n: 40, mean: 0.5, v: 0 } })).base.n, 5);
+test('the same question, pages and readers take the same path every time', async () => {
+  const a = await go(hands({}, { 2: yes(2000000) })), b = await go(hands({}, { 2: yes(2000000) })); assert.deepEqual(a, b);
+  assert.deepEqual(Object.keys(await climb({ question: 'Who?' })), ['question', 'by', 'kind', 'line', 'near', 'why', 'entry', 'reads', 'path']);
 });
 
 test('the answers leave as a table, and a cell is never run as a formula', () => {
@@ -271,4 +304,4 @@ test('the answers leave as a table, and a cell is never run as a formula', () =>
   assert.equal(sheet(null), 'Question,Answer,File and page,Answered by\r\n');
 });
 
-test('the default export is the whole of it', () => { assert.deepEqual(Object.keys(L), ['RULE', 'keyOf', 'said', 'recall', 'onRecord', 'asLine', 'lineOf', 'keep', 'waiting', 'settles', 'same', 'earlier', 'against', 'climb', 'sheet']); assert.equal(line(3).id, 3); });
+test('the default export is the whole of it', () => { assert.deepEqual(Object.keys(L), ['RULE', 'keyOf', 'said', 'recall', 'onRecord', 'asLine', 'lineOf', 'keep', 'waiting', 'likeliest', 'standing', 'same', 'earlier', 'against', 'climb', 'sheet']); });

@@ -1,7 +1,7 @@
 // Reading: pages cut into the lines a person would point at, in the page's own words, and the small reader's look at them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import D, { LINE, FORM, NEAR, SHARP, KEPT, cut, partsOf, rowsOf, openFiles, nearestByWords, look, show, pointAt } from './reading.mjs';
+import D, { LINE, FORM, NEAR, SHARP, KEPT, cut, partsOf, rowsOf, openFiles, nearestByWords, look, show, pointAt, REACH, BY } from './reading.mjs';
 
 const page = (text, where = 'files/Access policy.pdf, page 1') => [{ where, text }];
 const brief = (pages) => cut(pages).map((u) => `${u.label} [${u.heading ?? ''}] ${u.text}`);
@@ -133,8 +133,8 @@ test('junk gives no lines and never throws', () => {
   for (const x of [null, undefined, 7, 'x', {}, [null, 7, {}, { where: '' }, { where: ' ', text: 'x y' }, { where: 'a' }, { where: 'a', text: 7 }]]) assert.deepEqual(cut(x), []);
   assert.deepEqual(cut(page('a\r\n\r\nbc')).map((u) => u.text), ['bc']);
   const f = openFiles(null); assert.deepEqual(f.units, []);
-  const L = look(f, 'Who?'); assert.equal(L.pick, null); assert.equal(L.agree, false); assert.deepEqual(L.order, []); assert.deepEqual(L.near, []); assert.ok(Number.isNaN(L.h));
-  assert.equal(look(f, null).pick, null); assert.equal(pointAt(f, 0, { from: 0, to: 0 }, 'q'), null);
+  assert.deepEqual(look(f, 'Who?'), { asks: null, lines: 0, read: [], order: [], near: [] }); assert.equal(look(f, 'How long is it?').asks, 'a length of time'); assert.deepEqual(look(f, 'Who?', { q: { rows: [[1]], kept: [[1]], spans: [] }, meaning: new Map() }), { asks: null, lines: 0, read: [], order: [], near: [] });
+  assert.deepEqual(look(f, null).near, []); assert.equal(pointAt(f, 0, { from: 0, to: 0 }, 'q'), null);
 });
 
 const LEASE = [{ where: 'Lease agreement.txt, page 1', text: '1. Rent\n1.1 The Tenant shall pay the rent of £900 on the first day of each month.\n1.2 The Landlord shall insure the building against fire and flood at its own cost.\n2. Ending\n2.1 Either party may end this lease by two months written notice to the other party.\n2.2 The Tenant shall leave the garden tidy and the windows clean on the last day.' }, { where: 'staff.csv, page 1', text: 'Name,Role\nAl Green,Caretaker\nBo Marsh,Gardener\nCy North,Nurse\nDi Webb,Driver\nEd Fox,Porter' }];
@@ -142,28 +142,69 @@ const F = openFiles(LEASE), id = (w) => F.units.findIndex((u) => u.text.includes
 // a stand-in for the model: a question and a line are a direction each, so what is near is chosen here
 const seen = (at, near = 0) => ({ q: { rows: [[1, 0]], kept: [[1, 0]], spans: [] }, meaning: new Map(F.units.map((u) => [u.id, new Map([[0, [u.id === at ? [1, 0] : [near, 1]]]])])) });
 
-test('by words alone: the line that shares the question’s words, never sure of it', () => {
-  assert.equal(F.units[nearestByWords(F, 'Who insures the building?', 3)[0]].text, 'The Landlord shall insure the building against fire and flood at its own cost.'); assert.equal(nearestByWords(F, 'the tenant shall', 1).length, 1);
-  const L = look(F, 'Who shall insure the building?');
-  assert.equal(L.pick.id, id('insure')); assert.equal(L.pick.where, 'Lease agreement.txt, page 1'); assert.equal(L.pick.label, 'clause 1.2'); assert.equal(L.pick.heading, 'Rent'); assert.equal(L.agree, false); assert.ok(Number.isNaN(L.h)); assert.equal(L.order[0], id('insure')); assert.equal(new Set(L.order).size, L.order.length);
-  assert.equal(look(F, 'Who feeds the penguins?').pick, null); assert.deepEqual(look(F, 'Who feeds the penguins?').near, []);
+const ids = (list) => list.map((x) => x.id), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+test('with the readers closed: nothing is to be read, and the nearest lines are shown', () => {
+  assert.equal(F.units[nearestByWords(F, 'Who insures the building?', 3)[0]].text, 'The Landlord shall insure the building against fire and flood at its own cost.'); assert.equal(nearestByWords(F, 'the tenant shall', 1).length, 1); assert.deepEqual(nearestByWords(F, null, 5), []);
+  const L = look(F, 'Who shall insure the building?'); assert.deepEqual([L.asks, L.lines, L.read, L.order], [null, 10, [], []]);
+  assert.deepEqual(L.near[0], { id: id('insure'), quote: 'The Landlord shall insure the building against fire and flood at its own cost.', where: 'Lease agreement.txt, page 1', label: 'clause 1.2', heading: 'Rent', text: F.units[id('insure')].text }); assert.equal(L.near.length, 3);
+  assert.deepEqual(look(F, 'Who feeds the penguins?').near, []);
 });
 
-test('words, meaning and the rule on one line: they agree, and how torn it is is measured', () => {
+test('a line that says it in other words is found, though it shares no word with the question', () => {
+  const G = openFiles([{ where: 'a.txt, page 1', text: 'Paint is kept in the main shed of the firm.\n\nAccess is reviewed by the IT Lead every quarter of the year.\n\nThe kettle is descaled on the last Friday of each month.' }]);
+  assert.equal(look(G, 'Who looks over the logins?').near[0].id, 1); assert.deepEqual(nearestByWords(G, 'Who looks over the logins?', 9), [1]);
+  assert.equal(look(F, 'When does the lease finish?').near[0].id, id('two months'));
+  const H = openFiles([{ where: 'a.txt, page 1', text: 'Hours\nThe desk is staffed from nine until five.\n\nFees\nNinety for each day on the site.' }]); assert.deepEqual(H.units.map((u) => u.heading), ['Hours', 'Fees']); assert.deepEqual(nearestByWords(H, 'What price?', 9), [1], 'the heading over a line counts with it');
+  const D2 = openFiles([{ where: 'a.txt, page 1', text: 'The tenant died in spring.\n\nThe firm logged a death.' }]); assert.deepEqual(nearestByWords(D2, 'death', 9), [1, 0], 'of two that say it in other words alike, the one with the very word');
+  const D3 = openFiles([{ where: 'a.txt, page 1', text: 'The firm logged a death.\n\nThe tenant died and the fee was waived.' }]); assert.deepEqual(nearestByWords(D3, 'Is there a price on a death?', 9), [1, 0], 'and a line that says all of it in other words comes before one that has a single word of it');
+});
+
+test('a line that cannot be the answer is shown after those that can, and one that only repeats the question last', () => {
+  const G = openFiles([{ where: 'a.txt, page 1', text: 'The notice is given in writing and the notice is signed.\n\nNotice of the works is given two days before they start on site.' }]);
+  assert.deepEqual(ids(look(G, 'How is notice given?').near), [0, 1]); assert.deepEqual(ids(look(G, 'How long is the notice given?').near), [1, 0]);
+  const H = openFiles([{ where: 't.csv, page 1', text: 'Name,Role\nAl Green,Caretaker\nBo Marsh,Gardener\nCy North,Nurse' }]); assert.deepEqual(ids(look(H, 'What is the name and role of Al Green?').near).at(0), 1); assert.equal(nearestByWords(H, 'name role', 9).at(-1), 0);
+  assert.deepEqual(BY, { other: 0.7, chosen: 0.3, unfit: 0.4, echo: 0.1 });
+});
+
+test('with the readers open: how far words, meaning and its own choice agree on each line', () => {
   const at = id('insure'), L = look(F, 'Who shall insure the building?', seen(at));
-  assert.equal(L.agree, true); assert.equal(L.pick.id, at); assert.ok(L.h < 0.01); assert.equal(L.order[0], at); assert.equal(L.near.length, 3); assert.equal(L.near[0].quote, F.units[at].text);
-  const torn = look(F, 'Who shall insure the building?', seen(at, 1)); assert.equal(torn.h > 0.99, true);
-  const n = Math.min(NEAR, F.units.length), w = [1, ...Array(n - 1).fill(Math.exp(-0.05 * SHARP))], all = w.reduce((a, b) => a + b, 0), want = -w.reduce((a, x) => a + (x / all) * Math.log(x / all), 0) / Math.log(n);
-  assert.ok(Math.abs(look(F, 'Who shall insure the building?', seen(at, 0.95)).h - want) < 1e-9); assert.deepEqual([NEAR, SHARP], [8, 40]);
-  const other = look(F, 'Who shall insure the building?', seen(id('garden')));
-  assert.equal(other.agree, false); assert.equal(other.pick.id, at); assert.deepEqual(other.order.slice(0, 2), [at, id('garden')]); assert.equal(other.order.length, NEAR);
-  const lost = look(F, 'Who feeds the penguins?', seen(id('garden'))); assert.equal(lost.pick, null); assert.equal(lost.agree, false); assert.equal(lost.order[0], id('garden')); assert.equal(lost.near[0].quote, F.units[id('garden')].text);
+  assert.deepEqual(ids(L.read), [1, 0, 2, 3, 4, 5, 6, 7]); assert.deepEqual(L.order, ids(L.read)); assert.ok(L.read[0].agree > 0.999999); assert.ok(L.read[4].agree < 1e-9); assert.deepEqual(L.near, L.read.slice(0, 3).map((x) => x.line)); assert.equal(L.near[0].quote, F.units[at].text); assert.deepEqual([L.asks, L.lines], [null, 10]);
+  const share = 1 / (1 + 7 * Math.exp(-0.05 * SHARP)), close = look(F, 'Who shall insure the building?', seen(at, 0.95)); near(close.read[0].agree, (2 + share) / 3); near(close.read[7].agree, (share * Math.exp(-0.05 * SHARP)) / 3); assert.deepEqual([NEAR, SHARP, REACH], [8, 40, 40]);
+  const other = look(F, 'Who shall insure the building?', seen(id('garden'))); assert.deepEqual(other.order.slice(0, 3), [at, id('garden'), 0]); near(other.read[0].agree, 2 / 3); near(other.read[1].agree, 1 / 3);
+  const lost = look(F, 'Who feeds the penguins?', seen(id('garden'))); assert.deepEqual(lost.order.slice(0, 2), [id('garden'), 0]); near(lost.read[0].agree, 1 / 3); assert.equal(lost.near[0].quote, F.units[id('garden')].text);
+});
+
+test('only lines that hold what was asked for are passed on to be read, and the order of the others is kept beside them', () => {
+  const L = look(F, 'How long is the notice to end the lease?', seen(id('garden')));
+  assert.equal(L.asks, 'a length of time'); assert.deepEqual(ids(L.read), [2, 3, 0]); assert.deepEqual(L.order, [2, 3, 0, 1, 4, 5, 6, 7]); assert.deepEqual(ids(L.near), [2, 3, 0]);
+  const few = look(F, 'How much is the rent?', seen(id('Gardener'))); assert.deepEqual([ids(few.read), ids(few.near)], [[0, 2], [0, 2, 6]], 'when fewer than three could be the answer, the nearest of the others are shown after them');
+  const G = openFiles([{ where: 'a.txt, page 1', text: 'Notice is given in writing.\n\nThe form is signed by hand and sent by post.\n\nThe hall is swept by the porter.\n\nThe gate is locked by the guard.' }]), none = look(G, 'How long is the notice?', { q: { rows: [[1, 0]], kept: [[1, 0]], spans: [] }, meaning: new Map(G.units.map((u) => [u.id, new Map([[0, [[1 - u.id / 10, 0]]]])])) });
+  assert.deepEqual(none.read, []); assert.deepEqual(none.order, ids(G.units)); assert.deepEqual(ids(none.near), [0, 1, 2], 'with nothing to read, the nearest are shown all the same');
+});
+
+test('a line is looked for down to the fortieth by meaning, and eight at most are passed on', () => {
+  const words = Array.from({ length: 60 }, (_, i) => String.fromCharCode(97 + (i % 26)).repeat(4) + String.fromCharCode(97 + Math.floor(i / 26))), make = (paid) => openFiles([{ where: 'a.txt, page 1', text: words.map((w, i) => `The ${w} is ${paid.includes(i) ? '£5 a go' : 'in its own place'} here.`).join('\n\n') }]);
+  const down = (f) => ({ q: { rows: [[1, 0]], kept: [[1, 0]], spans: [] }, meaning: new Map(f.units.map((u) => [u.id, new Map([[0, [[1 - u.id / 100, 0]]]])])) }), ask = (paid) => { const f = make(paid); assert.equal(f.units.length, 60); return ids(look(f, 'How much is the penguin?', down(f)).read); };
+  assert.deepEqual(ask([39]), [39]); assert.deepEqual(ask([40]), []); assert.deepEqual(ask([3, 5, 7, 9, 11, 13, 15, 17, 19]), [3, 5, 7, 9, 11, 13, 15, 17]);
+});
+
+test('the sentence shown is the nearest one, or the first that holds what was asked for when that one does not', () => {
+  const FIRST = 'The notice to end the agreement must be signed by hand, by the party who gives it or by somebody with the power to sign for that party, and sent to the other party at the address in this agreement.';
+  const G = openFiles([{ where: 'a.txt, page 1', text: `${FIRST} The kettle is cleaned by the porter. Three months is the shortest for a shop. Two months is the shortest for a home.` }]), say = (q) => look(G, q).near[0].quote;
+  assert.equal(say('Who signs the notice to end the agreement by hand?'), FIRST); assert.equal(say('How long is the notice to end the agreement by hand?'), 'Three months is the shortest for a shop.');
+  assert.equal(say('What is the notice number to end the agreement signed by hand?'), FIRST, 'none holds it: the nearest');
 });
 
 test('a row is quoted whole and as it stands, whoever points at it', () => {
   const at = id('Gardener'), L = look(F, 'What is the role of Bo Marsh?', seen(at));
-  assert.equal(L.pick.quote, 'Bo Marsh,Gardener'); assert.equal(L.near[0].quote, 'Bo Marsh,Gardener'); assert.equal(L.pick.text, 'Name: Bo Marsh; Role: Gardener');
+  assert.equal(L.read[0].line.quote, 'Bo Marsh,Gardener'); assert.equal(L.near[0].quote, 'Bo Marsh,Gardener'); assert.equal(L.near[0].text, 'Name: Bo Marsh; Role: Gardener');
   assert.deepEqual(pointAt(F, at, { from: 0, to: 0 }, 'Who is the gardener?'), { id: at, quote: 'Bo Marsh,Gardener', where: 'staff.csv, page 1', label: 'row 2', heading: null, text: 'Name: Bo Marsh; Role: Gardener' });
+});
+
+test('a long line from the record is cut in parts to be read, and is one line in every list', () => {
+  const long = Array.from({ length: 30 }, (_, i) => `Clause ${i + 1} covers paint and nothing else.`).join(' '), G = openFiles([{ where: 'l.pdf, page 1', kept: [['', long]] }, { where: 'm.pdf, page 1', kept: [['', long]] }, { where: 'q.pdf, page 1', text: 'Paint is kept in the shed.' }]), n = G.units.length; assert.ok(n > 4);
+  const L = look(G, 'Which clause covers paint?', { q: { rows: [[1, 0]], kept: [[1, 0]], spans: [] }, meaning: new Map(G.units.map((u) => [u.id, new Map([[0, [[1 - u.id / 100, 0]]]])])) }); assert.equal(L.read.length, 3); assert.equal(L.order.length, 3); assert.deepEqual(L.near.map((l) => l.where).sort(), ['l.pdf, page 1', 'm.pdf, page 1', 'q.pdf, page 1']);
+  const twice = openFiles([{ where: 'a.pdf, page 1', text: 'Paint is kept in the shed.' }, { where: 'b.pdf, page 1', text: 'Paint is kept in the shed.' }, { where: 'c.pdf, page 1', text: 'The paint shop is shut at night.' }]); assert.deepEqual(ids(look(twice, 'Where is paint kept?').near), [0, 2], 'the same words in two files are shown once');
 });
 
 test('the deeper reader’s sentence is quoted, unless it is about the other party', () => {
@@ -171,5 +212,5 @@ test('the deeper reader’s sentence is quoted, unless it is about the other par
   assert.equal(pointAt(F, at, r, 'What must the tenant pay?').quote, 'The Tenant shall pay the rent of £900 on the first day of each month.');
   assert.equal(pointAt(F, at, r, 'What must the landlord pay?'), null); assert.equal(pointAt(F, 999, r, 'q'), null); assert.equal(pointAt(F, at, null, 'q'), null); assert.equal(pointAt(F, at, 'x', 'q'), null);
   assert.deepEqual(show(F, at, 'x'), { id: at, quote: 'x', where: 'Lease agreement.txt, page 1', label: 'clause 1.1', heading: 'Rent', text: F.units[at].text });
-  assert.deepEqual(Object.keys(D), ['LINE', 'FORM', 'NEAR', 'SHARP', 'KEPT', 'cut', 'partsOf', 'rowsOf', 'openFiles', 'nearestByWords', 'look', 'show', 'pointAt']);
+  assert.deepEqual(Object.keys(D), ['LINE', 'FORM', 'NEAR', 'SHARP', 'REACH', 'BY', 'KEPT', 'cut', 'partsOf', 'rowsOf', 'openFiles', 'nearestByWords', 'look', 'show', 'pointAt']);
 });

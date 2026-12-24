@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>the sealed test's readings, for tools/coordinator-proof.mjs</title>
+<script type="importmap">{"imports":{"node:crypto":"../../page/nodecrypto.mjs"}}</script>
+<p id="p">waiting to be told which files</p>
+<script type="module">
+import { readPack } from './reread.mjs';
+import { asked } from './score.mjs';
+const at = (f) => fetch(f).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${f}: ${r.status}`))));
+window.go = async (folder, name, base) => {
+  try {
+    const pages = await at(`${folder}/${name}.pages.json`), q = await at(`${folder}/${name}.questions.json`);
+    window.out = await readPack({ pages, questions: asked(q) }, { base, start: () => new Worker(new URL('../readers.js', import.meta.url), { type: 'module' }), onStep: (k, of, doing) => { document.getElementById('p').textContent = `${name}: ${k} of ${of}: ${doing}`; } });
+  } catch (e) { window.failed = String(e && e.message || e); }
+};
+window.ready = true;
+</script>

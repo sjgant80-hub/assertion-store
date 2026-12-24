@@ -12,10 +12,10 @@ const does = {
     if (q.startsWith('First')) tell({ read: 2, of: 4 });
     if (/^(Held|First)/.test(q)) await hold();
     if (open) tell({ read: lines.length, of: lines.length });
-    const hit = holds(q), rest = lines.filter((l) => !hit.includes(l)), order = (q.startsWith('Torn') ? [...rest.slice(0, 1), ...hit, ...rest.slice(1)] : [...hit, ...rest]).map((l) => l.id);
-    return { open, pick: hit.length ? show(hit[0]) : null, agree: open && hit.length > 0 && /^(plain|held|first)/i.test(q), h: 0.2, order, near: [...hit, ...rest].slice(0, 3).map(show) };
+    const hit = holds(q), rest = lines.filter((l) => !hit.includes(l)), order = q.startsWith('Late') ? [...rest.slice(0, 1), ...hit, ...rest.slice(1)] : [...hit, ...rest];
+    return { open, asks: null, lines: lines.length, read: open && !q.startsWith('Blank') ? order.map((l) => ({ id: l.id, agree: hit[0] === l && /^(plain|held|first)/i.test(q) ? 1 : 0, line: show(l) })) : [], order: order.map((l) => l.id), near: [...hit, ...rest].slice(0, 3).map(show) };
   },
   go() { if (held.length) held.shift()(); else due++; },
-  read({ question: q, id }) { const yes = holds(q).some((l) => l.id === id) && !q.startsWith('None'); return { verdict: yes ? 'ANSWER' : 'REFUSE', score: q.startsWith('Weak') ? 5e5 : 2e6, line: show(lines[id]) }; },
+  read({ question: q, id }) { const yes = holds(q).some((l) => l.id === id) && !q.startsWith('None'); return { verdict: yes ? 'ANSWER' : 'REFUSE', score: yes ? (q.startsWith('Weak') ? 5e5 : 2e6) : -1e6, line: show(lines[id]) }; },
 };
 self.onmessage = async ({ data: { id, cmd, args } }) => { try { self.postMessage({ id, ok: true, result: await does[cmd](args, (progress) => self.postMessage({ id, progress })) }); } catch (e) { self.postMessage({ id, ok: false, error: e.message }); } };
