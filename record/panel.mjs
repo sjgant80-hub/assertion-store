@@ -144,7 +144,8 @@ export function mountRecord({ el, product, lines, pages, owner, empty }) {
 
   const load = run(async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    const got = R.importBook(await f.text());
+    let words; try { words = await f.text(); } catch { say(`Not loaded: ${f.name} could not be opened. Close it in other programs, or finish the download, then load it again.`, true); return; }
+    const got = R.importBook(words);
     if (!got.ok) { say(`Not loaded: ${got.why}.`, true); return; }
     shelf.keep().then(holds);
     let r = null;
