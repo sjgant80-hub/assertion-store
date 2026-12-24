@@ -1660,7 +1660,7 @@ return { CLS, A, SHADOW, LIT, numberOf, judge, place, pairInputs, spanOf, readCl
 const MODELS = {"v":"coordinator-models/1","cache":"privilege-models-r4","vocab":{"url":"colbert/vocab.txt","bytes":231508,"sha256":"07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"},"runtime":[{"url":"colbert/ort/ort.wasm.min.mjs","bytes":48259,"sha256":"6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"},{"url":"colbert/ort/ort-wasm-simd-threaded.mjs","bytes":20856,"sha256":"30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"},{"url":"colbert/ort/ort-wasm-simd-threaded.wasm","bytes":11210254,"sha256":"71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"}],"finder":{"url":"colbert/model_int8.onnx","bytes":33948650,"sha256":"de45baeaa7a48cda647fcf71582e2a0920dca303654034570aa6144d84526283"},"reader":{"url":"reader/reader_int8.onnx","bytes":177881830,"sha256":"e7fd9b5d653cb9edcdd53d5c2fdd5884002340d0d75ac86a94afd6755e834f1c","parts":[{"url":"reader/reader_int8.1.bin","bytes":37920879,"sha256":"c5d05ab81be0ee75d0755c4e085ec51f126d60a5415aa227d8cc8959872dafde"},{"url":"reader/reader_int8.2.bin","bytes":37216872,"sha256":"eba1862dc1d7aa1dde628cbf1acde19eff2e9fc5997e8c754b702891c481a8b1"},{"url":"reader/reader_int8.3.bin","bytes":37171109,"sha256":"4222b46f44c8325c2b09b26769731ce1f6a8fbb175ddd895afc58b14305274ec"},{"url":"reader/reader_int8.4.bin","bytes":19031641,"sha256":"d4c555da611c5715a5516f8c5d9947f62b85de9f782e8ee23217683128cef5a1"}],"pin":{"readout":[-1000,1000,0,0,0,0,0,0,0,0,1000,1000,0,0,0,0],"line":244000}}};
 // worker.mjs — the two readers at work, in a worker of their own. tools/build-readers.mjs puts it into one file (readers.js) with the kernels it stands on, and a product starts that file.
 // It holds the pages it was last given, cut into lines. It fetches nothing until it is told to open the readers; then it takes their files from one address, checks the SHA-256 of every one against the list it was
-// built with (models.json), and keeps them in this browser. The pages and the questions come in by message and lines go back by message: they are never in an address or in the body of a request.
+// built with (models.json), and keeps them in this browser. It tells the page of every request before it makes it ({ request }), so a page that counts its calls can count these. The pages and the questions come in by message and lines go back by message: they are never in an address or in the body of a request.
 //   files { pages }          → { lines }                            the pages to read, until others are given
 //   open { base }            → { open, cores }                     the readers, from base (an address on this site); progress { got, of } on the way
 //   look { question }        → the small reader's look (reading.mjs), with open: whether its model took part; progress { read, of } while it reads the pages for the first time
@@ -1689,6 +1689,7 @@ async function bytesOf(resp, onPart) {
 async function file(m, onPart) {
   const url = base + m.url, c = await store();
   for (const kept of [true, false]) {
+    if (!kept) post({ request: url });
     const r = kept ? c && await c.match(url) : await fetch(url);
     if (!r) continue;
     if (!r.ok) throw new Error(`the readers are not at this address (${r.status})`);
@@ -1728,7 +1729,7 @@ async function begin({ both }, onPart = () => {}) {
 // helpers: the same file again, with the small reader only. Pages are read a sentence at a time, so four readers take a quarter of the time; where the browser starts none, this one does it all
 function helper() {
   const w = new Worker(self.location.href, { type: 'module' }), wait = new Map(); let n = 0;
-  w.onmessage = (e) => { const p = wait.get(e.data.id); if (!p || e.data.progress) return; wait.delete(e.data.id); if (e.data.ok) p.y(e.data.result); else p.n(new Error(e.data.error)); };
+  w.onmessage = (e) => { if (e.data.request) { post(e.data); return; } const p = wait.get(e.data.id); if (!p || e.data.progress) return; wait.delete(e.data.id); if (e.data.ok) p.y(e.data.result); else p.n(new Error(e.data.error)); };
   w.onerror = () => { for (const p of wait.values()) p.n(new Error('a helper stopped')); wait.clear(); };
   return { ask: (cmd, args) => new Promise((y, no) => { wait.set(++n, { y, n: no }); w.postMessage({ id: n, cmd, args }); }), end: () => w.terminate() };
 }

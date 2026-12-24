@@ -54,6 +54,11 @@ test('pages are copied as words: a page that makes its text only when asked is a
   assert.deepEqual(s.made[0].sent[0].args.pages, [{ where: 'a', text: 'One.' }]); assert.equal(read, 1);
 });
 
+test('the page is told of every request the readers make', async () => {
+  const s = stand({ open: (m, w) => { for (const f of ['a', 'b']) w.onmessage({ data: { request: `https://site.example/${f}` } }); w.onmessage({ data: { id: m.id, ok: true } }); } }), told = [];
+  await desk({ start: s.start, request: (u) => told.push(u) }).open(); assert.deepEqual(told, ['https://site.example/a', 'https://site.example/b']); await desk({ start: s.start }).open();
+});
+
 test('the readers open from an address on this site, and say how far they are', async () => {
   const s = stand({ open: (m, w) => { for (const got of [1, 2]) w.onmessage({ data: { id: m.id, progress: { got, of: 2 } } }); w.onmessage({ data: { id: m.id, ok: true, result: { open: true } } }); } }), d = desk({ start: s.start }), seen = [];
   assert.equal(d.isOpen(), false);

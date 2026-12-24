@@ -2,7 +2,7 @@
 // saving in here: box.mjs puts these on the page and wires the buttons. Every word of a file, a question or a name is escaped, so nothing a file says is ever read as the page's own code.
 //   x    { question, files, r, todo, kept }     one question and what became of it. r: what climb() gave     kept: what was said when it went on the record     todo: what to say when no files are open
 import R from '../record/record.mjs';
-import L, { RULE } from './ladder.mjs';
+import L from './ladder.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const count = (k, one, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;
@@ -96,7 +96,7 @@ export const how = (m) => `<details class="ask-how"><summary>How a question is a
 <p>Four steps, the cheapest first. Each one settles the question or hands it up.</p>
 <p><b>1. The record.</b> If the question was settled before, from these same files, the kept answer comes back once its line has been read on the page again. Nothing else runs. Lines other tools proved for the same client are read with your files.</p>
 <p><b>2. Small reader.</b> A small model weighs every line by words and by meaning. It answers only when both point at one line and no other line is close.</p>
-<p><b>3. Deeper reader.</b> A larger model reads the likeliest lines one at a time, at most ${['', 'one', 'two', 'three', 'four', 'five', 'six'][RULE.depth]}, and stops at the first clear yes.</p>
+<p><b>3. Deeper reader.</b> A larger model reads the likeliest lines one at a time, at most ${['', 'one', 'two', 'three', 'four', 'five', 'six'][L.RULE.depth]}, and stops at the first clear yes.</p>
 <p><b>4. A person.</b> Anything still unclear comes to you with the nearest lines. Choose one, paste the right words, say the files do not answer it, or leave it on the list.</p>
 <p>An answer is always a line of a page, never written by a model. Both readers run in this browser: their files come once from this site, and your files and questions are never sent.</p>${m ? `
 <p>${m}</p>` : ''}</details>`;

@@ -1,7 +1,7 @@
 // box.mjs — the question box on the page. Ask the open files, one question or a whole questionnaire; see which step settled each one; keep an answer, or settle it yourself. The rules are ladder.mjs's, the reading is
 // readers.js's, the words are cards.mjs's, and what is kept goes into the record the panel has open. record/panel.mjs mounts it; a product with a question box and readers of its own uses the cards alone.
 //   mountAsk({ el, product, readers, pages, todo, record })   → { show({ files, book }), clear() }
-//        readers   { start, base } for desk.mjs     pages()   the open pages, or a promise of them     todo()   what to say when there are none
+//        readers   { start, base, request } for desk.mjs     pages()   the open pages, or a promise of them     todo()   what to say when there are none
 //   cards({ out, me, product, record, setNow, say, again })    → { list, put(x, at), clear(), keepAll() }     the answers, and every button on them
 //        x         { question, files, r, todo }     r: what climb() gave     me: the field that holds the person's name     setNow(): the mark of the pages open now
 //        record    { key(), owner(), get(), change(f), keep(), needName(), changed() }     the panel's: whose record is open, and how it is read and written

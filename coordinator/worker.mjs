@@ -1,6 +1,6 @@
 // worker.mjs — the two readers at work, in a worker of their own. tools/build-readers.mjs puts it into one file (readers.js) with the kernels it stands on, and a product starts that file.
 // It holds the pages it was last given, cut into lines. It fetches nothing until it is told to open the readers; then it takes their files from one address, checks the SHA-256 of every one against the list it was
-// built with (models.json), and keeps them in this browser. The pages and the questions come in by message and lines go back by message: they are never in an address or in the body of a request.
+// built with (models.json), and keeps them in this browser. It tells the page of every request before it makes it ({ request }), so a page that counts its calls can count these. The pages and the questions come in by message and lines go back by message: they are never in an address or in the body of a request.
 //   files { pages }          → { lines }                            the pages to read, until others are given
 //   open { base }            → { open, cores }                     the readers, from base (an address on this site); progress { got, of } on the way
 //   look { question }        → the small reader's look (reading.mjs), with open: whether its model took part; progress { read, of } while it reads the pages for the first time
@@ -29,6 +29,7 @@ async function bytesOf(resp, onPart) {
 async function file(m, onPart) {
   const url = base + m.url, c = await store();
   for (const kept of [true, false]) {
+    if (!kept) post({ request: url });
     const r = kept ? c && await c.match(url) : await fetch(url);
     if (!r) continue;
     if (!r.ok) throw new Error(`the readers are not at this address (${r.status})`);
@@ -68,7 +69,7 @@ async function begin({ both }, onPart = () => {}) {
 // helpers: the same file again, with the small reader only. Pages are read a sentence at a time, so four readers take a quarter of the time; where the browser starts none, this one does it all
 function helper() {
   const w = new Worker(self.location.href, { type: 'module' }), wait = new Map(); let n = 0;
-  w.onmessage = (e) => { const p = wait.get(e.data.id); if (!p || e.data.progress) return; wait.delete(e.data.id); if (e.data.ok) p.y(e.data.result); else p.n(new Error(e.data.error)); };
+  w.onmessage = (e) => { if (e.data.request) { post(e.data); return; } const p = wait.get(e.data.id); if (!p || e.data.progress) return; wait.delete(e.data.id); if (e.data.ok) p.y(e.data.result); else p.n(new Error(e.data.error)); };
   w.onerror = () => { for (const p of wait.values()) p.n(new Error('a helper stopped')); wait.clear(); };
   return { ask: (cmd, args) => new Promise((y, no) => { wait.set(++n, { y, n: no }); w.postMessage({ id: n, cmd, args }); }), end: () => w.terminate() };
 }

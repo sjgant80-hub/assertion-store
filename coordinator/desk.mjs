@@ -1,6 +1,6 @@
 // desk.mjs — the page's end of the readers. It starts their worker (readers.js), hands it the open pages and the questions, and brings lines back. The page never waits on it and no word of a page leaves the browser:
 // the worker's only requests are for the readers' own files, from an address on this site.
-//   desk({ start, base })          start(): a Worker running readers.js     base: the address the readers' files are at
+//   desk({ start, base, request }) start(): a Worker running readers.js     base: the address the readers' files are at     request(url): told of each request the worker is about to make
 //     .files(pages, onRecord)      → null when there is nothing to read, else { pages, set, kept, list, text(where), look(question, onProgress), read(question, id) }: these pages, and the readers over them.
 //                                    onRecord: the record's lines on pages that are not open (ladder.mjs), read with them     pages, kept: how many of each
 //                                    set: twelve letters that stand for exactly these pages and these words. A question is always put to the pages it was asked of, whatever is opened meanwhile
@@ -15,14 +15,14 @@ export async function setOf(pages, digest = sha256) {
   return (await digest(marks.sort().join('\n'))).slice(0, 12);
 }
 
-export function desk({ start, base = READERS.base } = {}) {
+export function desk({ start, base = READERS.base, request = () => {} } = {}) {
   let worker = null, open = false, holds = '', queue = Promise.resolve(), n = 0; const wait = new Map();     // holds: the mark of what the worker has
   const at = () => new URL(base, globalThis.location.href).href;
   const stop = (why) => { for (const p of wait.values()) p.no(new Error(why)); wait.clear(); worker = null; open = false; holds = ''; };
   function ask(cmd, args, onProgress = () => {}) {
     if (!worker) {
       worker = start();
-      worker.onmessage = ({ data }) => { const p = wait.get(data.id); if (!p) return; if (data.progress) { p.onProgress(data.progress); return; } wait.delete(data.id); if (data.ok) p.yes(data.result); else p.no(new Error(data.error)); };
+      worker.onmessage = ({ data }) => { if (data.request) { request(data.request); return; } const p = wait.get(data.id); if (!p) return; if (data.progress) { p.onProgress(data.progress); return; } wait.delete(data.id); if (data.ok) p.yes(data.result); else p.no(new Error(data.error)); };
       worker.onerror = (e) => { if (e.preventDefault) e.preventDefault(); stop(e.message || 'they could not start here'); };
     }
     return new Promise((yes, no) => { wait.set(++n, { yes, no, onProgress }); worker.postMessage({ id: n, cmd, args }); });

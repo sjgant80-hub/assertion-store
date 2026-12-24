@@ -15,7 +15,7 @@
 //              reader's text of the same page
 //     empty()  optional: what to say when files are in hand and pages() has none to give. For a tool that reads files only
 //              when it runs, that is what to do first
-//     readers  optional: { start, base } for coordinator/desk.mjs. With it the panel asks the files questions too (coordinator/box.mjs):
+//     readers  optional: { start, base, request } for coordinator/desk.mjs. With it the panel asks the files questions too (coordinator/box.mjs):
 //              the record first, then a small reader, a deeper one, then a person
 //     record   what coordinator/box.mjs cards() needs of the record that is open, for a product with a question box of its own
 // Nothing is saved until Save is pressed, and nothing leaves the browser.
