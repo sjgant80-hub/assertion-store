@@ -81,6 +81,13 @@ test('pasted words are found on the page that holds them, whole', () => {
   assert.equal(find({ list: [{ where: 'a', text: 'party' }, { where: 'b', text: 'a part of it' }] }, 'part').where, 'b');
 });
 
+test('a row of a table is shown with its column names under it; any other line needs none', () => {
+  const row = { id: 3, quote: 'Customer portal,IT Manager,22', where: 'access.csv, page 1', label: 'row 2', heading: null, text: 'System: Customer portal; Owner: IT <b>Manager</b>; Rights: 22' }, ask = (l) => cardOf({ question: 'Who owns it?', files: {}, kept: '', r: { by: 'deep', kind: 'answer', line: l, near: [], reads: 1, why: '', path: [] } });
+  const t = ask(row); assert.ok(t.includes('<blockquote>Customer portal,IT Manager,22</blockquote><p class="ask-row">System: Customer portal; Owner: IT &lt;b&gt;Manager&lt;/b&gt;; Rights: 22</p>')); assert.ok(t.includes('access.csv, page 1 · row 2'));
+  for (const l of [{ ...row, label: 'paragraph 2' }, { ...row, text: row.quote }, { ...row, text: undefined }, { ...row, label: undefined }]) assert.ok(!ask(l).includes('ask-row'));
+  assert.ok(cardOf({ question: 'q', files: {}, kept: '', r: { by: 'person', kind: 'ask', line: null, near: [row], reads: 0, why: 'x', path: [] } }).includes('class="ask-row"'));
+});
+
 test('the fold says what the rule does, and what was measured once it has been', () => {
   assert.ok(how('').includes('at most four,')); assert.equal(RULE.depth, 4); assert.ok(!how('').includes('undefined')); assert.ok(how('It was right 9 times in 10.').includes('<p>It was right 9 times in 10.</p>'));
   assert.deepEqual(Object.keys(STEPS), ['record', 'small', 'deep', 'person']); assert.equal(KEPT, 'on the record');

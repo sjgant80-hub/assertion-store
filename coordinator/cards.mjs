@@ -46,7 +46,8 @@ export function tallyOf(list) {
 export const rowsOf = (list) => list.map(({ question, r }) => ({ question, answer: r.kind === 'answer' ? r.line.quote : r.kind === 'none' ? 'The files do not say.' : '', where: r.kind === 'answer' ? r.line.where : '', who: r.kind === 'ask' ? 'waits for a person' : answerOf(r).who }));
 
 const place = (l) => `<p>${esc(l.where)}${l.label ? ` · ${esc(l.label)}` : ''}${l.heading ? `, ${esc(l.heading)}` : ''}</p>`;
-const quote = (l) => `<blockquote>${esc(l.quote)}</blockquote>${place(l)}`;
+// a row of a table is its cells and nothing else, so its column names are put under it
+const quote = (l) => `<blockquote>${esc(l.quote)}</blockquote>${/^row \d/.test(l.label) && l.text && l.text !== l.quote ? `<p class="ask-row">${esc(l.text)}</p>` : ''}${place(l)}`;
 /** others(r) → the lines a person may choose instead: the likeliest first, and never the one already given as the answer */
 export const others = (r) => [...(r.kind === 'ask' && r.line ? [r.line] : []), ...r.near.filter((a) => !r.line || a.quote !== r.line.quote || a.where !== r.line.where)];
 
@@ -89,6 +90,7 @@ export const CSS = `
 .ask-card summary,.ask-how summary{cursor:pointer;font:600 .82rem/1.4 var(--sans);color:var(--muted);padding:.35rem 0}
 .ask-card ol{margin:.2rem 0 .4rem;padding-left:1.2rem;font:.85rem/1.5 var(--sans);color:var(--muted)}
 .ask-one{border-top:1px solid var(--line);margin-top:.7rem;padding-top:.7rem}
+.ask-card .ask-row{color:var(--ink);overflow-wrap:anywhere}
 .ask-card .rec-row{margin:.6rem 0 0}`;
 
 /** HOW: the fold under the box. It says what each step does and what was measured (measured.mjs) */

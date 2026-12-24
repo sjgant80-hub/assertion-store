@@ -877,7 +877,7 @@ const M1_reading = (() => {
 // reading.mjs — what the two readers are given, and what the small one makes of it.
 // Pages come in as a product holds them ({ where, text }) and are cut into the lines a person would point at: a clause, a paragraph, a run of fields, one row of a table. Every line keeps the page's own words,
 // so whatever is quoted from it reads back on that page. A heading is carried with the lines under it, so a reader knows what "within seven days" is about, and is never glued to the sentence below it.
-//   cut(pages)                        → the lines: [{ id, topic, file, where, label, heading, text, row }]     row: a table's row as the page has it (its text names the columns)
+//   cut(pages)                        → the lines: [{ id, topic, file, where, label, heading, text, row }]     row: what is always quoted whole: a table's row as the page has it (its text names the columns), a line from the record
 //         a page that is not open but has proved lines on the record comes as { where, kept: [[about, words]] }: those lines, each under what it was kept about
 //   openFiles(pages)                  → { units, index, vocab, aliases }
 //   nearestByWords(files, question, n) → ids, the lines that share most words with the question first
@@ -948,7 +948,7 @@ function cut(pages) {
     if (!topics.has(name)) topics.set(name, topics.size);
     let k = 0;
     const add = (t, more = {}) => { if (t.length < 2) return; k++; units.push({ id: units.length, topic: topics.get(name), file: at.file, where, label: `paragraph ${k}`, heading: at.heading, text: t, row: null, ...more }); };
-    if (Array.isArray(p.kept)) { for (const [about, words] of p.kept) partsOf(words).forEach((t) => add(t, { label: KEPT, heading: tidy(about) || null })); continue; }
+    if (Array.isArray(p.kept)) { for (const [about, words] of p.kept) partsOf(words).forEach((t) => add(t, { label: KEPT, heading: tidy(about) || null, row: tidy(words) })); continue; }
     const table = /\.(csv|tsv)$/i.exec(name);
     if (table) {
       const rows = rowsOf(text, table[1].toLowerCase() === 'tsv' ? '\t' : ','), sizes = rows.map((r) => r.cells.length), usual = Math.max(1, ...sizes.filter((s) => sizes.filter((x) => x === s).length * 2 >= sizes.length));
@@ -995,13 +995,14 @@ function openFiles(pages) {
 const byWords = (files, kept, n) => search(files.index, kept.map(stem).join(' '), n).map((h) => files.units[h.i].id);
 const nearestByWords = (files, question, n) => byWords(files, normalise(question, files.vocab).kept, n);
 
-const asItIs = (u, quote) => u.row || quote;     // a row is quoted whole, as the page has it: its text here has the column names put in
+const asItIs = (u, quote) => u.row || quote;     // a row is quoted whole, as the page has it: its text here has the column names put in. So is a line from the record, as it was proved
+const once = (units) => { const had = new Set(); return (id) => { const u = units[id], key = JSON.stringify([u.where, u.row]); if (!u.row || !had.has(key)) { had.add(key); return true; } return false; }; };     // a long line from the record is read in parts, and is one line
 function look(files, question, seen = null) {
   const { q, meaning } = seen || { q: null, meaning: null }, { units, index, vocab, aliases } = files, ask = str(question), n = normalise(ask, vocab), g = ground(units, index, n.kept, ask, n.mapped);
   const near = seen ? rank(q.kept, [...meaning].flatMap(([id, parts]) => [...parts].map(([k, vecs]) => ({ id, k, vecs })))).slice(0, NEAR) : [];
   const words = byWords(files, n.kept, NEAR), own = answerFrom({ items: units, g, kept: n.kept, mapped: n.mapped, question: ask, q, meaning, aliases }), pick = own.refused ? null : own.source.id;
   const top = near.length ? near[0].score : 0, weights = near.map((x) => Math.exp((x.score - top) * SHARP)), all = weights.reduce((a, b) => a + b, 0), h = entropy(weights.map((w) => w / all));
-  const order = [...new Set([pick, near.length ? near[0].id : null, words.length ? words[0] : null, ...near.map((x) => x.id), ...(near.length ? [] : words)])].filter((id) => id !== null);
+  const order = [...new Set([pick, near.length ? near[0].id : null, words.length ? words[0] : null, ...near.map((x) => x.id), ...(near.length ? [] : words)])].filter((id) => id !== null).filter(once(units));
   const tokens = analyse(n.kept, ask, n.mapped), said = (id) => { const u = units[id], s = pickSentence(u, { tokens, aliases, vecs: meaning && meaning.get(id), q }); return show(files, id, asItIs(u, s ? s.quote : partsOf(u.text, 200)[0])); };
   return { pick: pick === null ? null : show(files, pick, asItIs(units[pick], own.quote)), agree: pick !== null && near.length > 0 && near[0].id === pick && words[0] === pick, h, order, near: order.slice(0, 3).map(said) };
 }

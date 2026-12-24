@@ -116,9 +116,17 @@ test('every line of any page is in that page word for word, and only a heading o
 
 test('a page that is not open is read by its proved lines, each under what it was kept about', () => {
   const u = cut([{ where: 'a.pdf, page 1', text: '5. Fees\nThe fee is £90 a day and is paid monthly in arrears.' }, { where: 'b/Backup-policy.pdf, page 2', kept: [['ISO 27001 A.8.13', 'Backups are tested every quarter.'], ['', 'Scope']] }]);
-  assert.deepEqual(u.slice(1), [{ id: 1, topic: 1, file: 'Backup policy.pdf', where: 'b/Backup-policy.pdf, page 2', label: 'on the record', heading: 'ISO 27001 A.8.13', text: 'Backups are tested every quarter.', row: null }, { id: 2, topic: 1, file: 'Backup policy.pdf', where: 'b/Backup-policy.pdf, page 2', label: KEPT, heading: null, text: 'Scope', row: null }]);
+  assert.deepEqual(u.slice(1), [{ id: 1, topic: 1, file: 'Backup policy.pdf', where: 'b/Backup-policy.pdf, page 2', label: 'on the record', heading: 'ISO 27001 A.8.13', text: 'Backups are tested every quarter.', row: 'Backups are tested every quarter.' }, { id: 2, topic: 1, file: 'Backup policy.pdf', where: 'b/Backup-policy.pdf, page 2', label: KEPT, heading: null, text: 'Scope', row: 'Scope' }]);
   const long = cut([{ where: 'r.csv, page 1', kept: [['Q', `${'word '.repeat(300)}end.`]] }]); assert.ok(long.length > 1); assert.ok(long.every((x) => x.heading === 'Q' && x.text.length <= LINE));
   const f = openFiles([{ where: 'b.pdf, page 2', kept: [['ISO 27001 A.8.13', 'Backups are tested every quarter.']] }]); assert.equal(look(f, 'When are backups tested?').near[0].quote, 'Backups are tested every quarter.');
+});
+
+test('a line from the record is quoted whole, as it was proved, never one sentence of it', () => {
+  const WHOLE = 'Every access request is approved by the line manager before an account is created. User registration is recorded in the access register.', f = openFiles([{ where: 'p.pdf, page 1', kept: [['', WHOLE]] }, { where: 'q.pdf, page 1', text: 'Visitors sign in at the front desk.' }]);
+  assert.equal(look(f, 'Where is user registration recorded?').near[0].quote, WHOLE); assert.equal(pointAt(f, 0, { from: 90, to: 110 }, 'Where is user registration recorded?').quote, WHOLE);
+  // a long one is read in parts, and is still one line: shown once, and whole
+  const long = `${Array.from({ length: 30 }, (_, i) => `Clause ${i + 1} covers paint and nothing else.`).join(' ')}`, g = openFiles([{ where: 'l.pdf, page 1', kept: [['', long]] }, { where: 'q.pdf, page 1', text: 'Paint is kept in the shed.' }]); assert.ok(g.units.length > 2);
+  const got = look(g, 'Which clause covers paint?').near; assert.deepEqual(got.filter((l) => l.where === 'l.pdf, page 1').map((l) => l.quote), [long]); assert.equal(got.length, 2);
 });
 
 test('junk gives no lines and never throws', () => {

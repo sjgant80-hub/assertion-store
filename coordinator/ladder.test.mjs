@@ -124,7 +124,7 @@ test('lines any tool proved on pages that are not open are read too, and only th
   const open = Object.entries(PAGES).map(([where, text]) => ({ where, text })), backup = { where: 'Backup.pdf, page 1', kept: [['A.8.13', 'Backups are tested every quarter.'], ['A.5.1', 'The board signs it.']] };
   assert.deepEqual(onRecord(b, open), [backup]);                                                                                        // the page is open; it needs checking; its words are in an open page; it is no answer; it waits
   assert.deepEqual(onRecord(b, []).map((p) => [p.where, p.kept.length]), [['Backup.pdf, page 1', 2], ['Lease.pdf, page 1', 1], ['Lease copy.pdf, page 9', 1]]);
-  assert.deepEqual(onRecord(kept(EMPTY, 'Who pays?', 'deep', RENT), []), [{ where: RENT.where, kept: [['Who pays?', RENT.quote]] }]);
+  assert.deepEqual(onRecord(kept(EMPTY, 'Who pays?', 'deep', RENT), []), [{ where: RENT.where, kept: [['', RENT.quote]] }]);        // what was once asked of a line is not what its page says of it, so it is no heading
   assert.equal(onRecord(put(EMPTY, 'Lease', NOTICE.quote, 'Lease copy.pdf, page 9'), [{ where: 'big', text: 'x'.repeat(10) + NOTICE.quote }]).length, 0);
   const one = put(EMPTY, 'Lease', NOTICE.quote, 'Lease copy.pdf, page 9'), page = [{ where: 'big', text: NOTICE.quote }], size = NOTICE.quote.length; assert.equal(onRecord(one, page, size + 1).length, 0); assert.equal(onRecord(one, page, size).length, 1);        // too much to look through: the line is read twice
   for (const x of [null, {}, { entries: [null, {}, { claim: null, status: 'retained' }] }]) assert.deepEqual(onRecord(x, null), []);

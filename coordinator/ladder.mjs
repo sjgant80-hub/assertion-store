@@ -70,7 +70,7 @@ export function onRecord(book, pages, most = SEARCHABLE) {
     if (!isObj(e) || !isObj(e.claim) || e.status !== 'retained') continue;
     const { where } = R.placeOf(e), s = said(e), key = JSON.stringify([where, e.claim.o]);
     if (open.has(where) || seen.has(key) || (s && s.kind !== 'answer') || (lines.length * all.length < most && all.includes(e.claim.o))) continue;
-    seen.add(key); at.set(where, [...(at.get(where) || []), [e.claim.s, e.claim.o]]);
+    seen.add(key); at.set(where, [...(at.get(where) || []), [s ? '' : e.claim.s, e.claim.o]]);     // a question it once answered is not what its page says of it
   }
   return [...at].map(([where, kept]) => ({ where, kept }));
 }
