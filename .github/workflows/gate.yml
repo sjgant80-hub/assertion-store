@@ -16,7 +16,7 @@ jobs:
       - name: the learning manifest is this run's batch exactly
         run: node tools/manifest.mjs --check
       - name: the coordinator stands on the pinned files, its readers are their build exactly, and its second sealed test comes out the same here
-        run: node tools/vendor-coordinator.mjs --check && node tools/build-readers.mjs --check && node tools/coordinator-proof.mjs --check
+        run: node tools/vendor-coordinator.mjs --check && node tools/build-readers.mjs --check && node coordinator/proof-2/packs/check.mjs && node tools/coordinator-proof.mjs --check
       - name: round one of that test is as it was, and comes out the same here with the kernels it was made with
         run: |
           one=27650d7a9affd7239182f59eb83beca9a8c23137
@@ -39,6 +39,6 @@ jobs:
             node /tmp/witness/witness.mjs mutate vendor/seam/$k.mjs --cap 600 --timeout 120000 --test node --test vendor/seam/$k.test.mjs || exit 1
           done
           node /tmp/witness/witness.mjs mutate record/record.mjs --cap 600 --timeout 120000 --test node --test record/record.test.mjs || exit 1
-          for k in reading kind other ladder desk cards proof-2/score; do
+          for k in reading kind other ladder desk cards proof-2/score proof-2/labels; do
             node /tmp/witness/witness.mjs mutate coordinator/$k.mjs --cap 600 --timeout 120000 --test node --test coordinator/$k.test.mjs || exit 1
           done

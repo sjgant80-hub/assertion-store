@@ -1,0 +1,51 @@
+From: Suki Ramanathan <suki@orrerybookings.example>
+To: Piet Verhagen <piet@orrerybookings.example>
+Date: 8 July 2025 10:26
+Subject: Swapping the text message provider
+
+Piet, we want to move appointment reminders from Plinth Messaging to Teleprompt SMS.
+Teleprompt is about a third cheaper and has a UK data centre.
+The earliest I could cut over is 1 September.
+
+From: Piet Verhagen <piet@orrerybookings.example>
+To: Suki Ramanathan <suki@orrerybookings.example>
+Date: 8 July 2025 15:02
+Subject: RE: Swapping the text message provider
+
+Suki, fine in principle, but I have to send customers notice first and give them their window to object.
+I will not sign off any real phone numbers going to Teleprompt until their security questionnaire is back and I have read their breach terms.
+
+From: Piet Verhagen <piet@orrerybookings.example>
+To: All customer contacts
+Date: 21 July 2025 09:00
+Subject: Notice of new sub-processor
+
+We intend to replace Plinth Messaging with Teleprompt SMS for appointment reminder messages from 1 September 2025.
+Teleprompt will receive the patient's mobile number, first name and appointment time, and no clinical information.
+
+From: Suki Ramanathan <suki@orrerybookings.example>
+To: Lachlan Amory <lachlan@orrerybookings.example>
+Date: 19 August 2025 17:48
+Subject: Cutover date
+
+Lachlan, one trust has objected to Teleprompt, so we will run both providers side by side and move everyone else first.
+The cutover has slipped to 15 September because the delivery receipts were coming back in the wrong format.
+
+From: Joel Mbeki <joel@orrerybookings.example>
+To: Farida Nwosu <farida@orrerybookings.example>
+Date: 3 September 2025 08:11
+Subject: Lost laptop
+
+Farida, one of my support agents left a company laptop on the train last night at about 19:30.
+She rang the on-call phone at 19:55 and Suki wiped it remotely at 20:20.
+The disk was encrypted and nothing had been saved locally.
+Lost property have not found it.
+
+From: Farida Nwosu <farida@orrerybookings.example>
+To: Joel Mbeki <joel@orrerybookings.example>
+Date: 3 September 2025 09:40
+Subject: RE: Lost laptop
+
+Thanks Joel, please thank her for ringing straight away.
+I have logged it as a security incident but not a personal data breach, given the encryption and the wipe.
+No customer notification is needed.

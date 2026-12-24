@@ -1,0 +1,346 @@
+{
+ "answerable": [
+  {
+   "q": "At what core temperature is a chilled delivery refused at the bay?",
+   "file": "POL-01_temperature_control.txt",
+   "line": "A delivery measured above 8 degrees Celsius is refused at the bay and returned on the same vehicle.",
+   "must": "above 8 degrees Celsius",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If the cheese turns up a bit too warm but not badly so, what reading range lets us park it while someone decides?",
+   "file": "POL-01_temperature_control.txt",
+   "line": "A delivery measured between 6 and 8 degrees Celsius may be held in quarantine for a decision by the Technical Manager.",
+   "must": "between 6 and 8 degrees Celsius",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Dispatch chiller max temp?",
+   "file": "POL-01_temperature_control.txt",
+   "line": "The dispatch chiller has an upper limit of 6 degrees Celsius.",
+   "must": "6 degrees Celsius",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How often are manual readings taken if the wireless system fails?",
+   "file": "POL-01_temperature_control.txt",
+   "line": "If the wireless system fails, manual readings are taken every two hours and written on form TC-3.",
+   "must": "every two hours",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "When the night monitoring firm rings about a problem, how quickly does the person on call have to get to the premises?",
+   "file": "POL-01_temperature_control.txt",
+   "line": "The duty manager must attend site within 45 minutes of the call.",
+   "must": "within 45 minutes",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Retention for temp records now?",
+   "file": "AUDIT_goods_in_Aug2026_with_follow_up_memo.txt",
+   "line": "Following the August audit, the retention period for temperature records increases from three years to four years, with immediate effect.",
+   "must": "four years",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Which line are nut-containing cheeses cut on?",
+   "file": "POL-02_allergen_management.txt",
+   "line": "Nut-containing cheeses are cut only on Line 3.",
+   "must": "Line 3",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long must someone who has been throwing up stay well before coming back to work?",
+   "file": "POL-02_allergen_management.txt",
+   "line": "If you have had vomiting or diarrhoea, you may not return until you have been free of symptoms for 48 hours.",
+   "must": "48 hours",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who OKs label artwork changes?",
+   "file": "POL-02_allergen_management.txt",
+   "line": "A change to any label artwork must be approved by the Technical Manager before printing.",
+   "must": "Technical Manager",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "By when is a full written response to a complaint due?",
+   "file": "POL-03_complaints_and_recall.txt",
+   "line": "A full written response is due within fourteen calendar days of receipt.",
+   "must": "within fourteen calendar days of receipt",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What is the biggest refund the head of sales can give without asking anyone else?",
+   "file": "POL-03_complaints_and_recall.txt",
+   "line": "The Sales Manager may authorise a credit note of up to 500 pounds without further approval.",
+   "must": "up to 500 pounds",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who can order a recall?",
+   "file": "POL-03_complaints_and_recall.txt",
+   "line": "Only the Managing Director may order a recall, and in the Managing Director's absence the Operations Director may do so.",
+   "must": "Managing Director",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the target for accounting for a batch in a mock recall?",
+   "file": "POL-03_complaints_and_recall.txt",
+   "line": "The target is to account for at least 99.5 per cent of the batch within four hours.",
+   "must": "at least 99.5 per cent of the batch within four hours",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why did the spring traceability exercise fail to find everything?",
+   "file": "MIN_quality_meeting_18-06-2026.txt",
+   "line": "The shortfall was put down to two part cases sent out as trade samples without being booked.",
+   "must": "trade samples without being booked",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Soft cheese moved when fan failed?",
+   "file": "MIN_quality_meeting_18-06-2026.txt",
+   "line": "Callum reported that 220 kilograms of soft cheese were moved to cold room A and no product was destroyed.",
+   "must": "220 kilograms",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "When is the customer audit by Quillon Foodservice booked for?",
+   "file": "MIN_quality_meeting_18-06-2026.txt",
+   "line": "The customer audit by Quillon Foodservice is booked for 7 October and Ines will lead it.",
+   "must": "7 October",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What did the price for the backup cooling fan come to before tax?",
+   "file": "EMAIL_from_T_Whitlock_2026-07-06.txt",
+   "line": "The spare fan unit quote came in at 1,840 pounds plus VAT and I have asked Dev to approve it.",
+   "must": "1,840 pounds",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Duty phone w/c 13 July?",
+   "file": "EMAIL_from_T_Whitlock_2026-07-06.txt",
+   "line": "Duty phone rota has changed: Priya has the phone week commencing 13 July and Marek takes it the week after.",
+   "must": "Priya",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How long did it take to trace the test batch of Ashgill cheddar in the internal audit?",
+   "file": "AUDIT_goods_in_Aug2026_with_follow_up_memo.txt",
+   "line": "Overall the traceability system worked, and a test batch of Ashgill cheddar was traced from intake to dispatch in two hours and forty minutes.",
+   "must": "two hours and forty minutes",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What excuse was given for unloading lorries without the paperwork showing how cold they had been?",
+   "file": "AUDIT_goods_in_Aug2026_with_follow_up_memo.txt",
+   "line": "The goods-in operative said the drivers had told him the printer was broken.",
+   "must": "the printer was broken",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Gap under dispatch door?",
+   "file": "REPORT_pest_contractor_visit_Sept2026.txt",
+   "line": "Fit a brush strip to the bottom of the dispatch roller door, which has a gap of about 15 millimetres.",
+   "must": "about 15 millimetres",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Is toxic bait used inside the production building?",
+   "file": "REPORT_pest_contractor_visit_Sept2026.txt",
+   "line": "No toxic bait is used inside the production building.",
+   "must": "No toxic bait",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What do we pay the rodent people for a year?",
+   "file": "REPORT_pest_contractor_visit_Sept2026.txt",
+   "line": "Call-outs between visits are attended within one working day and are included in the annual fee of 1,260 pounds.",
+   "must": "1,260 pounds",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Next pest visit?",
+   "file": "REPORT_pest_contractor_visit_Sept2026.txt",
+   "line": "The next visit is due on 21 October 2026.",
+   "must": "21 October 2026",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the approval status of Sedgewick Spices in the supplier register?",
+   "file": "supplier_register.csv",
+   "line": "Sedgewick Spices,Mustard seed and celery salt,Suspended,9 March 2026,5 May 2026,Every 6 months,Suspended on 6 May 2026 until a new certificate is received",
+   "must": "Suspended",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What paperwork has to come with each drop-off from the walnut people?",
+   "file": "supplier_register.csv",
+   "line": "Corrie Nut Company,Walnut and hazelnut pieces,Approved,21 October 2025,28 February 2027,Annual,Nut certificate of analysis required with every delivery",
+   "must": "certificate of analysis",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Marek HACCP expiry?",
+   "file": "training_log.csv",
+   "line": "Marek Zielinski,Shift lead,HACCP Level 2,4 March 2024,4 March 2027,Lomax Training,Pass",
+   "must": "4 March 2027",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Who was the trainer for Ravi Desai's counterbalance forklift course?",
+   "file": "training_log.csv",
+   "line": "Ravi Desai,Forklift operator,Counterbalance forklift,19 August 2024,19 August 2027,Harbet Lift Training,Pass",
+   "must": "Harbet Lift Training",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How much money did we give back over the cheese that went furry before its date?",
+   "file": "complaints_log_2026.csv",
+   "line": "C26-021,20 May 2026,Quillon Foodservice,Mature cheddar 5kg,B,Surface mould before use-by date,Credit of 640 pounds,9 June 2026",
+   "must": "640 pounds",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "C26-023 fix?",
+   "file": "complaints_log_2026.csv",
+   "line": "C26-023,3 June 2026,Fernhill Farm Shop,Stilton portions,B,Underweight packs,Scale recalibrated,12 June 2026",
+   "must": "Scale recalibrated",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "Which laboratory carries out the yearly external calibration of the reference probe?",
+   "kind": "near miss",
+   "why": "The procedure says the probe is sent out each September but names no laboratory."
+  },
+  {
+   "q": "What percentage of the batch did the July repeat mock recall trace?",
+   "kind": "near miss",
+   "why": "Only the May result and the plan to repeat on 16 July are recorded."
+  },
+  {
+   "q": "How much did the replacement evaporator fan fitted on 3 June cost?",
+   "kind": "near miss",
+   "why": "The only fan price is the later quotation for a spare unit."
+  },
+  {
+   "q": "Kit Lawson resit result?",
+   "kind": "near miss",
+   "why": "A resit date is logged but not its outcome."
+  },
+  {
+   "q": "What did the lab find when they looked into the person who felt ill after eating the smoked one?",
+   "kind": "near miss",
+   "why": "The complaint is only shown as under investigation."
+  },
+  {
+   "q": "Phone cover w/c 27 July?",
+   "kind": "near miss",
+   "why": "The rota email covers only the weeks of 13 and 20 July."
+  },
+  {
+   "q": "How long are staff training records retained?",
+   "kind": "near miss",
+   "why": "Retention periods are given for temperature records, calibration certificates and complaint files only."
+  },
+  {
+   "q": "What time does the first shift start in the morning?",
+   "kind": "near miss",
+   "why": "The email says when chillers go on relative to first shift but gives no clock time."
+  },
+  {
+   "q": "How long is the best-before period on the grated products?",
+   "kind": "near miss",
+   "why": "A longer shelf life was requested but no current figure is stated."
+  },
+  {
+   "q": "When is the next internal audit of the cutting hall due?",
+   "kind": "near miss",
+   "why": "Only the next goods-in audit is dated."
+  },
+  {
+   "q": "What sensitivity is the metal detector set to?",
+   "kind": "absent",
+   "why": "No metal detector is mentioned."
+  },
+  {
+   "q": "How frequently is the water supply tested?",
+   "kind": "absent",
+   "why": "Water testing is not mentioned."
+  },
+  {
+   "q": "Who are the nominated first aiders?",
+   "kind": "absent",
+   "why": "A first aid box is mentioned but no first aiders."
+  },
+  {
+   "q": "Fire drill frequency?",
+   "kind": "absent",
+   "why": "Fire drills are not mentioned."
+  },
+  {
+   "q": "What is the rule on glass in the production area?",
+   "kind": "absent",
+   "why": "No glass or brittle material rule appears."
+  },
+  {
+   "q": "How many days off a year do staff get?",
+   "kind": "absent",
+   "why": "Holiday entitlement is not mentioned."
+  },
+  {
+   "q": "CCTV footage kept how long?",
+   "kind": "absent",
+   "why": "CCTV is not mentioned."
+  },
+  {
+   "q": "What is the company's product liability insurance limit?",
+   "kind": "absent",
+   "why": "Insurance is not mentioned."
+  },
+  {
+   "q": "Which certification standard grade did the site get last time?",
+   "kind": "absent",
+   "why": "The certification body window is mentioned but no grade or standard."
+  },
+  {
+   "q": "Who washes the red aprons and overalls, and how often?",
+   "kind": "absent",
+   "why": "Laundering of workwear is not mentioned."
+  }
+ ]
+}

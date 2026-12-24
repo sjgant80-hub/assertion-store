@@ -1,0 +1,352 @@
+{
+ "answerable": [
+  {
+   "q": "What is the Commencement Date of the agreement?",
+   "file": "01_Linen_Services_Agreement.txt",
+   "line": "2.1 The Commencement Date is 1 April 2024.",
+   "must": "1 April 2024",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How much warning must be given to stop the contract rolling over once the first three years are up?",
+   "file": "01_Linen_Services_Agreement.txt",
+   "line": "2.3 After the initial term it renews for successive periods of twelve months unless either party gives not less than six months' written notice before the end of the current period.",
+   "must": "six months",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Time to reject defective items?",
+   "file": "01_Linen_Services_Agreement.txt",
+   "line": "4.3 The Customer may reject defective items by noting them on the delivery docket or by email within 48 hours of delivery.",
+   "must": "within 48 hours of delivery",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What service credit applies where the percentage falls below 90 per cent in any month?",
+   "file": "01_Linen_Services_Agreement.txt",
+   "line": "5.2 Where the percentage falls below 90 per cent in any month, the credit is 15 per cent instead.",
+   "must": "15 per cent",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Is it allowed to serve formal notice by sending an electronic message?",
+   "file": "01_Linen_Services_Agreement.txt",
+   "line": "10.3 Notice may not be given by email.",
+   "must": "may not be given by email",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Liability cap?",
+   "file": "01_Linen_Services_Agreement.txt",
+   "line": "9.2 Subject to clause 9.1, the Supplier's total liability in any Contract Year is limited to 50,000 pounds.",
+   "must": "50,000 pounds",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What percentage replaces 97 per cent in clause 4.1 for June, July and August?",
+   "file": "02_Side_Letter_12_August_2024.txt",
+   "line": "B. In clause 4.1 the figure of 97 per cent is replaced by 95 per cent for the months of June, July and August in each year.",
+   "must": "95 per cent",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "After the 2024 changes, how long does the hotel company now have to put in for money back after a poor month?",
+   "file": "02_Side_Letter_12_August_2024.txt",
+   "line": "C. In clause 5.3 the period of 30 days is extended to 45 days.",
+   "must": "45 days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Wyncombe delivery days now?",
+   "file": "02_Side_Letter_12_August_2024.txt",
+   "line": "A. From 1 September 2024 the delivery days for Wyncombe Court are Tuesdays and Fridays only.",
+   "must": "Tuesdays and Fridays",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "According to Brackenridge's system, what was the July figure for Saltmarsh House?",
+   "file": "03_Email_chain.txt",
+   "line": "Our system shows 93.1 per cent for July at Saltmarsh House.",
+   "must": "93.1 per cent",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What had broken down at the laundry in the summer of 2025?",
+   "file": "03_Email_chain.txt",
+   "line": "Dawn, sorry about this. Our number two tunnel washer has been down since 30 June and we are sending work to a partner laundry, which has not been sorting by hotel.",
+   "must": "number two tunnel washer",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Cause of damp sheets at Wyncombe?",
+   "file": "03_Email_chain.txt",
+   "line": "Rosalind, the damp was caused by a torn cage cover on the van, which has been replaced.",
+   "must": "a torn cage cover on the van",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What address is the registered office of Brackenridge given as by Rosalind?",
+   "file": "03_Email_chain.txt",
+   "line": "Their registered office is in fact an accountant's at 14 Farrier Street, Ambleford, which I did not realise.",
+   "must": "14 Farrier Street, Ambleford",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What happened to the paperwork that leaves the Christmas month so thin?",
+   "file": "04_Attendance_note_24_March_2026.txt",
+   "line": "About a third of the December dockets are missing because the night porter left and his file cannot be found.",
+   "must": "a third of the December dockets are missing",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Name of the other laundry supplier in talks?",
+   "file": "04_Attendance_note_24_March_2026.txt",
+   "line": "Priti confirmed that Tollard has been in talks with another supplier, Harcourt Textile Care, since January.",
+   "must": "Harcourt Textile Care",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the fee estimate up to and including a mediation?",
+   "file": "04_Attendance_note_24_March_2026.txt",
+   "line": "Our fee estimate up to and including a mediation is 18,000 pounds plus VAT.",
+   "must": "18,000 pounds plus VAT",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What did the outside expert think was wrong with the plant on the day of the tour?",
+   "file": "05_Inspection_note_Cobden_Works.txt",
+   "line": "Gordon says the drying capacity looks too small for the volume of contracts they now have, but he wants throughput figures before putting that in writing.",
+   "must": "drying capacity looks too small",
+   "way": "other words",
+   "also": [
+    {
+     "file": "08_File_note_and_timetable_July.txt",
+     "line": "His headline view is that the plant was running at about 118 per cent of its practical drying capacity during the winter.",
+     "must": "118 per cent of its practical drying capacity"
+    }
+   ]
+  },
+  {
+   "q": "Towels seen in rag bin?",
+   "file": "05_Inspection_note_Cobden_Works.txt",
+   "line": "Saw a stack of Tollard-marked bath towels in a rag bin, maybe 40.",
+   "must": "maybe 40",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What early termination charge under clause 8.4 does Brackenridge claim?",
+   "file": "06_Letter_before_claim_from_Pardoe.txt",
+   "line": "An early termination charge under clause 8.4 of 61,900 pounds.",
+   "must": "61,900 pounds",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long did the other side give us to reply properly before they might go to court?",
+   "file": "06_Letter_before_claim_from_Pardoe.txt",
+   "line": "We require a substantive response within 30 days of the date of this letter, failing which our client may issue proceedings without further notice.",
+   "must": "within 30 days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Amount Tollard admits?",
+   "file": "07_Response_letter_20_May_2026.txt",
+   "line": "Our client accepts that 9,180 pounds of the sum claimed is due and will pay it within seven days of this letter.",
+   "must": "9,180 pounds",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "When was a further notice delivered by hand to the registered office?",
+   "file": "07_Response_letter_20_May_2026.txt",
+   "line": "Our client's notice of 17 March 2026 was valid, and in any event a further notice was delivered by hand to your client's registered office on 30 March 2026.",
+   "must": "30 March 2026",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What is the most we are allowed to offer to settle?",
+   "file": "08_File_note_and_timetable_July.txt",
+   "line": "Declan has authorised an opening offer of 15,000 pounds all in, with authority from Rosalind to go up to 32,000 pounds.",
+   "must": "up to 32,000 pounds",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Mediation date?",
+   "file": "08_File_note_and_timetable_July.txt",
+   "line": "Their client will attend mediation on 29 September 2026 with Ms Fennimore, at a neutral venue in Ambleford.",
+   "must": "29 September 2026",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the status of invoice BR-4602?",
+   "file": "09_invoice_ledger.csv",
+   "line": "BR-4602,31 January 2026,January 2026,Saltmarsh House,4388.00,877.60,5265.60,0.00,Unpaid - no written dispute on file",
+   "must": "Unpaid - no written dispute on file",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How much has actually been handed over against bill number BR-4538?",
+   "file": "09_invoice_ledger.csv",
+   "line": "BR-4538,31 December 2025,December 2025,Saltmarsh House,5105.00,1021.00,6126.00,4600.00,Part paid - dispute raised 9 January 2026",
+   "must": "4600.00",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "BR-4802 gross?",
+   "file": "09_invoice_ledger.csv",
+   "line": "BR-4802,30 April 2026,April 2026,All hotels,7180.00,1436.00,8616.00,0.00,Unpaid",
+   "must": "8616.00",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How many bedrooms does Saltmarsh House have?",
+   "file": "10_Draft_statement_Dawn_Mistry.txt",
+   "line": "2. Saltmarsh House has 46 bedrooms and a restaurant that seats 70.",
+   "must": "46 bedrooms",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Where did the housekeeping boss jot down the missing items?",
+   "file": "10_Draft_statement_Dawn_Mistry.txt",
+   "line": "4. My housekeeping supervisor, Elena Popa, kept a handwritten tally in a red notebook, which is still in the housekeeping office.",
+   "must": "a red notebook",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Tablecloths bought at cash and carry, how many?",
+   "file": "10_Draft_statement_Dawn_Mistry.txt",
+   "line": "6. I drove to a cash and carry and bought 30 tablecloths that morning, and I paid on my own card and claimed it back through expenses.",
+   "must": "30 tablecloths",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "What was the outcome of the mediation?",
+   "kind": "near miss",
+   "why": "Only the date and preparations for the mediation are recorded."
+  },
+  {
+   "q": "What fee is Gordon Ruane charging for the report?",
+   "kind": "near miss",
+   "why": "The only fees given are our own estimate and an agreement to share the mediator fee."
+  },
+  {
+   "q": "How much did Dawn claim back on expenses for the tablecloths?",
+   "kind": "near miss",
+   "why": "The number of tablecloths is given but no price."
+  },
+  {
+   "q": "Gorsefield bedroom count?",
+   "kind": "near miss",
+   "why": "Room numbers are given only for Saltmarsh House."
+  },
+  {
+   "q": "On what date is Tollard due to start with the new laundry firm?",
+   "kind": "near miss",
+   "why": "Talks and a warning about the start date are recorded but no agreed date."
+  },
+  {
+   "q": "What daily amount of interest does Brackenridge say is building up?",
+   "kind": "near miss",
+   "why": "The letter says interest continues daily but gives no daily figure."
+  },
+  {
+   "q": "What is the replacement price for one bath towel?",
+   "kind": "near miss",
+   "why": "Replacement charges are mentioned and the price schedule is not in the file."
+  },
+  {
+   "q": "Why did the night porter leave?",
+   "kind": "near miss",
+   "why": "The note says he left but gives no reason."
+  },
+  {
+   "q": "Date of the Gorsefield stock count?",
+   "kind": "near miss",
+   "why": "The only counts mentioned are those in October 2025, with Wyncombe Court named."
+  },
+  {
+   "q": "What annual tonnage or piece throughput did Brackenridge report to the expert?",
+   "kind": "near miss",
+   "why": "Throughput figures were wanted and a percentage capacity view given, but no throughput figure."
+  },
+  {
+   "q": "What is the monthly hire charge per bedroom set out in the price schedule?",
+   "kind": "absent",
+   "why": "The price schedule is not in the file."
+  },
+  {
+   "q": "Which insurer covers Tollard for this dispute?",
+   "kind": "absent",
+   "why": "No insurance for legal costs is mentioned."
+  },
+  {
+   "q": "Which court would a claim be issued in?",
+   "kind": "absent",
+   "why": "No court is named."
+  },
+  {
+   "q": "Hannah's hourly rate?",
+   "kind": "absent",
+   "why": "No hourly rate appears."
+  },
+  {
+   "q": "How many vans does the laundry run?",
+   "kind": "absent",
+   "why": "The fleet size is not stated."
+  },
+  {
+   "q": "What temperature must the washing reach to kill germs?",
+   "kind": "absent",
+   "why": "Wash temperatures are not mentioned."
+  },
+  {
+   "q": "Who owns the cages the linen travels in?",
+   "kind": "absent",
+   "why": "Ownership of cages is not stated."
+  },
+  {
+   "q": "Deposit paid at signature?",
+   "kind": "absent",
+   "why": "No deposit is mentioned."
+  },
+  {
+   "q": "Does the contract forbid either side from poaching the other's staff?",
+   "kind": "absent",
+   "why": "There is no non-solicitation clause."
+  },
+  {
+   "q": "What happens to personal data held about hotel guests under the agreement?",
+   "kind": "absent",
+   "why": "Data protection is not dealt with."
+  }
+ ]
+}

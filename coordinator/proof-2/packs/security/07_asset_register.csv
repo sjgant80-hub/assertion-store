@@ -1,0 +1,11 @@
+Asset ID,Asset,Owner,Hosting,Classification,Recovery priority
+A-01,Booking database,Suki Ramanathan,London cloud region,Restricted,1
+A-02,Public booking web application,Lachlan Amory,London cloud region,Restricted,1
+A-03,Clinic staff portal,Lachlan Amory,London cloud region,Restricted,2
+A-04,Partner API,Suki Ramanathan,London cloud region,Restricted,2
+A-05,Support ticketing tool,Joel Mbeki,Supplier software as a service,Confidential,3
+A-06,Finance and invoicing system,Rosalind Tey,Supplier software as a service,Confidential,4
+A-07,Source code repository,Lachlan Amory,Supplier software as a service,Confidential,3
+A-08,Central log store,Farida Nwosu,London cloud region,Confidential,3
+A-09,Marketing website,Joel Mbeki,Managed web host,Public,5
+A-10,Staff file share,Rosalind Tey,Supplier software as a service,Internal,4

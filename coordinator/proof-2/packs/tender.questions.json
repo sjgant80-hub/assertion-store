@@ -1,0 +1,346 @@
+{
+ "answerable": [
+  {
+   "q": "What is the tendered annual price for the core service?",
+   "file": "00_Cover_letter.txt",
+   "line": "Our tendered annual price for the core service is 214,600 pounds excluding VAT.",
+   "must": "214,600 pounds",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long can the council take to say yes before the offer lapses?",
+   "file": "00_Cover_letter.txt",
+   "line": "This bid remains open for acceptance for 120 days from the closing date.",
+   "must": "120 days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who signs the contract?",
+   "file": "00_Cover_letter.txt",
+   "line": "The person with authority to sign the contract on our behalf is Gareth Lloyd, Managing Director.",
+   "must": "Gareth Lloyd",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How quickly are cockroaches attended?",
+   "file": "01_Method_statement.txt",
+   "line": "Cockroaches and bed bugs are attended within two working days.",
+   "must": "within two working days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How hot does a room get when they cook out the biting insects in mattresses?",
+   "file": "01_Method_statement.txt",
+   "line": "Our first choice for bed bugs is heat treatment, raising the room to at least 56 degrees Celsius.",
+   "must": "at least 56 degrees Celsius",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Bed bug response time now?",
+   "file": "05_Clarification_answers.txt",
+   "line": "Following the council's question, we have also reduced our response time for bed bugs from two working days to one working day at no extra cost.",
+   "must": "one working day",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Up to what cost are small proofing works carried out without further approval?",
+   "file": "01_Method_statement.txt",
+   "line": "Small proofing works costing up to 150 pounds are carried out on the spot without further approval.",
+   "must": "up to 150 pounds",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What happens if nobody answers the door twice?",
+   "file": "01_Method_statement.txt",
+   "line": "After two failed visits the job is referred back to the council's housing officer and is not charged.",
+   "must": "referred back to the council's housing officer",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who deputises for the Contract Manager?",
+   "file": "02_Staffing_and_training.txt",
+   "line": "His deputy is Farah Siddiqui, Senior Technician, who takes over when Owen is on leave.",
+   "must": "Farah Siddiqui",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How many of the field technicians transfer under the TUPE regulations?",
+   "file": "02_Staffing_and_training.txt",
+   "line": "Four of the six technicians transfer from the current provider under the TUPE regulations.",
+   "must": "Four",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How often are the criminal record checks on home-visiting staff redone?",
+   "file": "02_Staffing_and_training.txt",
+   "line": "All staff who visit homes have an enhanced DBS check, renewed every three years.",
+   "must": "every three years",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Lone worker alarm trigger?",
+   "file": "03_Health_safety_and_environment.txt",
+   "line": "Technicians carry a lone worker device which raises an alarm if it detects no movement for 15 minutes.",
+   "must": "no movement for 15 minutes",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What public liability insurance do you hold?",
+   "file": "03_Health_safety_and_environment.txt",
+   "line": "We hold public liability insurance of 10 million pounds and employer's liability insurance of 5 million pounds.",
+   "must": "10 million pounds",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Did anyone on your payroll get badly enough hurt last year to be officially reported, and how?",
+   "file": "03_Health_safety_and_environment.txt",
+   "line": "In 2025 we had one reportable injury, a fractured wrist from a fall on an icy path.",
+   "must": "a fractured wrist from a fall on an icy path",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Rodenticide reduction target?",
+   "file": "03_Health_safety_and_environment.txt",
+   "line": "Our target is to cut rodenticide use by 30 per cent against the 2025 baseline by the end of year two.",
+   "must": "30 per cent",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "By how much did you cut repeat call-outs for mice at Brindmoor?",
+   "file": "04_Case_studies_and_references.txt",
+   "line": "We cut repeat call-outs for mice by 41 per cent over two years by sealing entry points in the older terraced blocks.",
+   "must": "41 per cent",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why did the housing association you cleared of roaches stop using you?",
+   "file": "04_Case_studies_and_references.txt",
+   "line": "The association did not renew the contract in 2025 when it brought pest control back in house.",
+   "must": "brought pest control back in house",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Trust referee?",
+   "file": "04_Case_studies_and_references.txt",
+   "line": "Peter Vance, Estates Director, Northfield Academy Trust, has also agreed to act as a referee.",
+   "must": "Peter Vance",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How many bed bug heat treatments are included in the core price each year?",
+   "file": "05_Clarification_answers.txt",
+   "line": "Yes, up to 90 treatments a year are included in the core price.",
+   "must": "up to 90",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "By what date must we hand you the job for you to begin in April 2027?",
+   "file": "05_Clarification_answers.txt",
+   "line": "Yes, we can start on that date provided that the contract is awarded by 8 January 2027.",
+   "must": "8 January 2027",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Subcontractor?",
+   "file": "05_Clarification_answers.txt",
+   "line": "We subcontract only high level bird proofing, to Skyline Access Limited.",
+   "must": "Skyline Access Limited",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What discount do you offer if invoices are paid within 14 days?",
+   "file": "06_Social_value_and_pricing_notes.txt",
+   "line": "We offer a discount of 2 per cent if invoices are paid within 14 days.",
+   "must": "2 per cent",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Will the council have to pay anything towards getting the service set up?",
+   "file": "06_Social_value_and_pricing_notes.txt",
+   "line": "Mobilisation costs of 18,500 pounds are absorbed by us and are not charged to the council.",
+   "must": "not charged to the council",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Out of hours hourly rate?",
+   "file": "06_Social_value_and_pricing_notes.txt",
+   "line": "The out of hours rate for work outside the specification is 72 pounds.",
+   "must": "72 pounds",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Who is the owner of the task to load asset and address data into FieldMark?",
+   "file": "07_mobilisation_plan.csv",
+   "line": "Load asset and address data into FieldMark,Farah Siddiqui,15 February 2027,5 March 2027,Council address file,Not started",
+   "must": "Farah Siddiqui",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "When should the talks with the staff moving over be wrapped up?",
+   "file": "07_mobilisation_plan.csv",
+   "line": "TUPE consultation with current staff,Nadia Ferreira,18 January 2027,19 February 2027,Employee information from current provider,Not started",
+   "must": "19 February 2027",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "KPI3 target?",
+   "file": "08_key_performance_table.csv",
+   "line": "KPI3,Jobs resolved without a repeat visit within 30 days,88 per cent,Repeat call analysis,Quarterly,Improvement plan",
+   "must": "88 per cent",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How is the resident satisfaction score measured?",
+   "file": "08_key_performance_table.csv",
+   "line": "KPI4,Resident satisfaction score of good or better,90 per cent,Text message survey,Quarterly,Review meeting with Contract Manager",
+   "must": "Text message survey",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If your main office is out of action, where do the phones go?",
+   "file": "09_Business_continuity_and_mobilisation_statement.txt",
+   "line": "If our Lindenford office cannot be used, calls transfer automatically to our Stanhope office.",
+   "must": "Stanhope office",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Records handover at exit?",
+   "file": "09_Business_continuity_and_mobilisation_statement.txt",
+   "line": "At the end of the contract we will hand over all job records, bait station maps and risk assessments in a spreadsheet format within twenty working days.",
+   "must": "within twenty working days",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "What did the desktop continuity exercise in March 2026 find?",
+   "kind": "near miss",
+   "why": "The test date is given but no findings."
+  },
+  {
+   "q": "Who is the second technician holding the fumigation certificate?",
+   "kind": "near miss",
+   "why": "Only Farah is named and the other holder is not."
+  },
+  {
+   "q": "What rent will you pay on the Oxmere unit?",
+   "kind": "near miss",
+   "why": "The unit and its location are given but no rent."
+  },
+  {
+   "q": "RIDDOR reportable injuries 2023?",
+   "kind": "near miss",
+   "why": "Figures are given only for 2024 and 2025."
+  },
+  {
+   "q": "What resident satisfaction score did you actually achieve at Brindmoor last year?",
+   "kind": "near miss",
+   "why": "Only the emergency response result for Brindmoor and a target for this contract are given."
+  },
+  {
+   "q": "How quickly will you come out for fleas?",
+   "kind": "near miss",
+   "why": "Response times are listed for other pests but not fleas."
+  },
+  {
+   "q": "What would a household be charged to have a wasp nest removed?",
+   "kind": "near miss",
+   "why": "Private charges are collected by the council but no amount is stated."
+  },
+  {
+   "q": "How many planned visits a year will the cemeteries get?",
+   "kind": "near miss",
+   "why": "The cemeteries are in scope but no visit frequency is stated."
+  },
+  {
+   "q": "Annual value of the Northfield schools contract?",
+   "kind": "near miss",
+   "why": "The number of schools and nests treated are given but no value."
+  },
+  {
+   "q": "When was ISO 14001 first awarded to you?",
+   "kind": "near miss",
+   "why": "Only the next recertification date is stated."
+  },
+  {
+   "q": "Which firm currently holds the council's pest contract?",
+   "kind": "absent",
+   "why": "The current provider is never named."
+  },
+  {
+   "q": "Do you hold Cyber Essentials certification?",
+   "kind": "absent",
+   "why": "No cyber security certification is mentioned."
+  },
+  {
+   "q": "What is your approach to preventing modern slavery in your supply chain?",
+   "kind": "absent",
+   "why": "Modern slavery is not mentioned."
+  },
+  {
+   "q": "Annual company turnover in pounds?",
+   "kind": "near miss",
+   "why": "Only staff turnover as a percentage is given."
+  },
+  {
+   "q": "Are you a member of a pest control trade association, and which?",
+   "kind": "absent",
+   "why": "No trade body membership is stated."
+  },
+  {
+   "q": "Which languages can residents get information in?",
+   "kind": "absent",
+   "why": "Translation or languages are not mentioned."
+  },
+  {
+   "q": "How big is the performance bond you will put up?",
+   "kind": "absent",
+   "why": "No bond or guarantee is mentioned."
+  },
+  {
+   "q": "Squirrel control method?",
+   "kind": "absent",
+   "why": "Squirrels are not mentioned."
+  },
+  {
+   "q": "Who owns Kestrel Vale?",
+   "kind": "absent",
+   "why": "Ownership of the company is not described."
+  },
+  {
+   "q": "What is the gender balance of the workforce?",
+   "kind": "absent",
+   "why": "No diversity figures are given."
+  }
+ ]
+}

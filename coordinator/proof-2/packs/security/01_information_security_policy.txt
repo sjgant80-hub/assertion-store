@@ -1,0 +1,57 @@
+Orrery Clinic Bookings Limited
+Information Security Policy
+Version 6.2, approved by the board on 14 January 2025
+
+1. Scope
+
+1.1 This policy applies to all employees, contractors and temporary staff of Orrery Clinic Bookings and to every system that stores or processes customer data.
+1.2 Patient appointment data is classed as Restricted, which is the highest of our four classification levels.
+
+2. Ownership
+
+2.1 The Head of Information Security, Farida Nwosu, owns this policy and reviews it at least once every twelve months.
+2.2 The Data Protection Officer is Piet Verhagen, who reports to the board and not to the Head of Information Security.
+2.3 Each system in the asset register has a named owner who is accountable for who can access it.
+
+3. Access control
+
+3.1 Access is granted on the principle of least privilege and must be requested through a ticket approved by the system owner.
+3.2 Multi-factor authentication is mandatory for all staff accounts, with hardware security keys required for production administrators.
+3.3 Passwords must be at least 14 characters long and are not forced to expire unless compromise is suspected.
+3.4 An account is locked for 30 minutes after six failed sign-in attempts.
+3.5 Access for a leaver is removed by the end of their last working day, and within one hour where the departure is involuntary.
+3.6 User access to production systems is reviewed every quarter, and access to other systems every six months.
+3.7 Shared accounts are prohibited, with the single exception of the sealed break-glass account held for emergencies.
+3.8 Any use of the break-glass account raises an alert to the Head of Information Security and must be explained in writing within 24 hours.
+
+4. Devices
+
+4.1 All laptops use full disk encryption and lock automatically after five minutes without activity.
+4.2 Personal mobile phones may be used for email only if enrolled in device management.
+4.3 Customer data must never be copied to removable media.
+
+5. Encryption
+
+5.1 Data in transit is protected with TLS 1.2 or later.
+5.2 Data at rest is encrypted with AES-256, using keys held in the cloud provider's key management service.
+5.3 Encryption keys are rotated once a year.
+
+6. Vulnerability management
+
+6.1 Critical vulnerabilities must be fixed within 7 days of being confirmed.
+6.2 High vulnerabilities must be fixed within 30 days of being confirmed.
+6.3 Medium vulnerabilities must be fixed within 90 days, and low ones are handled as part of normal maintenance.
+6.4 An exception to these targets needs the written approval of the Head of Information Security and expires after no more than 60 days.
+6.5 An independent penetration test is commissioned every twelve months and after any major change to the architecture.
+
+7. People
+
+7.1 New starters complete security awareness training before they are given access to customer data.
+7.2 All staff repeat the training annually, and engineers take an additional secure coding course.
+7.3 Background checks are carried out before employment, and criminal record checks only for roles with production access.
+
+8. Incidents
+
+8.1 Staff must report a suspected incident to the security channel or the on-call phone within one hour of noticing it.
+8.2 The incident response plan is exercised with a tabletop drill twice a year.
+8.3 Breaches of this policy may lead to disciplinary action.

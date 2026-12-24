@@ -1,0 +1,358 @@
+{
+ "answerable": [
+  {
+   "q": "What was the first quote from Brannock Air for a new extraction system?",
+   "file": "01_emails_dust_extraction.txt",
+   "line": "The first quote we have for a new extraction system is from Brannock Air at £7,850 plus VAT.",
+   "must": "£7,850",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What pushed the price of the new dust equipment above what was first put forward?",
+   "file": "01_emails_dust_extraction.txt",
+   "line": "Brannock have been back and the price is now £9,400 plus VAT because the existing ducting cannot be reused.",
+   "must": "existing ducting cannot be reused",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "New extractor commissioned when?",
+   "file": "01_emails_dust_extraction.txt",
+   "line": "The new extraction system was commissioned on Thursday 19 June and hardwood sanding can go back to normal.",
+   "must": "19 June",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "By what date did Nerys say she would report the matter to the safety regulator herself?",
+   "file": "01_emails_dust_extraction.txt",
+   "line": "If nothing has changed by 1 April I will report it to the safety regulator myself.",
+   "must": "1 April",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Nerys: overtime rate?",
+   "file": "02_emails_timesheets.txt",
+   "line": "At her overtime rate of £26.10 an hour this is money we may have paid for time not worked.",
+   "must": "£26.10",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What does the outside people consultant charge to sit in for a day when the case is heard?",
+   "file": "02_emails_timesheets.txt",
+   "line": "My fee for attending a hearing is £650 a day, which is separate from your monthly retainer.",
+   "must": "£650 a day",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Acting-up allowance?",
+   "file": "02_emails_timesheets.txt",
+   "line": "Dilys Harker will act up as Workshop Lead for as long as the suspension lasts, with an allowance of £180 a month.",
+   "must": "£180 a month",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "At what social occasion did the boat owner let slip to the top boss that money had changed hands?",
+   "file": "02_emails_timesheets.txt",
+   "line": "Maren, for completeness, Aldous Finch told me at the regatta supper that he paid Nerys £1,200 in cash for the work on his tender.",
+   "must": "regatta supper",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Once she had gone off work, what were colleagues told about messaging her?",
+   "file": "03_chat_export_workshop.txt",
+   "line": "[03/06/2025 08:44] Jory: Gethin says nobody is to text her about work",
+   "must": "nobody is to text her about work",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "6mm ply: how many sheets did she take?",
+   "file": "03_chat_export_workshop.txt",
+   "line": "[03/05/2025 13:52] Nerys: me, 2 sheets for finch, ill square it with stores monday",
+   "must": "2 sheets",
+   "way": "short",
+   "also": [
+    {
+     "file": "04_notes_investigation_meeting.txt",
+     "line": "Nerys said the two sheets of plywood and a tin of varnish were to be taken from her June wages.",
+     "must": "two sheets"
+    }
+   ]
+  },
+  {
+   "q": "Where was the investigation meeting held?",
+   "file": "04_notes_investigation_meeting.txt",
+   "line": "Monday 9 June 2025, 10.00, upstairs office above the chandlery",
+   "must": "upstairs office above the chandlery",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long a break did they get to go through the gate records before any questions?",
+   "file": "04_notes_investigation_meeting.txt",
+   "line": "The meeting was adjourned for 25 minutes so that Nerys and Tobiah could read it.",
+   "must": "25 minutes",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "When did Nerys say Gethin had given her verbal permission?",
+   "file": "04_notes_investigation_meeting.txt",
+   "line": "She said Gethin had given her verbal permission in the first week of April.",
+   "must": "first week of April",
+   "way": "their words",
+   "also": [
+    {
+     "file": "03_chat_export_workshop.txt",
+     "line": "[12/04/2025 08:19] Nerys: told him by the kettle last week, he said fine as long as it doesnt get in the way",
+     "must": "last week"
+    }
+   ]
+  },
+  {
+   "q": "Who did Tobiah ask for statements to be taken from?",
+   "file": "04_notes_investigation_meeting.txt",
+   "line": "Tobiah asked for statements to be taken from Dilys Harker and Jory Bale.",
+   "must": "Dilys Harker and Jory Bale",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Since when has Gethin held the post of Yard Manager?",
+   "file": "05_witness_statement_gethin_sallow.txt",
+   "line": "I am the Yard Manager of Tidewell Marine Joinery Limited and have held that post since September 2020.",
+   "must": "September 2020",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What stopped the yard boss from tackling her on the spot when he came across the little boat?",
+   "file": "05_witness_statement_gethin_sallow.txt",
+   "line": "I did not challenge Nerys that day because I had my children in the car.",
+   "must": "I had my children in the car",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Side gate reader replaced when?",
+   "file": "05_witness_statement_gethin_sallow.txt",
+   "line": "The side gate fob reader was reported faulty to me on 12 May and was replaced on 20 May.",
+   "must": "20 May",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "After some claims were dropped, how much time was still being argued about?",
+   "file": "06_notes_disciplinary_hearing.txt",
+   "line": "The nine entries still in question came to 13 hours.",
+   "must": "13 hours",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Dilys on rounding up?",
+   "file": "06_notes_disciplinary_hearing.txt",
+   "line": "Dilys Harker's written statement said that she had never been told to round up and did not do so.",
+   "must": "never been told to round up and did not do so",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Untaken holiday paid out?",
+   "file": "07_letter_dismissal.txt",
+   "line": "You will be paid up to and including today, together with 9.5 days of holiday accrued but not taken.",
+   "must": "9.5 days",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Why was a lesser penalty passed over in favour of sacking her?",
+   "file": "07_letter_dismissal.txt",
+   "line": "I did consider a final written warning, but I rejected it because your role requires us to trust the hours you sign for yourself and for your team.",
+   "must": "requires us to trust the hours you sign",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "How long did the dismissal letter give Nerys to appeal in writing?",
+   "file": "07_letter_dismissal.txt",
+   "line": "You may appeal in writing to Oskar Lind, Managing Director, within 10 working days of the date of this letter.",
+   "must": "within 10 working days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "On what point did the person reviewing the sacking come round to her side?",
+   "file": "08_letter_appeal_outcome.txt",
+   "line": "On the plywood and varnish, I accept that you told stores you would pay for them, and I no longer find that you took materials dishonestly.",
+   "must": "no longer find that you took materials dishonestly",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "How long does a final written warning remain live?",
+   "file": "09_policy_extract.txt",
+   "line": "A final written warning remains live for twelve months.",
+   "must": "twelve months",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If someone takes timber from the stores for a job of their own, what do they pay?",
+   "file": "09_policy_extract.txt",
+   "line": "Materials taken from stores for private use are charged at cost plus 15 per cent.",
+   "must": "cost plus 15 per cent",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "CCTV kept how long?",
+   "file": "09_policy_extract.txt",
+   "line": "Closed circuit camera footage is overwritten after 31 days unless a manager asks for it to be preserved.",
+   "must": "31 days",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What job number is recorded against the hours claimed for 26 April 2025?",
+   "file": "10_overtime_reconciliation.csv",
+   "line": "T04,26 April 2025,8,4.75,J-2304,pursued,accepted by employee as error",
+   "must": "J-2304",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What account was given of the claim for 1 March 2025?",
+   "file": "10_overtime_reconciliation.csv",
+   "line": "T14,1 March 2025,4,3,none,pursued,no explanation offered",
+   "must": "no explanation offered",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Which Saturday had two witnesses who saw her on site?",
+   "file": "10_overtime_reconciliation.csv",
+   "line": "T13,29 March 2025,6,no record,J-2262,withdrawn,two witnesses saw her on site",
+   "must": "29 March 2025",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "8 March entry: why withdrawn?",
+   "file": "10_overtime_reconciliation.csv",
+   "line": "T10,8 March 2025,4,no record,J-2250,withdrawn,side gate not yet logging weekends",
+   "must": "side gate not yet logging weekends",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "What was Nerys's annual basic salary?",
+   "kind": "absent",
+   "why": "No file gives a salary figure."
+  },
+  {
+   "q": "How much compensation is being claimed in the tribunal?",
+   "kind": "absent",
+   "why": "No file states a sum claimed."
+  },
+  {
+   "q": "Tribunal hearing date?",
+   "kind": "absent",
+   "why": "No listing date appears anywhere."
+  },
+  {
+   "q": "Has she found another job since leaving?",
+   "kind": "absent",
+   "why": "Nothing after the appeal describes her later work."
+  },
+  {
+   "q": "Which pension scheme was she enrolled in?",
+   "kind": "absent",
+   "why": "Pensions are never mentioned."
+  },
+  {
+   "q": "Which law firm is acting for the company?",
+   "kind": "absent",
+   "why": "No solicitor or law firm is named."
+  },
+  {
+   "q": "Days off sick in 2025?",
+   "kind": "absent",
+   "why": "Sickness absence is never recorded."
+  },
+  {
+   "q": "Has early conciliation taken place?",
+   "kind": "absent",
+   "why": "Conciliation is never mentioned."
+  },
+  {
+   "q": "Does an insurer cover the company for the cost of defending the claim?",
+   "kind": "absent",
+   "why": "Insurance is never mentioned in the bundle."
+  },
+  {
+   "q": "How old is the apprentice?",
+   "kind": "absent",
+   "why": "Callum's age is never given."
+  },
+  {
+   "q": "What is Nerys's basic hourly rate of pay?",
+   "kind": "near miss",
+   "why": "Only the overtime rate is given."
+  },
+  {
+   "q": "How much is the monthly retainer paid to Isolde Vance?",
+   "kind": "near miss",
+   "why": "The retainer is mentioned without an amount."
+  },
+  {
+   "q": "What did the final Brannock invoice come to?",
+   "kind": "near miss",
+   "why": "Only quotes and an approved price appear, not an invoice."
+  },
+  {
+   "q": "What time did the appeal hearing finish?",
+   "kind": "near miss",
+   "why": "Closing times are given only for the investigation and disciplinary meetings."
+  },
+  {
+   "q": "On what date was the invitation to the disciplinary hearing sent to her?",
+   "kind": "near miss",
+   "why": "The policy gives a minimum notice period but no sending date is recorded."
+  },
+  {
+   "q": "What did Jory Bale say about rounding up?",
+   "kind": "near miss",
+   "why": "Only Dilys Harker is reported on rounding up."
+  },
+  {
+   "q": "What did the respirator fitting find?",
+   "kind": "near miss",
+   "why": "The chat gives the appointment but not its result."
+  },
+  {
+   "q": "Since when has Maren Toft been Operations Director?",
+   "kind": "near miss",
+   "why": "Only Gethin's start date in post is given."
+  },
+  {
+   "q": "Which boats did the two other employees repair in 2024?",
+   "kind": "near miss",
+   "why": "The repairs are mentioned but the boats are not identified."
+  },
+  {
+   "q": "On what date did Nerys send in her written appeal?",
+   "kind": "near miss",
+   "why": "Only the appeal deadline, hearing and outcome dates are given."
+  }
+ ]
+}

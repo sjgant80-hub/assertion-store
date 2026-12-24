@@ -1,0 +1,10 @@
+Invoice number,Invoice date,Service month,Hotel,Net amount GBP,VAT GBP,Gross amount GBP,Paid GBP,Status
+BR-4471,30 November 2025,November 2025,Saltmarsh House,4210.00,842.00,5052.00,5052.00,Paid 29 December 2025
+BR-4472,30 November 2025,November 2025,The Gorsefield,2980.00,596.00,3576.00,3576.00,Paid 29 December 2025
+BR-4538,31 December 2025,December 2025,Saltmarsh House,5105.00,1021.00,6126.00,4600.00,Part paid - dispute raised 9 January 2026
+BR-4539,31 December 2025,December 2025,Wyncombe Court,2240.00,448.00,2688.00,2688.00,Paid 28 January 2026
+BR-4602,31 January 2026,January 2026,Saltmarsh House,4388.00,877.60,5265.60,0.00,Unpaid - no written dispute on file
+BR-4603,31 January 2026,January 2026,The Gorsefield,3015.00,603.00,3618.00,3618.00,Paid 27 February 2026
+BR-4671,28 February 2026,February 2026,Wyncombe Court,1975.00,395.00,2370.00,0.00,Unpaid
+BR-4740,31 March 2026,March 2026,Saltmarsh House,3990.00,798.00,4788.00,0.00,Unpaid - disputed 10 April 2026
+BR-4802,30 April 2026,April 2026,All hotels,7180.00,1436.00,8616.00,0.00,Unpaid

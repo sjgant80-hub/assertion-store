@@ -1,0 +1,370 @@
+{
+ "answerable": [
+  {
+   "q": "Whom does the Will appoint to be executors and trustees?",
+   "file": "01_will.txt",
+   "line": "I appoint my niece Cressida Jane Orme and my solicitor Tobias Renshaw of Renshaw Hale LLP to be my executors and trustees.",
+   "must": "Cressida Jane Orme and my solicitor Tobias Renshaw",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What did the old lady want done with her remains?",
+   "file": "01_will.txt",
+   "line": "I wish to be cremated and for my ashes to be scattered on Haddow Fell.",
+   "must": "cremated and for my ashes to be scattered on Haddow Fell",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Survivorship period?",
+   "file": "01_will.txt",
+   "line": "I give the residue of my estate to my trustees to hold, after paying my debts, funeral and testamentary expenses, for such of Cressida and Rupert as survive me by 28 days, in equal shares.",
+   "must": "28 days",
+   "way": "short",
+   "also": [
+    {
+     "file": "01_will.txt",
+     "line": "If either Cressida or Rupert dies before me or does not survive me by 28 days, that share shall pass to his or her children who reach the age of 21.",
+     "must": "28 days"
+    }
+   ]
+  },
+  {
+   "q": "On what condition does Stanley Grice receive the £1,000 legacy?",
+   "file": "01_will.txt",
+   "line": "to my neighbour Stanley Grice the sum of £1,000 if he is still looking after my dog at my death, or has agreed to do so;",
+   "must": "if he is still looking after my dog at my death, or has agreed to do so",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Had one of the two main heirs died first, how old would that person's kids have to be to inherit?",
+   "file": "01_will.txt",
+   "line": "If either Cressida or Rupert dies before me or does not survive me by 28 days, that share shall pass to his or her children who reach the age of 21.",
+   "must": "the age of 21",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Can a solicitor executor bill for lay work?",
+   "file": "01_will.txt",
+   "line": "Any executor who is a solicitor may charge for work done, including work that a lay person could have done.",
+   "must": "may charge",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "After the codicil, what sum does Imogen receive?",
+   "file": "02_codicil.txt",
+   "line": "In clause 5.1 of my Will the sum of £5,000 is replaced by the sum of £8,000.",
+   "must": "£8,000",
+   "way": "their words",
+   "also": [
+    {
+     "file": "04_letter_to_beneficiary.txt",
+     "line": "Under her will, as altered by a codicil, you are to receive £8,000 free of inheritance tax.",
+     "must": "£8,000"
+    }
+   ]
+  },
+  {
+   "q": "If one of the two people running the estate drops out, who now steps in?",
+   "file": "02_codicil.txt",
+   "line": "In clause 3 of my Will the name of Dr Alun Prydderch is replaced by that of my accountant Beatrix Anand, Dr Prydderch having moved to New Zealand.",
+   "must": "Beatrix Anand",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who is given the Bechstein upright piano under the codicil?",
+   "file": "02_codicil.txt",
+   "line": "I revoke clause 6 of my Will and give my Bechstein upright piano to the Music Department of St Wilfrid's School, Nether Ashby.",
+   "must": "Music Department of St Wilfrid's School",
+   "way": "their words",
+   "also": [
+    {
+     "file": "10_asset_schedule.csv",
+     "line": "9,Bechstein upright piano,2800,Specific gift to school,delivered",
+     "must": "school"
+    }
+   ]
+  },
+  {
+   "q": "How old was she when she passed away?",
+   "file": "03_attendance_notes.txt",
+   "line": "Cressida told me that her aunt died at St Anne's Hospice on 26 February 2025, aged 91.",
+   "must": "91",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Empty house: cover restricted after?",
+   "file": "03_attendance_notes.txt",
+   "line": "I advised her to tell the house insurer at once, because most policies restrict cover once a property has stood empty for 30 days.",
+   "must": "30 days",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "When did Honor make the gift of £20,000 to Rupert?",
+   "file": "03_attendance_notes.txt",
+   "line": "She reported that Honor had made a gift of £20,000 to Rupert in June 2021 towards a boat.",
+   "must": "June 2021",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long do they have to redirect an inheritance so that the taxman treats it as the aunt's own gift?",
+   "file": "03_attendance_notes.txt",
+   "line": "I explained that a variation must be signed within two years of the date of death to be read back for tax purposes.",
+   "must": "within two years",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Tax on estate income, roughly?",
+   "file": "03_attendance_notes.txt",
+   "line": "She estimates the tax on estate income at about £900, mostly on the mill dividend.",
+   "must": "about £900",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What identification will Miss Fairclough need to send before payment?",
+   "file": "04_letter_to_beneficiary.txt",
+   "line": "Before payment we will need a certified copy of your passport and a recent utility bill.",
+   "must": "certified copy of your passport and a recent utility bill",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How soon after probate do those running the estate hope to hand over the money gifts?",
+   "file": "04_letter_to_beneficiary.txt",
+   "line": "The executors expect to pay the cash legacies within six months of the grant.",
+   "must": "within six months of the grant",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Escape of water excess?",
+   "file": "05_email_correspondence.txt",
+   "line": "I have notified the insurer, and they say the excess for escape of water is £750.",
+   "must": "£750",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "At what probate value may Rupert have the long case clock?",
+   "file": "05_email_correspondence.txt",
+   "line": "Rupert, Cressida has no objection, and you may have the clock at the probate value of £1,850 set against your share of residue.",
+   "must": "£1,850",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What health problem has put the neighbour off keeping the old motor?",
+   "file": "05_email_correspondence.txt",
+   "line": "Dear Miss Kole, about the Traveller, I do not drive since my cataracts and I would sooner not have it.",
+   "must": "cataracts",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "What was the open market value of Larchfield at the date of death?",
+   "file": "06_valuation_larchfield.txt",
+   "line": "In my opinion the open market value of the freehold interest at 26 February 2025 was £465,000.",
+   "must": "£465,000",
+   "way": "their words",
+   "also": [
+    {
+     "file": "10_asset_schedule.csv",
+     "line": "1,Larchfield house,465000,Specific gift to Rupert,assent drafted",
+     "must": "465000"
+    }
+   ]
+  },
+  {
+   "q": "What figure might an agent reasonably put the house on the market at?",
+   "file": "06_valuation_larchfield.txt",
+   "line": "An estate agent marketing the house in its present state might reasonably suggest an asking price of £485,000.",
+   "must": "£485,000",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "What balance is payable on the funeral account, and by when?",
+   "file": "07_funeral_account.txt",
+   "line": "The balance of £3,610 is payable within 30 days of the invoice date.",
+   "must": "£3,610 is payable within 30 days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Where are her ashes being looked after for now?",
+   "file": "07_funeral_account.txt",
+   "line": "The ashes are being held at our premises on Station Road until the family is ready to collect them.",
+   "must": "premises on Station Road",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Deed: how much per child?",
+   "file": "08_deed_of_variation.txt",
+   "line": "The Will shall take effect as if it contained a gift of £25,000 to each of Felix Orme and Matilda Orme, payable out of the Original Beneficiary's share of residue.",
+   "must": "£25,000",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What interim distribution do the executors propose, and when?",
+   "file": "09_letter_residuary_update.txt",
+   "line": "The executors propose an interim distribution of £60,000 to each of you on 1 December.",
+   "must": "£60,000 to each of you on 1 December",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How much is being kept back until the taxman has had the last word?",
+   "file": "09_letter_residuary_update.txt",
+   "line": "We will hold back a reserve of £15,000 until the Revenue has confirmed the income tax and capital gains position for the period of administration.",
+   "must": "£15,000",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Premium Bonds figure?",
+   "file": "10_asset_schedule.csv",
+   "line": "5,Premium Bonds,22500,Residue,encashed",
+   "must": "22500",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the date of death value of the Fernbank Building Society savings?",
+   "file": "10_asset_schedule.csv",
+   "line": "2,Fernbank Building Society savings,48312.55,Residue,closed and received",
+   "must": "48312.55",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How many shares in the mill company did she hold?",
+   "file": "10_asset_schedule.csv",
+   "line": "4,Ashby Water Mill Limited shares (1200 ordinary),54000,Residue,awaiting director approval",
+   "must": "1200",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Care fees refund?",
+   "file": "10_asset_schedule.csv",
+   "line": "12,Care fees refund from St Anne's,1180,Residue,received",
+   "must": "1180",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "Had she made a lasting power of attorney?",
+   "kind": "absent",
+   "why": "No power of attorney is mentioned."
+  },
+  {
+   "q": "What did Mrs Pellington do for a living?",
+   "kind": "absent",
+   "why": "Her occupation is never stated."
+  },
+  {
+   "q": "Cryptocurrency or online accounts?",
+   "kind": "absent",
+   "why": "No digital assets are mentioned."
+  },
+  {
+   "q": "Has a notice to creditors been placed?",
+   "kind": "absent",
+   "why": "No statutory notice appears."
+  },
+  {
+   "q": "Who supplies the gas and electricity at the house?",
+   "kind": "absent",
+   "why": "No utility supplier is named."
+  },
+  {
+   "q": "Has anyone questioned whether she was of sound mind when she signed?",
+   "kind": "absent",
+   "why": "Capacity is never raised."
+  },
+  {
+   "q": "How much inheritance tax was paid?",
+   "kind": "absent",
+   "why": "No inheritance tax figure appears."
+  },
+  {
+   "q": "Was the residence nil rate band claimed?",
+   "kind": "absent",
+   "why": "Tax allowances are never discussed."
+  },
+  {
+   "q": "National Insurance number of the deceased?",
+   "kind": "absent",
+   "why": "No National Insurance number appears in any file."
+  },
+  {
+   "q": "Council tax band?",
+   "kind": "absent",
+   "why": "Council tax is never mentioned."
+  },
+  {
+   "q": "On what date were the Water Mill shares sold?",
+   "kind": "near miss",
+   "why": "They are still awaiting director approval."
+  },
+  {
+   "q": "How much did the Morris Traveller fetch when it was sold?",
+   "kind": "near miss",
+   "why": "The car is valued but no sale is recorded."
+  },
+  {
+   "q": "When was Larchfield actually transferred into Rupert's name?",
+   "kind": "near miss",
+   "why": "The assent is only drafted."
+  },
+  {
+   "q": "What did the churchwarden say about the sovereigns?",
+   "kind": "near miss",
+   "why": "Cressida has written but no reply is filed."
+  },
+  {
+   "q": "What was the asking price of Fern House?",
+   "kind": "near miss",
+   "why": "Only its sale price is given."
+  },
+  {
+   "q": "When were the ashes scattered on the fell?",
+   "kind": "near miss",
+   "why": "Only a wish to wait until spring is recorded."
+  },
+  {
+   "q": "What is the hourly rate charged by the firm?",
+   "kind": "near miss",
+   "why": "Fees to date and time engaged are given but no rate."
+  },
+  {
+   "q": "How much was lent to the village hall?",
+   "kind": "near miss",
+   "why": "A possible loan is mentioned with no amount or writing."
+  },
+  {
+   "q": "On what date was Imogen paid her legacy?",
+   "kind": "near miss",
+   "why": "Only the expected timing of payment is given."
+  },
+  {
+   "q": "What will the final share of residue be for each of the two?",
+   "kind": "near miss",
+   "why": "Only an interim distribution is proposed."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+Security and Risk Committee
+Minutes of the meeting held on Wednesday 18 June 2025
+
+Attending: Farida Nwosu (chair), Piet Verhagen, Lachlan Amory (Chief Technology Officer), Suki Ramanathan (Platform Lead), Joel Mbeki (Support Manager)
+Apologies: Rosalind Tey (Finance Director)
+
+1. Actions from last meeting
+
+The quarterly restore test for April to June was completed on 3 June and the database came back in 52 minutes.
+Joel's action to rewrite the call handling script was carried over to September.
+
+2. Penetration test
+
+Farida reported that High 1 was fixed on 2 June.
+High 2 will miss the 30 day target because the virus scanning service needs a new contract.
+Farida approved an exception until 31 July, on condition that referral uploads are held in quarantine and opened only in a viewer.
+
+3. Change approval
+
+The committee agreed that from 1 July every production change needs approval from a second engineer who did not write it.
+Emergency changes may be approved after the event, provided that this happens by the end of the next working day.
+
+4. Risk register
+
+The risk of a single person holding knowledge of the SMS gateway integration was raised from medium to high.
+Lachlan will arrange for a second engineer to be trained by 30 September.
+
+5. Customer audit
+
+Cresswold Hospital Trust has asked to audit us in October.
+The committee agreed that Piet will lead on it.
+
+6. Any other business
+
+Suki asked for a budget of £18,000 for a second monitoring tool.
+The committee declined the request and asked her to show what the current tool cannot do.
+
+Next meeting: 17 September 2025

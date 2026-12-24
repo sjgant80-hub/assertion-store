@@ -1,0 +1,9 @@
+Account,Role,System,Review date,Reviewer,Decision,Note
+s.ramanathan,Platform Lead,Booking database,26 June 2025,Lachlan Amory,keep,hardware key confirmed
+d.okafor,Developer,Booking database,26 June 2025,Suki Ramanathan,remove,moved to mobile team in April
+m.halloran,Support agent,Clinic staff portal,26 June 2025,Joel Mbeki,keep,read only
+t.vale,Contract developer,Source code repository,27 June 2025,Lachlan Amory,remove,contract ended 30 May
+breakglass-01,Emergency account,Booking database,27 June 2025,Farida Nwosu,keep,sealed and unused this quarter
+r.tey,Finance Director,Finance and invoicing system,30 June 2025,Lachlan Amory,keep,approves payments
+k.brandt,Support agent,Support ticketing tool,30 June 2025,Joel Mbeki,reduce,administrator rights not needed
+j.pereira,Developer,Partner API,30 June 2025,Suki Ramanathan,keep,on call rota

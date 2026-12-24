@@ -1,0 +1,56 @@
+Marrowfield Cheese Packing Ltd
+Internal Audit Report: Goods-in and Traceability
+Audit dates: 11 and 12 August 2026
+Auditor: Ines Carvalho
+Areas audited: goods-in bay, cold room B, the dispatch office
+
+1. Summary
+The audit found one major and three minor non-conformances.
+Overall the traceability system worked, and a test batch of Ashgill cheddar was traced from intake to dispatch in two hours and forty minutes.
+
+2. Major non-conformance
+Three deliveries from Brindle Haulage in July were accepted without a trailer temperature printout.
+The goods-in operative said the drivers had told him the printer was broken.
+Corrective action is that no chilled load is unloaded without either a printout or a core probe reading on every pallet.
+The owner of this action is Tom Whitlock and it is due by 28 August 2026.
+
+3. Minor non-conformances
+The calibration sticker on hand-held thermometer number 4 had expired on 31 July.
+Two pallets in cold room B had no intake label.
+The red cage lock was broken and the cage was standing open.
+
+4. Observations
+The goods-in bay floor drain was slow to clear and may harbour bacteria if not attended to.
+Staff interviewed knew the refusal temperature but two of the three did not know the quarantine band.
+
+5. Follow-up
+The next internal audit of goods-in is planned for February 2027.
+A copy of this report goes to the Managing Director and the Technical Manager only.
+
+
+Attached follow-up memo
+
+Marrowfield Cheese Packing Ltd
+Memo
+
+To: All managers and shift leads
+From: Callum Reyes, Technical Manager
+Date: 3 September 2026
+Re: Document control and changes following the August audit
+
+From today only the Technical Manager may issue or amend a procedure, and the old copy must be withdrawn from the floor the same day.
+Uncontrolled photocopies found on the floor will be removed and destroyed.
+The Quality Coordinator holds the master list of documents and their version numbers.
+
+Following the August audit, the retention period for temperature records increases from three years to four years, with immediate effect.
+POL-01 will be reissued as Version 5 at its next review, and until then this memo takes precedence over section 6 on temperature records.
+The retention period for calibration certificates does not change.
+
+A new lock has been ordered for the red cage and will be fitted by 18 September.
+Until it is fitted, nut ingredients are to be moved to the lockable cabinet in the laboratory overnight.
+
+Deviation book pages are numbered and must never be torn out.
+Mistakes are to be struck through with a single line, initialled and dated.
+Correction fluid is banned on all food safety records.
+
+If a record is found to be missing, tell the Quality Coordinator the same day rather than filling it in from memory.

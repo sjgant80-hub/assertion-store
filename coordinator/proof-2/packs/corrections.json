@@ -1,0 +1,21 @@
+[
+ {
+  "pack": "records",
+  "q": "Which line are nut-containing cheeses cut on?",
+  "add": {
+   "file": "POL-02_allergen_management.txt",
+   "line": "Line 3 runs nut products last in the day, followed by a full wet clean.",
+   "must": "Line 3"
+  },
+  "why": "The next line of the same policy names the line that runs nut products as well."
+ },
+ {
+  "pack": "matter",
+  "q": "What did the outside expert think was wrong with the plant on the day of the tour?",
+  "strike": {
+   "file": "08_File_note_and_timetable_July.txt",
+   "line": "His headline view is that the plant was running at about 118 per cent of its practical drying capacity during the winter."
+  },
+  "why": "It is the view in his report of five weeks later, and the question asks what he thought on the day."
+ }
+]

@@ -1,0 +1,36 @@
+Penetration Test, Summary for Management
+Client: Orrery Clinic Bookings Limited
+Testing firm: Halewick Assurance
+Testing window: 5 to 16 May 2025
+Lead tester: Owen Brathwaite
+
+Scope
+
+The test covered the public booking web application, the clinic staff portal and the partner API.
+The mobile application was excluded because a new release was due in July.
+No social engineering or denial of service testing was performed.
+Testing was carried out against the staging environment, loaded with synthetic patient records.
+
+Findings
+
+One critical, two high, four medium and six low findings were raised.
+
+Critical: an authenticated user of one clinic could read appointment notes belonging to another clinic by changing a booking reference in the partner API.
+We found no evidence in the logs supplied to us that this had been exploited.
+The development team deployed a fix on 14 May and we retested it successfully on 15 May.
+
+High 1: the staff portal did not end a session when the user changed their password.
+
+High 2: the file upload for referral letters accepted a script disguised as a PDF, although it could not be executed on the server.
+
+Medium findings included missing rate limiting on the password reset page and an outdated JavaScript library on the booking page.
+
+Retest
+
+A retest of the high findings is included in the fee and will be booked once the client reports them fixed.
+The retest fee for medium and low findings is £1,400 and is quoted separately.
+
+Opinion
+
+The overall rating is Needs Improvement, mainly because of the tenant separation failure.
+We recommend that automated authorisation tests are added to the build pipeline so that this class of fault cannot return unnoticed.

@@ -1,0 +1,32 @@
+Marrowfield Cheese Packing Ltd
+Procedure POL-03: Customer Complaints, Withdrawal and Recall
+Version 5, 14 April 2026
+
+1. Receiving complaints
+All complaints are passed to the Quality Coordinator, who gives each a number in the complaints log.
+An acknowledgement is sent to the customer within two working days.
+A full written response is due within fourteen calendar days of receipt.
+Where laboratory results are awaited, the Quality Coordinator sends a holding letter and agrees a new date with the customer.
+
+2. Categories
+Category A covers any foreign body, allergen or illness allegation.
+Category B covers quality faults such as mould, damaged seals or wrong weight.
+Category C covers service matters such as late delivery or paperwork errors.
+Category A complaints are reported to the Managing Director on the day they are received.
+
+3. Credit
+The Sales Manager may authorise a credit note of up to 500 pounds without further approval.
+Credits above 500 pounds require the signature of the Finance Director.
+
+4. Withdrawal and recall
+A withdrawal removes product from the trade before it reaches consumers, while a recall asks consumers to return it.
+Only the Managing Director may order a recall, and in the Managing Director's absence the Operations Director may do so.
+The Technical Manager notifies the local authority food safety team within 24 hours of a decision to recall.
+Retail customers must be telephoned before any written recall notice is sent.
+
+5. Mock recall
+A mock recall is carried out twice a year, in May and November.
+The target is to account for at least 99.5 per cent of the batch within four hours.
+
+6. Retention
+Complaint files are kept for five years after closure.

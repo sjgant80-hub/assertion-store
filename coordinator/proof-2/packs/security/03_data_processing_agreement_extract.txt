@@ -1,0 +1,41 @@
+Data Processing Agreement
+Extract from the standard terms between the Customer (controller) and Orrery Clinic Bookings Limited (processor)
+Template version 3.1, March 2025
+
+4. Instructions
+
+4.1 The Processor shall process personal data only on the documented instructions of the Controller.
+4.2 The Processor shall not use personal data to train machine learning models.
+
+6. Sub-processors
+
+6.1 The Controller gives general authorisation for the sub-processors listed in the published register.
+6.2 The Processor shall give at least 30 days' notice before adding or replacing a sub-processor.
+6.3 The Controller may object within 14 days of that notice on reasonable data protection grounds.
+6.4 If an objection cannot be resolved, the Controller may terminate the affected service without penalty and receive a pro rata refund of fees paid in advance.
+
+7. Personal data breaches
+
+7.1 The Processor shall notify the Controller of a personal data breach without undue delay and in any event within 24 hours of becoming aware of it.
+7.2 The notification shall describe the nature of the breach, the categories of data affected and the measures taken.
+7.3 The Processor shall not notify the regulator or data subjects on the Controller's behalf unless instructed in writing to do so.
+
+8. Data subject requests
+
+8.1 The Processor shall forward any request received from a data subject to the Controller within two working days.
+
+9. Audit
+
+9.1 The Controller may audit the Processor once in any twelve month period on 20 working days' notice.
+9.2 A further audit is permitted following a personal data breach.
+9.3 Each party bears its own audit costs unless the audit reveals a material failure by the Processor.
+
+10. Location
+
+10.1 Personal data shall be stored in the United Kingdom, with encrypted backup copies held in the European Economic Area.
+10.2 Support staff shall not access Controller data from outside the United Kingdom without prior written approval.
+
+12. Liability
+
+12.1 The Processor's total liability for breaches of this agreement is limited to 150 per cent of the fees paid in the preceding twelve months.
+12.2 The limit does not apply to deliberate misconduct.

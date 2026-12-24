@@ -1,0 +1,44 @@
+Orrery Clinic Bookings Limited
+Backup and Data Retention Procedure
+Reference OCB-PR-014, revision C, effective 1 April 2025
+
+1. Purpose
+
+1.1 This procedure sets out what is backed up, for how long data is kept and how it is destroyed.
+
+2. Backups
+
+2.1 The booking database is backed up in full every night at 01:00 and transaction logs are shipped every five minutes.
+2.2 Nightly backups are kept for 35 days and then deleted automatically.
+2.3 A monthly snapshot is kept for twelve months.
+2.4 Backups are copied to a second region, in Dublin, while the primary region is London.
+2.5 Backup copies are immutable for 14 days, during which nobody, including administrators, can delete them.
+
+3. Restoration
+
+3.1 The recovery point objective for the booking service is 15 minutes.
+3.2 The recovery time objective for the booking service is four hours.
+3.3 A test restore of the database is performed every quarter by the platform team and the result is recorded in the change log.
+3.4 The last full disaster recovery exercise, on 6 March 2025, restored service in three hours and ten minutes.
+
+4. Retention
+
+4.1 Appointment records are retained for 24 months after the appointment date unless the customer instructs a shorter period.
+4.2 Call recordings from the support desk are deleted after 90 days.
+4.3 Application logs are kept for 30 days, whereas security audit logs are kept for one year.
+4.4 Financial records relating to customer invoices are retained for six years.
+4.5 Unsuccessful job applications are deleted after six months.
+
+5. Deletion at end of contract
+
+5.1 When a customer contract ends we offer an export of their data in CSV form for 30 days.
+5.2 Live data is then deleted within a further 30 days, and it leaves the backups as they expire in the normal cycle.
+5.3 A certificate of deletion is issued on request and is signed by the Data Protection Officer.
+
+6. Disposal of equipment
+
+6.1 Failed or retired laptop drives are shredded by our disposal contractor, who provides a serial-numbered destruction certificate.
+
+7. Legal holds
+
+7.1 A legal hold suspends deletion for the records it names and can only be applied or lifted by the Data Protection Officer.

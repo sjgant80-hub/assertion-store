@@ -11,6 +11,7 @@ import { join, normalize, extname, sep, resolve } from 'node:path';
 import { chrome } from './walk/chrome.mjs';
 import { setOf } from '../coordinator/desk.mjs';
 import { PACKS, filesOf, measure, ruling } from '../coordinator/proof-2/score.mjs';
+import { corrected } from '../coordinator/proof-2/labels.mjs';
 import { file } from '../coordinator/proof-2/words.mjs';
 
 const ROOT = normalize(join(import.meta.dirname, '..')), PROOF = process.env.PROOF ? resolve(process.env.PROOF) : join(ROOT, 'coordinator', 'proof-2'), at = (...f) => join(PROOF, ...f), json = (f) => JSON.parse(readFileSync(f, 'utf8'));
@@ -30,14 +31,15 @@ export async function read(name, models) {
 }
 
 async function result() {
-  const packs = names.map((name) => ({ name, pages: json(at('packs', `${name}.pages.json`)), ...json(at('packs', `${name}.questions.json`)), readings: json(at('readings', `${name}.json`)) }));
+  const audit = existsSync(at('packs', 'corrections.json')) ? json(at('packs', 'corrections.json')) : [];     // the locked question files are never edited: what the audit corrected stands beside them
+  const packs = names.map((name) => ({ name, pages: json(at('packs', `${name}.pages.json`)), ...corrected(json(at('packs', `${name}.questions.json`)), audit, name), readings: json(at('readings', `${name}.json`)) }));
   const second = Object.fromEntries(names.filter((n) => existsSync(at('node', `${n}.json`))).map((n) => [n, json(at('node', `${n}.json`))])), traffic = packs.map((p) => p.readings.traffic).reduce((a, b) => ({ requests: a.requests + b.requests, elsewhere: a.elsewhere + b.elsewhere, bodies: a.bodies + b.bodies }));
   const measured = await measure(packs, second, traffic, setOf); return { ...measured, claims: ruling(measured) };
 }
 
 // what must never change after the seal, and the kernels as they stood then: a kernel may be mended later, and then --check shows that it still gives this very result
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)])), rel = (f) => f.slice(ROOT.length + 1).split(sep).join('/');
-const fixed = () => [at('CLAIMS.md'), at('AUDIT.md'), at('score.mjs'), ...walk(at('packs'))].map(rel).sort();
+const fixed = () => [at('CLAIMS.md'), at('AUDIT.md'), at('score.mjs'), at('labels.mjs'), ...walk(at('packs'))].map(rel).sort();
 const KERNELS = ['reading', 'kind', 'other', 'ladder', 'desk', 'worker'].map((k) => `coordinator/${k}.mjs`).concat('coordinator/readers.js', 'coordinator/models.json', 'coordinator/vendor/SOURCE.json', 'coordinator/proof-2/reread.mjs', 'coordinator/proof-2/node.mjs', 'record/record.mjs');
 const marks = (list) => Object.fromEntries(list.map((f) => [f, lf(join(ROOT, f))]));
 

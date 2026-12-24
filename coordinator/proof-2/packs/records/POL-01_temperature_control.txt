@@ -1,0 +1,36 @@
+Marrowfield Cheese Packing Ltd
+Procedure POL-01: Temperature Control
+Version 4, approved by the Technical Manager on 8 January 2026
+
+1. Scope
+This procedure covers the goods-in bay, cold room A, cold room B, the cutting hall and the dispatch chiller.
+It does not cover the staff canteen fridge, which is checked weekly by the office administrator.
+
+2. Limits
+Cold rooms A and B must be held between 1 and 5 degrees Celsius.
+The cutting hall must not exceed 12 degrees Celsius while product is on the lines.
+The dispatch chiller has an upper limit of 6 degrees Celsius.
+Chilled deliveries are accepted at goods-in only if the product core temperature is 6 degrees Celsius or below.
+A delivery measured between 6 and 8 degrees Celsius may be held in quarantine for a decision by the Technical Manager.
+A delivery measured above 8 degrees Celsius is refused at the bay and returned on the same vehicle.
+
+3. Monitoring
+Wireless probes record the cold room temperatures every ten minutes.
+The shift lead checks and initials the probe dashboard at the start and end of every shift.
+If the wireless system fails, manual readings are taken every two hours and written on form TC-3.
+Hand-held thermometers are calibrated monthly against the reference probe kept in the laboratory cupboard.
+The reference probe itself is sent for external calibration once a year, each September.
+
+4. Excursions
+A cold room alarm sounds after the limit has been exceeded for 30 minutes.
+The shift lead must telephone the Technical Manager if an excursion lasts longer than one hour.
+Product exposed to more than 8 degrees Celsius for over four hours is destroyed unless the Technical Manager signs a written risk assessment releasing it.
+Every excursion is entered in the deviation book on the day it happens.
+
+5. Out of hours
+The alarm monitoring company calls the duty manager first and the Operations Director second.
+The duty manager must attend site within 45 minutes of the call.
+
+6. Records
+Temperature records are kept for three years from the date of the reading.
+Calibration certificates are kept for six years.

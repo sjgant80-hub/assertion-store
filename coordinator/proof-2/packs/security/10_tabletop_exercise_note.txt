@@ -1,0 +1,23 @@
+Tabletop exercise, write-up
+Thursday 11 September 2025, run by Farida Nwosu
+
+Scenario
+
+We imagined that a support agent's account had been taken over on a Friday evening and used to export a clinic's patient list.
+The exercise ran for two hours and involved platform, support, the Data Protection Officer and one director.
+
+What went well
+
+The on-call engineer disabled the account within nine minutes of the first alert in the scenario.
+Joel had an up to date contact list for every customer on his phone, which saved a lot of time.
+
+What did not
+
+Nobody could say who was allowed to speak to a journalist, and we agreed that only the Chief Executive, Annelie Frost, may do so.
+The draft customer notification template still gave a 72 hour deadline, which is wrong for our contracts and has to be corrected.
+The export button in the staff portal has no limit on the number of records, and Lachlan will add a cap of 500 records per export by the end of October.
+
+Other actions
+
+Piet will print the incident plan and keep one copy off site, because our only copy sits on the file share.
+The next exercise is planned for March 2026 and will simulate the loss of the London region.

@@ -1,0 +1,346 @@
+{
+ "answerable": [
+  {
+   "q": "If someone keeps typing the wrong password, how long are they shut out?",
+   "file": "01_information_security_policy.txt",
+   "line": "An account is locked for 30 minutes after six failed sign-in attempts.",
+   "must": "30 minutes",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Minimum password length?",
+   "file": "01_information_security_policy.txt",
+   "line": "Passwords must be at least 14 characters long and are not forced to expire unless compromise is suspected.",
+   "must": "14 characters",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Within how long must critical vulnerabilities be fixed?",
+   "file": "01_information_security_policy.txt",
+   "line": "Critical vulnerabilities must be fixed within 7 days of being confirmed.",
+   "must": "within 7 days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Who does the Data Protection Officer report to?",
+   "file": "01_information_security_policy.txt",
+   "line": "The Data Protection Officer is Piet Verhagen, who reports to the board and not to the Head of Information Security.",
+   "must": "the board",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If somebody is sacked, how quickly are their logins taken away?",
+   "file": "01_information_security_policy.txt",
+   "line": "Access for a leaver is removed by the end of their last working day, and within one hour where the departure is involuntary.",
+   "must": "within one hour",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Break-glass use: write-up due?",
+   "file": "01_information_security_policy.txt",
+   "line": "Any use of the break-glass account raises an alert to the Head of Information Security and must be explained in writing within 24 hours.",
+   "must": "within 24 hours",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How long are nightly backups kept?",
+   "file": "02_backup_and_retention_procedure.txt",
+   "line": "Nightly backups are kept for 35 days and then deleted automatically.",
+   "must": "35 days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "RTO for booking service?",
+   "file": "02_backup_and_retention_procedure.txt",
+   "line": "The recovery time objective for the booking service is four hours.",
+   "must": "four hours",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Which city holds the spare copies in case the main site is lost?",
+   "file": "02_backup_and_retention_procedure.txt",
+   "line": "Backups are copied to a second region, in Dublin, while the primary region is London.",
+   "must": "Dublin",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "When do recordings of phone calls to the help line get wiped?",
+   "file": "02_backup_and_retention_procedure.txt",
+   "line": "Call recordings from the support desk are deleted after 90 days.",
+   "must": "after 90 days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "How long does the Controller have to object to a new sub-processor after notice?",
+   "file": "03_data_processing_agreement_extract.txt",
+   "line": "The Controller may object within 14 days of that notice on reasonable data protection grounds.",
+   "must": "within 14 days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Barring deliberate wrongdoing, what is the most the supplier could be made to pay if it broke the data terms?",
+   "file": "03_data_processing_agreement_extract.txt",
+   "line": "The Processor's total liability for breaches of this agreement is limited to 150 per cent of the fees paid in the preceding twelve months.",
+   "must": "150 per cent of the fees paid in the preceding twelve months",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "May patients' details be fed into building AI models?",
+   "file": "03_data_processing_agreement_extract.txt",
+   "line": "The Processor shall not use personal data to train machine learning models.",
+   "must": "shall not",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Breach: tell customer within?",
+   "file": "03_data_processing_agreement_extract.txt",
+   "line": "The Processor shall notify the Controller of a personal data breach without undue delay and in any event within 24 hours of becoming aware of it.",
+   "must": "within 24 hours",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Which testing firm carried out the penetration test?",
+   "file": "04_penetration_test_report_summary.txt",
+   "line": "Testing firm: Halewick Assurance",
+   "must": "Halewick Assurance",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why did the hired hackers not look at the phone app?",
+   "file": "04_penetration_test_report_summary.txt",
+   "line": "The mobile application was excluded because a new release was due in July.",
+   "must": "a new release was due in July",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Was there any evidence that the critical finding had been exploited?",
+   "file": "04_penetration_test_report_summary.txt",
+   "line": "We found no evidence in the logs supplied to us that this had been exploited.",
+   "must": "no evidence",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Fee to retest mediums and lows?",
+   "file": "04_penetration_test_report_summary.txt",
+   "line": "The retest fee for medium and low findings is £1,400 and is quoted separately.",
+   "must": "£1,400",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How long did the April to June quarterly restore test take to bring the database back?",
+   "file": "05_security_committee_minutes.txt",
+   "line": "The quarterly restore test for April to June was completed on 3 June and the database came back in 52 minutes.",
+   "must": "52 minutes",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "The flaw in file uploading was given extra time to be put right, up to what date?",
+   "file": "05_security_committee_minutes.txt",
+   "line": "Farida approved an exception until 31 July, on condition that referral uploads are held in quarantine and opened only in a viewer.",
+   "must": "31 July",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Emergency change: approve by when?",
+   "file": "05_security_committee_minutes.txt",
+   "line": "Emergency changes may be approved after the event, provided that this happens by the end of the next working day.",
+   "must": "by the end of the next working day",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What held up the move to the new texting firm?",
+   "file": "06_emails_change_hosting_and_messaging.txt",
+   "line": "The cutover has slipped to 15 September because the delivery receipts were coming back in the wrong format.",
+   "must": "delivery receipts were coming back in the wrong format",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Why was the lost laptop not logged as a personal data breach?",
+   "file": "06_emails_change_hosting_and_messaging.txt",
+   "line": "I have logged it as a security incident but not a personal data breach, given the encryption and the wipe.",
+   "must": "given the encryption and the wipe",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Log store owner?",
+   "file": "07_asset_register.csv",
+   "line": "A-08,Central log store,Farida Nwosu,London cloud region,Confidential,3",
+   "must": "Farida Nwosu",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Which sub-processor has no certification held?",
+   "file": "08_sub_processors.csv",
+   "line": "Cobalt Ledger,Invoicing,Clinic billing contacts,United Kingdom,none,1 May 2026",
+   "must": "Cobalt Ledger",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "When is the Northgrain Cloud contract renewal?",
+   "file": "08_sub_processors.csv",
+   "line": "Northgrain Cloud,Hosting and backups,All appointment data,London and Dublin,ISO 27001 and SOC 2 Type II,31 March 2027",
+   "must": "31 March 2027",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "k.brandt: why cut back?",
+   "file": "09_access_review_q2.csv",
+   "line": "k.brandt,Support agent,Support ticketing tool,30 June 2025,Joel Mbeki,reduce,administrator rights not needed",
+   "must": "administrator rights not needed",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Why was the outside programmer's way into the code store taken away?",
+   "file": "09_access_review_q2.csv",
+   "line": "t.vale,Contract developer,Source code repository,27 June 2025,Lachlan Amory,remove,contract ended 30 May",
+   "must": "contract ended 30 May",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "If the press rings after a leak, who is allowed to answer them?",
+   "file": "10_tabletop_exercise_note.txt",
+   "line": "Nobody could say who was allowed to speak to a journalist, and we agreed that only the Chief Executive, Annelie Frost, may do so.",
+   "must": "Annelie Frost",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Planned cap on records per export?",
+   "file": "10_tabletop_exercise_note.txt",
+   "line": "The export button in the staff portal has no limit on the number of records, and Lachlan will add a cap of 500 records per export by the end of October.",
+   "must": "500 records",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "How much cyber insurance cover do you hold?",
+   "kind": "absent",
+   "why": "Insurance is never mentioned."
+  },
+  {
+   "q": "Is there a bug bounty programme?",
+   "kind": "absent",
+   "why": "No bounty scheme appears in any file."
+  },
+  {
+   "q": "Which antivirus product runs on staff laptops?",
+   "kind": "absent",
+   "why": "No endpoint protection product is named."
+  },
+  {
+   "q": "How are visitors to the office signed in?",
+   "kind": "absent",
+   "why": "Physical security is not covered."
+  },
+  {
+   "q": "Uptime guarantee?",
+   "kind": "absent",
+   "why": "No availability commitment is stated."
+  },
+  {
+   "q": "Can clinics use single sign-on to get into the portal?",
+   "kind": "absent",
+   "why": "Single sign-on is never mentioned."
+  },
+  {
+   "q": "How many people does the company employ?",
+   "kind": "absent",
+   "why": "No headcount is given."
+  },
+  {
+   "q": "Has a data protection impact assessment been carried out?",
+   "kind": "absent",
+   "why": "Impact assessments are never mentioned."
+  },
+  {
+   "q": "Web application firewall in use?",
+   "kind": "absent",
+   "why": "No firewall of that kind is mentioned."
+  },
+  {
+   "q": "Who stands in for the Data Protection Officer when they are away?",
+   "kind": "absent",
+   "why": "No deputy is named."
+  },
+  {
+   "q": "How long are support tickets kept?",
+   "kind": "near miss",
+   "why": "Retention is given for call recordings and logs but not tickets."
+  },
+  {
+   "q": "What was the data loss point achieved in the March disaster recovery exercise?",
+   "kind": "near miss",
+   "why": "Only the time taken to restore is recorded for that exercise."
+  },
+  {
+   "q": "What was the fee for the penetration test itself?",
+   "kind": "near miss",
+   "why": "Only the separate retest fee has a figure."
+  },
+  {
+   "q": "On what date was High 2 actually fixed?",
+   "kind": "near miss",
+   "why": "Only the missed target and the exception date are recorded."
+  },
+  {
+   "q": "How often are the administrators' hardware security keys replaced?",
+   "kind": "near miss",
+   "why": "Yearly rotation is stated for encryption keys, not hardware keys."
+  },
+  {
+   "q": "How long are records of successful job applicants kept after they join?",
+   "kind": "near miss",
+   "why": "Only unsuccessful applications have a period."
+  },
+  {
+   "q": "When were the first quarter access reviews carried out?",
+   "kind": "near miss",
+   "why": "Only the second quarter review is filed."
+  },
+  {
+   "q": "What did the Cresswold Hospital Trust audit find?",
+   "kind": "near miss",
+   "why": "The audit is only requested and planned."
+  },
+  {
+   "q": "Which trust objected to the new text provider?",
+   "kind": "near miss",
+   "why": "The objecting trust is not named."
+  },
+  {
+   "q": "How much does the Teleprompt contract cost per year?",
+   "kind": "near miss",
+   "why": "Only a comparison of about a third cheaper is given."
+  }
+ ]
+}
