@@ -16,7 +16,8 @@
 //     empty()  optional: what to say when files are in hand and pages() has none to give. For a tool that reads files only
 //              when it runs, that is what to do first
 //     readers  optional: { start, base, request } for coordinator/desk.mjs. With it the panel asks the files questions too (coordinator/box.mjs):
-//              the record first, then a small reader, a deeper one, then a person
+//              the record first, then a small reader, a deeper one, then a person. When a question may not be put to every page in hand (a
+//              privileged document), readers.pages(from) gives those it may, and readers.apart() says what is left out, or ''
 //     record   what coordinator/box.mjs cards() needs of the record that is open, for a product with a question box of its own
 // Nothing is saved until Save is pressed, and nothing leaves the browser.
 import R from './record.mjs';
@@ -81,7 +82,7 @@ export function mountRecord({ el, product, lines, pages, owner, empty, readers }
   let asked = false, sure = null, turn = 0;   // sure: the record whose deletion was asked for once
   const record = { key, owner: () => $('rec-owner').value.trim(), get: async () => (key() ? shelf.get(key()) : null), change: shelf.change, keep: () => { shelf.keep().then(holds); }, needName: () => $('rec-owner').focus(), changed: () => refresh() };
   const inHand = () => { const p = pages(from()); return typeof p.then === 'function' || p.length > 0; };
-  const files = readers ? mountAsk({ el: $('rec-files'), product, readers, record, measured: MEASURED, pages: async () => pages(from()), todo: () => unread() || 'Load the files, then ask again.' }) : { show() {}, clear() {} };
+  const files = readers ? mountAsk({ el: $('rec-files'), product, readers, record, measured: MEASURED, pages: async () => (readers.pages ?? pages)(from()), open: async () => pages(from()), apart: readers.apart, todo: () => unread() || (readers.apart && readers.apart()) || 'Load the files, then ask again.' }) : { show() {}, clear() {} };
 
   // Two looks at the shelf can overlap when files change quickly, and the older one may come back last: only the newest is ever shown. In the same
   // way, whatever a button does is for the record that was open when it was pressed, and says nothing over another one.

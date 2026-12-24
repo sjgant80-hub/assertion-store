@@ -1,7 +1,8 @@
 // box.mjs — the question box on the page. Ask the open files, one question or a whole questionnaire; see which step settled each one; keep an answer, or settle it yourself. The rules are ladder.mjs's, the reading is
 // readers.js's, the words are cards.mjs's, and what is kept goes into the record the panel has open. record/panel.mjs mounts it; a product with a question box and readers of its own uses the cards alone.
-//   mountAsk({ el, product, readers, pages, todo, record })   → { show({ files, book }), clear() }
+//   mountAsk({ el, product, readers, pages, open, apart, todo, record })   → { show({ files, book }), clear() }
 //        readers   { start, base, request } for desk.mjs     pages()   the open pages, or a promise of them     todo()   what to say when there are none
+//        open()    every page in hand, when a question may not be put to all of them: the record's lines are read beside the pages only for pages that are not in hand     apart()   what to say about the rest, or ''
 //   cards({ out, me, product, record, setNow, say, again })    → { list, put(x, at), clear(), keepAll() }     the answers, and every button on them
 //        x         { question, files, r, todo }     r: what climb() gave     me: the field that holds the person's name     setNow(): the mark of the pages open now
 //        record    { key(), owner(), get(), change(f), keep(), needName(), changed() }     the panel's: whose record is open, and how it is read and written
@@ -66,10 +67,11 @@ export function cards({ out, me, product, record, setNow, say, again, bare = fal
   };
 }
 
-export function mountAsk({ el, product, readers, pages, todo, record, measured = '' }) {
+export function mountAsk({ el, product, readers, pages, open = pages, apart = () => '', todo, record, measured = '' }) {
   const D = desk(readers), MB = READERS.megabytes;
   el.classList.add('ask'); el.hidden = true;
   el.innerHTML = `<label>Ask these files. Paste several questions, one to a line<textarea id="ask-q" rows="2" placeholder="for example: Who approves access requests?"></textarea></label>
+    <p class="hint" id="ask-apart" hidden></p>
     <div class="rec-row"><button class="btn primary" id="ask-go" type="button">Ask</button><button class="btn ghost" id="ask-open" type="button">Open the readers (${MB} MB, once)</button><button class="btn ghost" id="ask-left" type="button" hidden></button></div>
     <progress id="ask-bar" max="1" value="0" hidden aria-label="How far it is"></progress>
     <p class="rec-say" id="ask-say" role="status" aria-live="polite"></p>
@@ -77,7 +79,7 @@ export function mountAsk({ el, product, readers, pages, todo, record, measured =
     <div class="rec-row" id="ask-tools" hidden><label>Your name, for answers you give<input type="text" id="ask-me" autocomplete="off"></label><button class="btn ghost" id="ask-keep" type="button">Keep the answers</button><button class="btn ghost" id="ask-csv" type="button">Download the answers</button></div>
     <div id="ask-out"></div>${how(measured)}`;
   const $ = (id) => el.querySelector('#' + id), say = (msg, bad) => { $('ask-say').innerHTML = msg ? `<span class="${bad ? 'fail' : 'pass'}">${esc(msg)}</span>` : ''; };
-  const bar = (got, of) => { const b = $('ask-bar'); b.hidden = of === undefined || got >= of; if (!b.hidden) { b.max = of; b.value = got; } };
+  const bar = (got, of) => { const b = $('ask-bar'); b.hidden = of === undefined; if (!b.hidden) { b.max = of; b.value = got; } };
   const setNow = async () => setOf((await pages()).map((p) => ({ where: p.where, text: p.text })));
   let running = false, stop = false, base = null, left = [], turn = 0;     // turn: a run ends without a word when other files are opened under it
   const C = cards({ out: $('ask-out'), me: $('ask-me'), product, record: { ...record, changed: async () => { await record.changed(); tools(); } }, setNow, say, again: (x, i) => go([x.question], { again: true, at: i }) });
@@ -100,7 +102,7 @@ export function mountAsk({ el, product, readers, pages, todo, record, measured =
     const mine = ++turn; running = true; stop = false; $('ask-go').textContent = 'Stop'; say(''); if (at < 0) { C.clear(); tools(); }
     try {
       let had = null; try { had = await record.get(); } catch { /* no record can be kept here: the files can still be asked */ }
-      const book = R.add(had, []).book, open = await pages(), files = await D.files(open, L.onRecord(book, open));
+      const book = R.add(had, []).book, files = await D.files(await pages(), L.onRecord(book, await open()));
       if (files && !D.isOpen() && await D.kept()) await openReaders();
       const hands = files && { read: files.read, look: async (q) => { const seen = await files.look(q, ({ read, of }) => { if (mine !== turn) return; bar(read, of); $('ask-say').textContent = `Reading the files for the first time: ${read} of ${of} sentences.`; }); bar(); return seen; } };
       for (const [i, question] of asked.entries()) {
@@ -127,7 +129,7 @@ export function mountAsk({ el, product, readers, pages, todo, record, measured =
   D.kept().then((here) => { if (here) $('ask-open').textContent = 'Open the readers (already in this browser)'; });
   return {
     show({ files, book }) {
-      left = L.waiting(book).map((w) => w.question); el.hidden = !files && !(book && book.entries.length);
+      left = L.waiting(book).map((w) => w.question); el.hidden = !files && !(book && book.entries.length); $('ask-apart').textContent = apart(); $('ask-apart').hidden = !apart();
       $('ask-left').hidden = left.length === 0; $('ask-left').textContent = left.length === 1 ? 'Answer the question left for a person' : `Answer the ${left.length} questions left for a person`;
     },
     clear() { turn++; stop = running; C.clear(); tools(); say(''); },

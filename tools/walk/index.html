@@ -6,9 +6,9 @@
 import { mountRecord } from '/record/panel.mjs';
 import R from '/record/record.mjs';
 import { shelf } from '/record/shelf.mjs';
-const W = window.W = { pages: [], name: '', sent: [], lines: [], empty: '', slow: 0, gone: '', R, shelf };
-class Watched extends Worker { constructor() { super('/tools/walk/reader.js', { type: 'module' }); } postMessage(m) { W.sent.push(m.cmd); super.postMessage(m); } }
-W.panel = mountRecord({ el: document.getElementById('rec'), product: 'Sovereign Law', lines: (from) => W.lines.filter((l) => !l.of || l.of === from), pages: () => (W.gone ? Promise.reject(new Error(W.gone)) : W.slow ? new Promise((r) => setTimeout(() => r(W.pages), W.slow)) : W.pages), owner: () => W.name, empty: () => W.empty, readers: { start: () => new Watched(), base: new URLSearchParams(location.search).get('base') || '/models/' } });
+const W = window.W = { pages: [], name: '', sent: [], lines: [], empty: '', ask: null, apart: '', hold: false, held: [], gone: '', R, shelf };
+class Watched extends Worker { constructor() { super('/tools/walk/reader.js', { type: 'module' }); W.go = () => super.postMessage({ id: 0, cmd: 'go' }); } postMessage(m) { W.sent.push(m.cmd); super.postMessage(m); } }
+W.panel = mountRecord({ el: document.getElementById('rec'), product: 'Sovereign Law', lines: (from) => W.lines.filter((l) => !l.of || l.of === from), pages: () => (W.gone ? Promise.reject(new Error(W.gone)) : W.hold ? new Promise((r) => { W.held.push(() => r(W.pages)); }) : W.pages), owner: () => W.name, empty: () => W.empty, readers: { start: () => new Watched(), pages: () => W.ask ?? (W.gone ? Promise.reject(new Error(W.gone)) : W.pages), apart: () => W.apart, base: new URLSearchParams(location.search).get('base') || '/models/' } });
 W.open = async (name, files) => { W.name = name; W.pages = Object.entries(files).map(([where, text]) => ({ where, text })); await W.panel.fresh(); };
 W.edit = async (where, text) => { W.pages = W.pages.map((p) => (p.where === where ? { where, text } : p)); await W.panel.refresh(); };
 W.ready = true;
