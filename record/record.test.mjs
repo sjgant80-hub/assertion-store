@@ -151,7 +151,7 @@ test('recheck: the text of a page no saved line names is never read', () => {
 
 test('forget and tally', () => {
   const e = good(), b = bookWith(e, second(), { ...good({ where: 'o.txt, page 1' }), status: 'provisional' });
-  assert.deepEqual(R.tally(b), { total: 3, retained: 2, waiting: 1, products: { 'Sovereign Compliance': 2, 'Sovereign Law': 1 } });
+  assert.deepEqual(R.tally(b), { total: 3, retained: 2, waiting: 1, asked: 0, products: { 'Sovereign Compliance': 2, 'Sovereign Law': 1 } });
   assert.equal(R.forget(b, e.sha256).entries.length, 2);
   assert.equal(R.forget(b, 'nothing').entries.length, 3);
   assert.deepEqual(R.tally(bookWith(good({ product: 'toString' }))).products, { toString: 1 });

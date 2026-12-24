@@ -1,0 +1,23 @@
+name: wiring
+# the buttons themselves: every fault put into the panel and the question box has to turn the walk red. Each fault is a walk in a real Chrome, so it runs when those files change and not on every push
+on:
+  workflow_dispatch:
+  push:
+    paths: [record/panel.mjs, coordinator/box.mjs, tools/walk.mjs, 'tools/walk/**', .github/workflows/wiring.yml]
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { file: record/panel.mjs, part: record }
+          - { file: coordinator/box.mjs, part: asking }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: git clone --depth 1 --branch v0.7 https://github.com/sjgant80-hub/witness.git /tmp/witness
+      - run: node /tmp/witness/witness.mjs mutate ${{ matrix.file }} --cap 600 --timeout 180000 --test node tools/walk.mjs ${{ matrix.part }}
+        env: { FAST: '1' }

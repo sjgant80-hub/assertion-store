@@ -1,0 +1,81 @@
+{
+ "v": "coordinator-vendor/1",
+ "commits": {
+  "privilege": "1cb8d4d292f38b227deb4e8df48583877b95215a",
+  "femto-cube": "38d4672befbb367d408a65bb43924b2677d95a36"
+ },
+ "files": {
+  "privilege/src/matter.mjs": {
+   "from": "privilege/src/matter.mjs",
+   "sha256": "87d2014badd9c3a6c9ae8cadb227081da0c076ce07bcb88603999c91b807a4c5"
+  },
+  "privilege/src/wordpiece.mjs": {
+   "from": "privilege/src/wordpiece.mjs",
+   "sha256": "4ed13099cd684383016e40f29e499c3548a942c7b2f4fd243e2eda323f1cd2d2"
+  },
+  "privilege/src/meaning.mjs": {
+   "from": "privilege/src/meaning.mjs",
+   "sha256": "4f7e2eeda8a0311d9f28118e92a1288f1506f900084121cba9cd367465bd4057"
+  },
+  "privilege/src/ground.mjs": {
+   "from": "privilege/src/ground.mjs",
+   "sha256": "c79f99461accf8f5af97b8b25157bda86d3bb305cfd9b30ecf0aef915e3edef1"
+  },
+  "privilege/src/party.mjs": {
+   "from": "privilege/src/party.mjs",
+   "sha256": "5b51a0d7c998534cb3c5623e6517186e2c66d43a0dd574232b21f76af48e02df"
+  },
+  "privilege/src/verify.mjs": {
+   "from": "privilege/src/verify.mjs",
+   "sha256": "db82d17f67035ba28f98760f87887346013c558c0f84f135b84b5655a4b17c20"
+  },
+  "privilege/src/answer.mjs": {
+   "from": "privilege/src/answer.mjs",
+   "sha256": "dbdfd3fd757733f3a746cbeeba801598fe4492d2ef111d2a33f73b7c49026fc3"
+  },
+  "privilege/vendor/weave/src/recall.mjs": {
+   "from": "privilege/vendor/weave/src/recall.mjs",
+   "sha256": "50df35dbccc0bbe02b55bd77ae07ac9f42cd7b8987f65b9fd3064614bbf7cbde"
+  },
+  "privilege/vendor/fifth-number/src/cd.mjs": {
+   "from": "privilege/vendor/fifth-number/src/cd.mjs",
+   "sha256": "09e55382e0a46bb8ac3179275017616c7266fc4cc53f70bacb5297d8dd80ff79"
+  },
+  "privilege/vendor/fifth-number/src/rat.mjs": {
+   "from": "privilege/vendor/fifth-number/src/rat.mjs",
+   "sha256": "4be41a4b002ae4ba423da924a5e5d09f96397715387a45ac447740fd8b5cf396"
+  },
+  "privilege/vendor/fifth-number/src/rng.mjs": {
+   "from": "privilege/vendor/fifth-number/src/rng.mjs",
+   "sha256": "7ec0df4f6162e4b8a51b38abd69e0d8b9165d6757d5351acf7db5c90effd7525"
+  },
+  "privilege/vendor/fifth-number/src/seam.mjs": {
+   "from": "privilege/vendor/fifth-number/src/seam.mjs",
+   "sha256": "7d7578d12f5111eb4f244a9078ce4b5725a1fc79beee26aeaa9e77c8df1b317d"
+  },
+  "privilege/vendor/fifth-number/src/value.mjs": {
+   "from": "privilege/vendor/fifth-number/src/value.mjs",
+   "sha256": "e9f24730d2d8668aa810b4e3175c87ff2cf97c7c9594e7c67957fe583272daaf"
+  },
+  "privilege/vendor/fifth-number/src/zerodiv.mjs": {
+   "from": "privilege/vendor/fifth-number/src/zerodiv.mjs",
+   "sha256": "e24da4f8752904edc1927ccf135218e2d25cd8dc28b827f14c591f4b8df81ca6"
+  },
+  "privilege/src/asked.mjs": {
+   "from": "privilege/src/ask.mjs",
+   "lines": [
+    19,
+    54
+   ],
+   "sha256": "251e71149b0f8f3e9e0be64e86d7abcc645f35f10742efbccc74b01b87f72b52"
+  },
+  "femto-cube/law.mjs": {
+   "from": "femto-cube/src/coordinator.mjs",
+   "lines": [
+    13,
+    58
+   ],
+   "sha256": "0ba0421f0c242197115a12a2680c0da17bbbbc231a371f3d8549351a2122a55b"
+  }
+ }
+}

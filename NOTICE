@@ -15,6 +15,12 @@ Credits
 The seam (vendor/seam/): the kernels are vendored byte for byte and pinned by hash; see vendor/seam/NOTICE. Its
 witness verdict fixture is witness's own run on vercel/ms (https://github.com/sjgant80-hub/witness).
 
+The coordinator (coordinator/): its reading kernels are vendored unchanged from the estate's privilege, the-weave and
+fifth-number builds and its routing law from femto-cube, each file pinned by hash (coordinator/vendor/SOURCE.json). The
+running baseline of entropies is the estate's reading of GEP, by Gary W. Floyd, Lumiea Systems Research Division —
+ThunderStruck Service LLC. The readers' files are served by the privilege page and checked by hash before they run: the
+small reader is answerai-colbert-small-v1 (Answer.AI, Apache-2.0), the runtime is onnxruntime-web (Microsoft, MIT).
+
 Sources (snapshots in sources/, hashes in sources/manifest.json)
 - PubChem periodic table, National Center for Biotechnology Information, U.S. National Library of Medicine.
   NCBI places no restrictions on the use or distribution of the data in its databases; cite PubChem.

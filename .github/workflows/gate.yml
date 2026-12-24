@@ -15,6 +15,10 @@ jobs:
         run: if [ -f data/run.json ]; then node tools/populate.mjs --check; else echo "the run that counts has not been made yet"; fi
       - name: the learning manifest is this run's batch exactly
         run: node tools/manifest.mjs --check
+      - name: the coordinator stands on the pinned files, its readers are their build exactly, and its sealed test comes out the same here
+        run: node tools/vendor-coordinator.mjs --check && node tools/build-readers.mjs --check && node tools/coordinator-proof.mjs --check
+      - name: the record and the question box in a real Chrome, every button pressed
+        run: node tools/walk.mjs
       - name: the seam's receipts are what the kernels give now (the attacks, and a real crossing over HTTP)
         run: node tools/seam-drill.mjs --check && node tools/seam-roundtrip.mjs --check
       - name: the page and its mirror far end are their build exactly
@@ -29,3 +33,6 @@ jobs:
             node /tmp/witness/witness.mjs mutate vendor/seam/$k.mjs --cap 600 --timeout 120000 --test node --test vendor/seam/$k.test.mjs || exit 1
           done
           node /tmp/witness/witness.mjs mutate record/record.mjs --cap 600 --timeout 120000 --test node --test record/record.test.mjs || exit 1
+          for k in reading ladder desk cards proof/score; do
+            node /tmp/witness/witness.mjs mutate coordinator/$k.mjs --cap 600 --timeout 120000 --test node --test coordinator/$k.test.mjs || exit 1
+          done

@@ -29,6 +29,9 @@ the record hash and the hash of the bytes all match.
 | the sender: cite-or-refuse, witness files, the settle, the receipt | `vendor/seam/crossing.mjs` |
 | the far end, written apart from the sender | `vendor/seam/farend.mjs`, served as `seam-sw.js` or by `tools/seam-server.mjs` |
 | the record: one book of proved lines for each client or company, shared by the products that mount it | `record/record.mjs`, kept by `record/shelf.mjs`, shown by `record/panel.mjs` |
+| the coordinator: a question goes to the record, then a small reader, then a deeper one, then a person | rule `coordinator/ladder.mjs`, reading `coordinator/reading.mjs`, on the page `coordinator/box.mjs` |
+| the readers in one file, run by every product in its own worker | `coordinator/readers.js`, built by `tools/build-readers.mjs` |
+| what the coordinator was held to, on questions nobody who built it had seen | `coordinator/proof/CLAIMS.md` |
 | the far end's check for element claims | `kernel/seamstore.mjs` |
 | the attacks | `vendor/seam/drill.mjs`, counted in `data/seam/drills.json` |
 | the receipt of a real crossing over HTTP | `data/seam/roundtrip.json` |

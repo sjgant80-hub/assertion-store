@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>the record's panel, for tools/walk.mjs</title>
+<script type="importmap">{"imports":{"node:crypto":"/page/nodecrypto.mjs"}}</script>
+<style>:root{--ink:#eee;--muted:#9ab;--bg:#05080c;--bg2:#0a1420;--line:#234;--line2:#345;--cyan:#4ee;--gold:#fc6;--sans:system-ui}body{background:var(--bg);color:var(--ink);font-family:var(--sans);max-width:56rem;margin:1rem auto;padding:0 1rem}.btn{display:inline-flex;min-height:2.6rem;align-items:center;border:1px solid var(--line2);border-radius:2rem;padding:0 1rem;color:var(--ink);background:none}.pass{color:var(--cyan)}.fail{color:#f77}</style>
+<body><div id="rec"></div>
+<script type="module">
+import { mountRecord } from '/record/panel.mjs';
+import R from '/record/record.mjs';
+import { shelf } from '/record/shelf.mjs';
+const W = window.W = { pages: [], name: '', sent: [], lines: [], empty: '', slow: 0, gone: '', R, shelf };
+class Watched extends Worker { constructor() { super('/tools/walk/reader.js', { type: 'module' }); } postMessage(m) { W.sent.push(m.cmd); super.postMessage(m); } }
+W.panel = mountRecord({ el: document.getElementById('rec'), product: 'Sovereign Law', lines: (from) => W.lines.filter((l) => !l.of || l.of === from), pages: () => (W.gone ? Promise.reject(new Error(W.gone)) : W.slow ? new Promise((r) => setTimeout(() => r(W.pages), W.slow)) : W.pages), owner: () => W.name, empty: () => W.empty, readers: { start: () => new Watched(), base: new URLSearchParams(location.search).get('base') || '/models/' } });
+W.open = async (name, files) => { W.name = name; W.pages = Object.entries(files).map(([where, text]) => ({ where, text })); await W.panel.fresh(); };
+W.edit = async (where, text) => { W.pages = W.pages.map((p) => (p.where === where ? { where, text } : p)); await W.panel.refresh(); };
+W.ready = true;
+</script>
