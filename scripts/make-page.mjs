@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { state } from '../tools/state.mjs';
+import { locked } from '../page/lock.mjs';
 
 // [namespace, file] in dependency order; each module may import only from the ones above it
 export const KERNELS = [
@@ -118,7 +119,8 @@ export async function bake(html, root = '.') {
 }
 /** stateNow(root) → data/state.json as it should read now. */
 export const stateNow = (root = '.') => JSON.stringify(state(root), null, 1) + '\n';
-export async function page(root = '.') { return bake(build(root), root); }
+// the lock goes on last: it names every script as it now stands. This page alone may ask an outside address, because its visitor types one: the far end that gets the one record
+export async function page(root = '.') { return locked(await bake(build(root), root), { reach: ['https:', 'http://localhost:*', 'http://127.0.0.1:*'] }); }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync('data', { recursive: true });

@@ -27,6 +27,8 @@ jobs:
           before 27650d7a9affd7239182f59eb83beca9a8c23137 proof && before 6cc9490e4f4a15b47047f100dfc8706c49b1631f proof-2
       - name: the record and the question box in a real Chrome, every button pressed
         run: node tools/walk.mjs
+      - name: the page's lock, attacked in a real Chrome (every way out, every slipped script)
+        run: node tools/lock-walk.mjs
       - name: the seam's receipts are what the kernels give now (the attacks, and a real crossing over HTTP)
         run: node tools/seam-drill.mjs --check && node tools/seam-roundtrip.mjs --check
       - name: the page and its mirror far end are their build exactly

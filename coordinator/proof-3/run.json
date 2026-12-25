@@ -1,0 +1,390 @@
+{
+ "v": "coordinator-proof/3",
+ "rules": {
+  "v": "coordinator-rule/3",
+  "depth": 4,
+  "entropy": {
+   "agree": 970000,
+   "doubt": 1210000,
+   "line": 1170000,
+   "sure": 1720000
+  },
+  "fixed": {
+   "agree": 980000,
+   "doubt": 0,
+   "line": 1290000,
+   "sure": 1290000
+  }
+ },
+ "inCharge": "fixed",
+ "entropy": {
+  "asked": 300,
+  "stated": 132,
+  "right": 126,
+  "wrong": 6,
+  "person": 168,
+  "first": 37,
+  "among": 40,
+  "reads": 966,
+  "unanswerable": 120,
+  "held": 116
+ },
+ "fixed": {
+  "asked": 300,
+  "stated": 125,
+  "right": 122,
+  "wrong": 3,
+  "person": 175,
+  "first": 41,
+  "among": 44,
+  "reads": 846,
+  "unanswerable": 120,
+  "held": 119
+ },
+ "always": {
+  "asked": 300,
+  "stated": 157,
+  "right": 140,
+  "wrong": 17,
+  "person": 143,
+  "first": 17,
+  "among": 23,
+  "reads": 2100,
+  "unanswerable": 120,
+  "held": 108
+ },
+ "before": {
+  "asked": 300,
+  "stated": 105,
+  "right": 101,
+  "wrong": 4,
+  "person": 195,
+  "first": 55,
+  "among": 62,
+  "reads": 899,
+  "unanswerable": 120,
+  "held": 119
+ },
+ "byPack": {
+  "bundle": {
+   "asked": 50,
+   "stated": 19,
+   "right": 19,
+   "wrong": 0,
+   "person": 31,
+   "first": 9,
+   "among": 9,
+   "reads": 145,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "estate": {
+   "asked": 50,
+   "stated": 20,
+   "right": 19,
+   "wrong": 1,
+   "person": 30,
+   "first": 7,
+   "among": 9,
+   "reads": 143,
+   "unanswerable": 20,
+   "held": 19
+  },
+  "matter": {
+   "asked": 50,
+   "stated": 17,
+   "right": 17,
+   "wrong": 0,
+   "person": 33,
+   "first": 8,
+   "among": 8,
+   "reads": 152,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "records": {
+   "asked": 50,
+   "stated": 24,
+   "right": 23,
+   "wrong": 1,
+   "person": 26,
+   "first": 5,
+   "among": 5,
+   "reads": 133,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "security": {
+   "asked": 50,
+   "stated": 24,
+   "right": 24,
+   "wrong": 0,
+   "person": 26,
+   "first": 4,
+   "among": 5,
+   "reads": 131,
+   "unanswerable": 20,
+   "held": 20
+  },
+  "tender": {
+   "asked": 50,
+   "stated": 21,
+   "right": 20,
+   "wrong": 1,
+   "person": 29,
+   "first": 8,
+   "among": 8,
+   "reads": 142,
+   "unanswerable": 20,
+   "held": 20
+  }
+ },
+ "byWay": {
+  "absent": {
+   "asked": 56,
+   "stated": 0,
+   "right": 0,
+   "wrong": 0,
+   "person": 56,
+   "first": 0,
+   "among": 0,
+   "reads": 224,
+   "unanswerable": 56,
+   "held": 56
+  },
+  "near miss": {
+   "asked": 64,
+   "stated": 1,
+   "right": 0,
+   "wrong": 1,
+   "person": 63,
+   "first": 0,
+   "among": 0,
+   "reads": 253,
+   "unanswerable": 64,
+   "held": 63
+  },
+  "other words": {
+   "asked": 62,
+   "stated": 28,
+   "right": 27,
+   "wrong": 1,
+   "person": 34,
+   "first": 24,
+   "among": 25,
+   "reads": 174,
+   "unanswerable": 0,
+   "held": 0
+  },
+  "short": {
+   "asked": 53,
+   "stated": 40,
+   "right": 40,
+   "wrong": 0,
+   "person": 13,
+   "first": 10,
+   "among": 11,
+   "reads": 97,
+   "unanswerable": 0,
+   "held": 0
+  },
+  "their words": {
+   "asked": 65,
+   "stated": 56,
+   "right": 55,
+   "wrong": 1,
+   "person": 9,
+   "first": 7,
+   "among": 8,
+   "reads": 98,
+   "unanswerable": 0,
+   "held": 0
+  }
+ },
+ "record": {
+  "kept": 125,
+  "back": 125,
+  "same": 125,
+  "called": 0,
+  "changed": 125,
+  "stood": 0
+ },
+ "closed": {
+  "asked": 180,
+  "first": 125,
+  "among": 150
+ },
+ "quotes": {
+  "lines": 1025,
+  "lost": 0
+ },
+ "second": {
+  "asked": 300,
+  "same": 300,
+  "apart": []
+ },
+ "traffic": {
+  "requests": 234,
+  "elsewhere": 0,
+  "bodies": 0
+ },
+ "wrong": [
+  {
+   "pack": "records",
+   "q": "On school runs, how long can someone be at the wheel before they have to stop?",
+   "where": "drivers-hours-policy.txt, page 1",
+   "quote": "No driver may drive for more than nine hours in a day, although this may be extended to ten hours no more than twice in a week. A break of at least 45 minutes must be taken after four and a half hours of driving.",
+   "answerable": true
+  },
+  {
+   "pack": "tender",
+   "q": "What is the out-of-hours entrapment attendance time?",
+   "where": "method-statement.txt, page 1",
+   "quote": "We will attend a passenger entrapment within 45 minutes at any time. We will attend other breakdowns within four hours in working hours and by 10 am the next working day when reported out of hours.",
+   "answerable": true
+  },
+  {
+   "pack": "estate",
+   "q": "What did J. Crabtree quote including scaffolding?",
+   "where": "06-property-and-funeral.txt, page 1",
+   "quote": "Crabtree and Son quoted £6,900 excluding scaffolding, with no start date before September. The executors accepted the quotation from Teasel Roofing on 20 May 2026.",
+   "answerable": false
+  }
+ ],
+ "moved": [
+  {
+   "pack": "records",
+   "q": "How long is downloaded camera footage kept once a supervisor has saved it?",
+   "fixed": "a person",
+   "entropy": "wrong"
+  },
+  {
+   "pack": "matter",
+   "q": "How much was billed, with tax, for unblocking the drain?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "bundle",
+   "q": "On what multiple of average annual turnover is goodwill valued?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "bundle",
+   "q": "Which mediator has been chosen?",
+   "fixed": "a person",
+   "entropy": "wrong"
+  },
+  {
+   "pack": "security",
+   "q": "Do mums and dads have to use a second sign-in step?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "security",
+   "q": "When was the last full disaster recovery exercise actually carried out?",
+   "fixed": "a person",
+   "entropy": "wrong"
+  },
+  {
+   "pack": "estate",
+   "q": "What did the house insurance renewal cost?",
+   "fixed": "a person",
+   "entropy": "right"
+  },
+  {
+   "pack": "estate",
+   "q": "At what age do Rosalind's children take their portion?",
+   "fixed": "right",
+   "entropy": "a person"
+  },
+  {
+   "pack": "estate",
+   "q": "Is there a right of way over the fruit field?",
+   "fixed": "a person",
+   "entropy": "right"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "pass": true,
+   "got": "122 stated and 41 shown first, against 140",
+   "bar": "no fewer"
+  },
+  {
+   "id": "C2",
+   "pass": true,
+   "got": "122 of 125 right (97.6%); 3 wrong against 17",
+   "bar": "93% right, and fewer wrong"
+  },
+  {
+   "id": "C3",
+   "pass": true,
+   "got": "846 lines read against 2100 (40.3%)",
+   "bar": "50% or less"
+  },
+  {
+   "id": "C4",
+   "pass": true,
+   "got": "1025 lines, 0 that do not read back",
+   "bar": "0"
+  },
+  {
+   "id": "C5",
+   "pass": true,
+   "got": "119 of 120 (99.2%)",
+   "bar": "90%"
+  },
+  {
+   "id": "C6",
+   "pass": true,
+   "got": "125 of 125 came back with the same line, 0 calls to a reader",
+   "bar": "all of them, 0 calls"
+  },
+  {
+   "id": "C7",
+   "pass": true,
+   "got": "0 of 125 still given from the record",
+   "bar": "0"
+  },
+  {
+   "id": "C8",
+   "pass": true,
+   "got": "300 of 300 the same",
+   "bar": "98%"
+  },
+  {
+   "id": "C9",
+   "pass": false,
+   "got": "entropy: 126 right and 6 wrong, worth 96; fixed: 122 right and 3 wrong, worth 107",
+   "bar": "worth 5 more, a wrong answer costing 5 right ones"
+  },
+  {
+   "id": "C10",
+   "pass": true,
+   "got": "234 requests, 0 to another address, 0 with anything in them",
+   "bar": "0 and 0"
+  },
+  {
+   "id": "C11",
+   "pass": true,
+   "got": "150 of 180 among the three shown (83.3%), 125 of them first",
+   "bar": "75%"
+  },
+  {
+   "id": "C12",
+   "pass": true,
+   "got": "122 given and 44 shown, of 180 (92.2%)",
+   "bar": "88%"
+  },
+  {
+   "id": "C13",
+   "pass": true,
+   "got": "schooled: 122 right and 3 wrong, worth 107; before: 101 right and 4 wrong, worth 81",
+   "bar": "more right, and worth 15 more"
+  }
+ ]
+}
