@@ -21,13 +21,14 @@ import { answerFrom, pickSentence, quoteAt } from './vendor/privilege/src/answer
 import { aliasesOf, askedParty } from './vendor/privilege/src/party.mjs';
 import { asksFor, holds, could } from './kind.mjs';
 import { rootOf, rootsIn, ideasOf, inOtherWords } from './other.mjs';
+import { familiesOf, learnt } from './stands.mjs';
 
 export const LINE = 600;      // a longer paragraph is cut at a sentence: the deeper reader takes about a second for every 100 of these characters
 export const FORM = 300;      // a run of fields ("Date: …", "Prepared by: …") is one line up to here
 export const NEAR = 8;        // how many of the nearest lines the small reader weighs against each other
 export const SHARP = 40;      // how sharply it weighs them
 export const REACH = 40;      // how far down the ranking it looks for lines that could be the answer
-export const BY = Object.freeze({ other: 0.7, chosen: 0.3, unfit: 0.4, echo: 0.1 });     // with no model open: the share other words have in a line's place, what the small reader's own choice adds, and what is left to a line that could not be the answer, or that only says the question again
+export const BY = Object.freeze({ other: 0.7, learnt: 0.6, chosen: 0.3, unfit: 0.4, echo: 0.1 });     // with no model open: the share other words have in a line's place, then the share the learnt ones have of the whole (stands.mjs), what the small reader's own choice adds, and what is left to a line that could not be the answer, or that only says the question again
 export const KEPT = 'on the record';
 const LONGEST = 1900;         // a row longer than the record can quote is read as text
 const isObj = (x) => x !== null && typeof x === 'object';
@@ -118,16 +119,16 @@ export function cut(pages) {
 }
 
 export function openFiles(pages) {
-  const units = cut(pages);
-  return { units, index: buildIndex(units.map((u) => ({ text: indexText(u) }))), vocab: vocabOf(units), aliases: aliasesOf(factsOf(units)), families: rootsIn(units.map((u) => `${u.heading || ''} ${u.text}`)) };
+  const units = cut(pages), told = units.map((u) => `${u.heading || ''} ${u.text}`);     // a line with what it sits under
+  return { units, index: buildIndex(units.map((u) => ({ text: indexText(u) }))), vocab: vocabOf(units), aliases: aliasesOf(factsOf(units)), families: rootsIn(told), kin: familiesOf(told) };
 }
 
 const shares = (hits) => new Map(hits.map((h) => [h.i, h.score / hits[0].score]));     // a line's id is its place in the files
 const byWords = ({ units, index }, kept) => shares(search(index, kept.map(stem).join(' '), units.length));
 function ranked(files, question, kept, chosen) {
-  const { units, families } = files, words = byWords(files, kept), other = shares(inOtherWords(families, ideasOf(question))), fits = could(question), asked = new Set(terms(question).map(rootOf)), echo = (u) => terms(u.text).every((t) => asked.has(rootOf(t)));
-  const at = (id) => ((1 - BY.other) * (words.get(id) || 0) + BY.other * (other.get(id) || 0) + (id === chosen ? BY.chosen : 0)) * (fits(units[id].text) ? 1 : BY.unfit) * (echo(units[id]) ? BY.echo : 1);
-  return [...new Set([...words.keys(), ...other.keys()])].map((id) => ({ id, at: at(id) })).sort((a, b) => b.at - a.at || a.id - b.id).map((x) => x.id);
+  const { units, families, kin } = files, words = byWords(files, kept), other = shares(inOtherWords(families, ideasOf(question))), taught = learnt(kin, question), fits = could(question), asked = new Set(terms(question).map(rootOf)), echo = (u) => terms(u.text).every((t) => asked.has(rootOf(t)));
+  const at = (id) => ((1 - BY.learnt) * ((1 - BY.other) * (words.get(id) || 0) + BY.other * (other.get(id) || 0)) + BY.learnt * taught[id] + (id === chosen ? BY.chosen : 0)) * (fits(units[id].text) ? 1 : BY.unfit) * (echo(units[id]) ? BY.echo : 1);
+  return units.map((u) => ({ id: u.id, at: at(u.id) })).filter((x) => x.at > 0).sort((a, b) => b.at - a.at || a.id - b.id).map((x) => x.id);
 }
 export const nearestByWords = (files, question, n) => ranked(files, str(question), normalise(str(question), files.vocab).kept, null).slice(0, n);
 

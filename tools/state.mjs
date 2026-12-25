@@ -8,11 +8,12 @@ import { wageOf, cost, ASSUMED_SECONDS } from '../kernel/cost.mjs';
 import { check as sealCheck } from './seal.mjs';
 import { sentence as first } from '../coordinator/proof/words.mjs';
 import { sentence as second } from '../coordinator/proof-2/words.mjs';
+import { sentence as third } from '../coordinator/proof-3/words.mjs';
 
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 // the question box's sealed tests, the newest round first: each one's result in one sentence, and each claim under the name it was sealed with
-const ROUNDS = [['proof-2', second], ['proof', first]];
+const ROUNDS = [['proof-3', third], ['proof-2', second], ['proof', first]];
 const boxOf = (root) => ROUNDS.filter(([dir]) => existsSync(join(root, 'coordinator', dir, 'run.json'))).map(([dir, sentence]) => {
   const at = (f) => join(root, 'coordinator', dir, f), r = json(at('run.json')), names = new Map([...readFileSync(at('CLAIMS.md'), 'utf8').matchAll(/^- \*\*(C\d+) · ([^*]+)\.\*\*/gm)].map((m) => [m[1], m[2]]));
   return { dir: `coordinator/${dir}`, says: sentence(r), claims: r.claims.map((c) => ({ id: c.id, name: names.get(c.id), pass: c.pass, result: `${c.got}. Bar: ${c.bar}` })) };

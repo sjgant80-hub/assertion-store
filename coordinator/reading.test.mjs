@@ -163,7 +163,12 @@ test('a line that cannot be the answer is shown after those that can, and one th
   const G = openFiles([{ where: 'a.txt, page 1', text: 'The notice is given in writing and the notice is signed.\n\nNotice of the works is given two days before they start on site.' }]);
   assert.deepEqual(ids(look(G, 'How is notice given?').near), [0, 1]); assert.deepEqual(ids(look(G, 'How long is the notice given?').near), [1, 0]);
   const H = openFiles([{ where: 't.csv, page 1', text: 'Name,Role\nAl Green,Caretaker\nBo Marsh,Gardener\nCy North,Nurse' }]); assert.deepEqual(ids(look(H, 'What is the name and role of Al Green?').near).at(0), 1); assert.equal(nearestByWords(H, 'name role', 9).at(-1), 0);
-  assert.deepEqual(BY, { other: 0.7, chosen: 0.3, unfit: 0.4, echo: 0.1 });
+  assert.deepEqual(BY, { other: 0.7, learnt: 0.6, chosen: 0.3, unfit: 0.4, echo: 0.1 });
+});
+
+test('with no model open, a learnt word brings up a line that shares none of the question’s, by its text or by its heading alone', () => {
+  const G = openFiles([{ where: 'a.txt, page 1', text: 'The yard is swept on Fridays.\n\nThe brochure is printed in two colours.\n\nThis Agreement terminates on 4 March.' }]); assert.equal(ids(look(G, 'When does it end?').near)[0], 2);
+  const H = openFiles([{ where: 'b.txt, page 1', text: 'Sweeping\nThe yard is done on Fridays by two people.\n\nTermination\nThe other side must be told on 4 March.' }]); assert.equal(H.units.find((u) => u.id === ids(look(H, 'When does it end?').near)[0]).heading, 'Termination');
 });
 
 test('with the readers open: how far words, meaning and its own choice agree on each line', () => {

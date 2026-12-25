@@ -29,51 +29,46 @@
   "sha256": "de45baeaa7a48cda647fcf71582e2a0920dca303654034570aa6144d84526283"
  },
  "reader": {
-  "url": "reader/reader_int8.onnx",
-  "bytes": 177881830,
-  "sha256": "e7fd9b5d653cb9edcdd53d5c2fdd5884002340d0d75ac86a94afd6755e834f1c",
+  "url": "reader-2/reader_int8.onnx",
+  "bytes": 142141125,
+  "sha256": "c22f049b1452f484b0662f579a114401821b042dfa635162df7176c711fad465",
   "parts": [
    {
-    "url": "reader/reader_int8.1.bin",
-    "bytes": 37920879,
-    "sha256": "c5d05ab81be0ee75d0755c4e085ec51f126d60a5415aa227d8cc8959872dafde"
+    "url": "reader-2/reader_int8.1.bin",
+    "bytes": 38095749,
+    "sha256": "2b48532639d654b4a79b1a9bc98a13b4f71512bf3a7ecdc028f50e6d5203cc6f"
    },
    {
-    "url": "reader/reader_int8.2.bin",
-    "bytes": 37216872,
-    "sha256": "eba1862dc1d7aa1dde628cbf1acde19eff2e9fc5997e8c754b702891c481a8b1"
+    "url": "reader-2/reader_int8.2.bin",
+    "bytes": 37245982,
+    "sha256": "2530e21e5ba1cbb15adefa9ce856a96aa1cb72660c3a399fa1328ac147c4b0d7"
    },
    {
-    "url": "reader/reader_int8.3.bin",
-    "bytes": 37171109,
-    "sha256": "4222b46f44c8325c2b09b26769731ce1f6a8fbb175ddd895afc58b14305274ec"
-   },
-   {
-    "url": "reader/reader_int8.4.bin",
-    "bytes": 19031641,
-    "sha256": "d4c555da611c5715a5516f8c5d9947f62b85de9f782e8ee23217683128cef5a1"
+    "url": "reader-2/reader_int8.3.bin",
+    "bytes": 30858470,
+    "sha256": "20df6e8d9288d5e9c310b39deaa7f8eb29103ed0e964cba7c0d2605f31405d8e"
    }
   ],
   "pin": {
    "readout": [
-    -1000,
-    1000,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1000,
-    1000,
-    0,
-    0,
-    0,
-    0
+    -10000,
+    1260,
+    -6260,
+    9190,
+    1170,
+    9620,
+    -3700,
+    2880,
+    -3210,
+    -1110,
+    5430,
+    2040,
+    -2880,
+    -3700,
+    -9620,
+    1170
    ],
-   "line": 244000
+   "line": 470000
   }
  }
 }

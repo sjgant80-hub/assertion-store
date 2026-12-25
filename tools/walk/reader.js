@@ -6,7 +6,7 @@ const show = (l) => ({ id: l.id, quote: l.text, where: l.where, label: l.kept ? 
 const holds = (q) => lines.filter((l) => l.text.toLowerCase().includes(q.split(':').pop().replace(/[?\s]+/g, ' ').trim().toLowerCase()));
 const does = {
   files({ pages }) { lines = pages.flatMap((p) => (p.kept ? p.kept.map(([about, text]) => ({ where: p.where, text, kept: about })) : p.text.split('\n').map((text, k) => ({ where: p.where, text, k: k + 1 })))).map((l, id) => ({ ...l, id })); return { lines: lines.length }; },
-  async open({ base }, tell) { if (base.includes('nowhere')) throw new Error('the readers are not at this address (404)'); for (const got of [40e6, 177e6]) { tell({ got, of: 177e6 }); await wait(30); } open = true; return { open }; },
+  async open({ base }, tell) { if (base.includes('nowhere')) throw new Error('the readers are not at this address (404)'); for (const got of [40e6, 152e6]) { tell({ got, of: 152e6 }); await wait(30); } open = true; return { open }; },
   async look({ question: q }, tell) {
     if (q.startsWith('Crash')) throw new Error('out of memory');
     if (q.startsWith('First')) tell({ read: 2, of: 4 });
@@ -16,6 +16,6 @@ const does = {
     return { open, asks: null, lines: lines.length, read: open && !q.startsWith('Blank') ? order.map((l) => ({ id: l.id, agree: hit[0] === l && /^(plain|held|first)/i.test(q) ? 1 : 0, line: show(l) })) : [], order: order.map((l) => l.id), near: [...hit, ...rest].slice(0, 3).map(show) };
   },
   go() { if (held.length) held.shift()(); else due++; },
-  read({ question: q, id }) { const yes = holds(q).some((l) => l.id === id) && !q.startsWith('None'); return { verdict: yes ? 'ANSWER' : 'REFUSE', score: yes ? (q.startsWith('Weak') ? 5e5 : 2e6) : -1e6, line: show(lines[id]) }; },
+  read({ question: q, id }) { const yes = holds(q).some((l) => l.id === id) && !q.startsWith('None'); return { verdict: yes ? 'ANSWER' : 'REFUSE', score: yes ? (q.startsWith('Weak') ? 5e5 : q.startsWith('Torn') ? 15e5 : 2e6) : -1e6, line: show(lines[id]) }; },
 };
 self.onmessage = async ({ data: { id, cmd, args } }) => { try { self.postMessage({ id, ok: true, result: await does[cmd](args, (progress) => self.postMessage({ id, progress })) }); } catch (e) { self.postMessage({ id, ok: false, error: e.message }); } };

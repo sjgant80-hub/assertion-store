@@ -81,7 +81,7 @@ test('what goes wrong in the worker is said, and a worker that stops is started 
 test('whether the readers’ files are in this browser already', async () => {
   const put = (caches) => Object.defineProperty(globalThis, 'caches', { value: caches, configurable: true, writable: true }), d = desk({ start: stand().start }), asked = [];
   const holding = (hit) => ({ has: async (n) => { asked.push(n); return true; }, open: async () => ({ match: async (u) => { asked.push(u); return hit; } }) });
-  put(holding({})); assert.equal(await d.kept(), true); assert.deepEqual(asked, ['privilege-models-r4', 'https://site.example/privilege/models/reader/reader_int8.4.bin']);
+  put(holding({})); assert.equal(await d.kept(), true); assert.deepEqual(asked, ['privilege-models-r4', 'https://site.example/privilege/models/reader-2/reader_int8.3.bin']);
   put(holding(undefined)); assert.equal(await d.kept(), false);
   put({ has: async () => false, open: async () => { throw new Error('it must not make one'); } }); assert.equal(await d.kept(), false);
   put(undefined); assert.equal(await d.kept(), false);
@@ -90,5 +90,5 @@ test('whether the readers’ files are in this browser already', async () => {
 test('what the page says of the readers is what the list of their files says', () => {
   const m = JSON.parse(readFileSync(new URL('./models.json', import.meta.url), 'utf8')), all = [m.vocab, ...m.runtime, m.finder, ...m.reader.parts];
   assert.equal(READERS.cache, m.cache); assert.equal(READERS.last, m.reader.parts.at(-1).url); assert.equal(READERS.megabytes, Math.round(all.reduce((t, f) => t + f.bytes, 0) / 1e6));
-  assert.ok(all.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.bytes > 0)); assert.equal(m.reader.pin.line, 244000);
+  assert.ok(all.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.bytes > 0)); assert.equal(m.reader.pin.line, 470000);
 });

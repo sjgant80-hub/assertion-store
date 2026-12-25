@@ -39,12 +39,14 @@ export function build(read) {
   return `// readers.js — built by tools/build-readers.mjs from coordinator/worker.mjs and the kernels it stands on. Do not edit it.\n${parts.join('\n\n')}\n\n// ${own.file}\nconst MODELS = ${JSON.stringify(list)};\n${own.code}\n`;
 }
 
+// the folder of the deeper reader in charge. The one it was schooled from stays in reader/, where the privilege page uses it
+export const READER = 'reader-2';
 /** listOf(folder) → the readers' files: where each is under the folder, its size, its SHA-256; a model in parts names them all, and what they make */
 export function listOf(folder) {
-  const one = (url) => { const b = readFileSync(`${folder}/${url}`); return { url, bytes: b.length, sha256: sha(b) }; }, pin = JSON.parse(readFileSync(`${folder}/reader/pin.json`, 'utf8'));
+  const one = (url) => { const b = readFileSync(`${folder}/${url}`); return { url, bytes: b.length, sha256: sha(b) }; }, pin = JSON.parse(readFileSync(`${folder}/${READER}/pin.json`, 'utf8'));
   return {
     v: 'coordinator-models/1', cache: 'privilege-models-r4', vocab: one('colbert/vocab.txt'), runtime: ['ort.wasm.min.mjs', 'ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm'].map((f) => one(`colbert/ort/${f}`)),
-    finder: one('colbert/model_int8.onnx'), reader: { url: `reader/${pin.file}`, bytes: pin.bytes, sha256: pin.sha256, parts: pin.parts.map((p) => one(`reader/${p.file}`)), pin: { readout: pin.readout, line: pin.line } },
+    finder: one('colbert/model_int8.onnx'), reader: { url: `${READER}/${pin.file}`, bytes: pin.bytes, sha256: pin.sha256, parts: pin.parts.map((p) => one(`${READER}/${p.file}`)), pin: { readout: pin.readout, line: pin.line } },
   };
 }
 

@@ -15,14 +15,16 @@ jobs:
         run: if [ -f data/run.json ]; then node tools/populate.mjs --check; else echo "the run that counts has not been made yet"; fi
       - name: the learning manifest is this run's batch exactly
         run: node tools/manifest.mjs --check
-      - name: the coordinator stands on the pinned files, its readers are their build exactly, and its second sealed test comes out the same here
-        run: node tools/vendor-coordinator.mjs --check && node tools/build-readers.mjs --check && node coordinator/proof-2/packs/check.mjs && node tools/coordinator-proof.mjs --check
-      - name: round one of that test is as it was, and comes out the same here with the kernels it was made with
+      - name: the coordinator stands on the pinned files, its readers are their build exactly, and its third sealed test comes out the same here
+        run: node tools/vendor-coordinator.mjs --check && node tools/build-readers.mjs --check && { [ ! -f coordinator/proof-3/SEAL.json ] || node coordinator/proof-3/packs/check.mjs; } && node tools/coordinator-proof.mjs --check
+      - name: rounds one and two of that test are as they were, and come out the same here with the kernels they were made with
         run: |
-          one=27650d7a9affd7239182f59eb83beca9a8c23137
-          git fetch -q --depth 1 origin $one
-          git diff --exit-code $one HEAD -- coordinator/proof ':!coordinator/proof/score.test.mjs' ':!coordinator/proof/README.md'
-          git worktree add -q /tmp/round-one $one && cd /tmp/round-one && node tools/coordinator-proof.mjs --check
+          before() {
+            git fetch -q --depth 1 origin $1
+            git diff --exit-code $1 HEAD -- coordinator/$2 ":!coordinator/$2/score.test.mjs" ":!coordinator/$2/README.md"
+            git worktree add -q /tmp/$2 $1 && (cd /tmp/$2 && node --test coordinator/$2/*.test.mjs && node tools/coordinator-proof.mjs --check)
+          }
+          before 27650d7a9affd7239182f59eb83beca9a8c23137 proof && before 6cc9490e4f4a15b47047f100dfc8706c49b1631f proof-2
       - name: the record and the question box in a real Chrome, every button pressed
         run: node tools/walk.mjs
       - name: the seam's receipts are what the kernels give now (the attacks, and a real crossing over HTTP)
@@ -38,7 +40,8 @@ jobs:
           for k in assertion crossing farend drill; do
             node /tmp/witness/witness.mjs mutate vendor/seam/$k.mjs --cap 600 --timeout 120000 --test node --test vendor/seam/$k.test.mjs || exit 1
           done
+          node /tmp/witness/witness.mjs mutate page/lock.mjs --cap 600 --timeout 120000 --test node --test page/lock.test.mjs || exit 1
           node /tmp/witness/witness.mjs mutate record/record.mjs --cap 600 --timeout 120000 --test node --test record/record.test.mjs || exit 1
-          for k in reading kind other ladder desk cards proof-2/score proof-2/labels; do
+          for k in reading kind other stands ladder desk cards proof-3/score proof-3/labels; do
             node /tmp/witness/witness.mjs mutate coordinator/$k.mjs --cap 600 --timeout 120000 --test node --test coordinator/$k.test.mjs || exit 1
           done

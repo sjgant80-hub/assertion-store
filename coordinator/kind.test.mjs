@@ -68,6 +68,14 @@ test('a form with its blanks still to fill in answers nothing', () => {
   for (const t of ['The rent [see clause 4] is £900.', 'It is £900 [A].', 'It is £900 [2026] EWCA', 'a_b_c £900', 'It is £900 ___']) assert.equal(could('How much is it?')(t), true, t);
 });
 
+test('a line that only asks answers nothing, unless what was asked is what is wanted', () => {
+  const day = could('By what date must we start?'), who = could('Who starts?');
+  for (const t of ['Q4 By what date in May can you start?', 'Can you start on 4 May?', 'Q4 Who starts on 4 May? And who stays?', ' Can you start on 4 May??  ']) { assert.equal(day(t), false, t); assert.equal(who(t), false, t); }
+  for (const t of ['Q4 Can you start in May? Yes, on 4 May.', 'We start on 4 May.', 'We start on 4 May. Is that all right?', 'It starts on 4 May', 'Is it May? No! It is 4 June']) assert.equal(day(t), true, t);
+  for (const q of ['What did they ask?', 'Which query is open?', 'What was the question?', 'What did she enquire about?', 'Any inquiry?', 'What was requested?', 'What did he want to know?', 'What does he want to know?', 'What do they wanted to know?']) assert.equal(could(q)('Can you start on 4 May?'), true, q);
+  for (const q of ['What do they want?', 'What did they know?', 'What task is it?']) assert.equal(could(q)('Can you start on 4 May?'), false, q);
+});
+
 test('two lines back each other up when they give the same exact value of the kind asked for', () => {
   const money = asksFor('How much is it?'), time = asksFor('How long is it?'), date = asksFor('What is the date?'), many = asksFor('How many?');
   assert.ok(agree(money, 'The cap is £250,000.', 'Our invoice says £ 250,000')); assert.ok(!agree(money, 'The cap is £250,000.', 'The cap is £25,000.')); assert.ok(!agree(money, 'It is free.', 'Entry is free.'), 'no exact value, no backing');

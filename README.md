@@ -32,6 +32,7 @@ the record hash and the hash of the bytes all match.
 | the coordinator: a question goes to the record, then a small reader, then a deeper one, then a person | rule `coordinator/ladder.mjs`, reading `coordinator/reading.mjs`, on the page `coordinator/box.mjs` |
 | the readers in one file, run by every product in its own worker | `coordinator/readers.js`, built by `tools/build-readers.mjs` |
 | what the coordinator was held to, on 300 questions nobody who built it had seen: 9 of 12 claims passed, 3 are red | `coordinator/proof-2/README.md`, the claims, the questions and their audit in `coordinator/proof-2/`, the result in `coordinator/proof-2/run.json`, worked out again by `node tools/coordinator-proof.mjs --check`. Round one, 8 of 11, is in `coordinator/proof/` |
+| the lock: a rule a page gives the browser, so it asks no outside address and runs no script but its own | `page/lock.mjs`, attacked by `tools/lock-walk.mjs` |
 | the far end's check for element claims | `kernel/seamstore.mjs` |
 | the attacks | `vendor/seam/drill.mjs`, counted in `data/seam/drills.json` |
 | the receipt of a real crossing over HTTP | `data/seam/roundtrip.json` |
