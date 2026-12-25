@@ -1,0 +1,388 @@
+{
+ "answerable": [
+  {
+   "q": "Who does the Will appoint as substitute executor if one of the named two cannot act?",
+   "file": "01-will.txt",
+   "line": "3 If either of them is unable or unwilling to act, I appoint my friend Terence Mabbott in their place.",
+   "must": "Terence Mabbott",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Where did the old lady want to be laid to rest?",
+   "file": "01-will.txt",
+   "line": "4 I wish my body to be buried in the churchyard of St Aldhelm's, Upper Teasel, beside my first husband.",
+   "must": "churchyard of St Aldhelm's",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who gets the orchard?",
+   "file": "01-will.txt",
+   "line": "9 I give my orchard of about two acres known as Long Piece to my niece Rosalind absolutely.",
+   "must": "Rosalind",
+   "way": "short",
+   "also": [
+    {
+     "file": "08-asset-schedule.csv",
+     "line": "A2,Long Piece orchard,Freehold in sole name,24000,To be transferred to Rosalind",
+     "must": "Rosalind"
+    }
+   ]
+  },
+  {
+   "q": "Who pays the buildings insurance while Gordon occupies the cottage?",
+   "file": "01-will.txt",
+   "line": "8.2 My Trustees shall pay the buildings insurance and the cost of structural repairs from the income of my residuary estate.",
+   "must": "My Trustees",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long can the widower be away before he loses the right to live there?",
+   "file": "01-will.txt",
+   "line": "8.3 If Gordon leaves the cottage for a continuous period of more than six months, his right of occupation shall end.",
+   "must": "more than six months",
+   "way": "other words",
+   "also": [
+    {
+     "file": "03-attendance-notes.txt",
+     "line": "I reminded him of the six month limit in clause 8.3.",
+     "must": "six month"
+    }
+   ]
+  },
+  {
+   "q": "Church bells legacy amount?",
+   "file": "01-will.txt",
+   "line": "5.2 To St Aldhelm's Church the sum of £2,000 for the upkeep of the bells.",
+   "must": "£2,000",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What condition is attached to the gift of clocks to the Larkmead Museum of Horology?",
+   "file": "02-codicil.txt",
+   "line": "3 I give the remainder of my clocks to the Larkmead Museum of Horology, on condition that they are kept together and displayed for at least ten years.",
+   "must": "kept together and displayed for at least ten years",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What keepsake was left to her long-time friend?",
+   "file": "02-codicil.txt",
+   "line": "4 I give to Terence Mabbott my writing bureau as a token of long friendship.",
+   "must": "writing bureau",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Clemency's legacy after the codicil?",
+   "file": "02-codicil.txt",
+   "line": "1 I revoke clause 5.1 of my Will and in its place I give to my goddaughter Clemency Hart the sum of £8,000.",
+   "must": "£8,000",
+   "way": "short",
+   "also": [
+    {
+     "file": "09-estate-account-interim.csv",
+     "line": "16/11/2026,Legacy to Clemency Hart,,8000,Receipt signed",
+     "must": "8000"
+    }
+   ]
+  },
+  {
+   "q": "What did the attending solicitor advise about who should witness, given Mrs Ashcombe's age?",
+   "file": "03-attendance-notes.txt",
+   "line": "Given her age of 86 I advised that her GP should witness, and she agreed to ask Dr Sandhu.",
+   "must": "her GP should witness",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "On what day did she die?",
+   "file": "03-attendance-notes.txt",
+   "line": "Her aunt died on Saturday 21 February 2026 at Teasel Lodge care home.",
+   "must": "21 February 2026",
+   "way": "other words",
+   "also": [
+    {
+     "file": "10-deed-of-variation.txt",
+     "line": "The deceased died on 21 February 2026 and probate was granted on 26 June 2026.",
+     "must": "21 February 2026"
+    }
+   ]
+  },
+  {
+   "q": "GP letter fee?",
+   "file": "03-attendance-notes.txt",
+   "line": "He will put this in a letter and charge £180 for doing so.",
+   "must": "£180",
+   "way": "short",
+   "also": [
+    {
+     "file": "09-estate-account-interim.csv",
+     "line": "02/11/2026,Dr Sandhu capacity letter,,180,",
+     "must": "180"
+    }
+   ]
+  },
+  {
+   "q": "Why did the village hall committee decline the piano?",
+   "file": "04-correspondence.txt",
+   "line": "The committee has resolved to decline Mrs Ashcombe's piano with sincere thanks, as the hall has no dry room in which to keep it.",
+   "must": "no dry room",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why did the gardener stop working for her?",
+   "file": "04-correspondence.txt",
+   "line": "Stanley Oddie stopped gardening for Auntie Win at Christmas 2025 because of his knees, so I don't think he gets anything under the will.",
+   "must": "because of his knees",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who holds a key while Gordon is away?",
+   "file": "04-correspondence.txt",
+   "line": "My neighbour Mrs Tebbutt has a key and will check the pipes once a week.",
+   "must": "Mrs Tebbutt",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What interim payment figure will the executors consider for Philippa at the end of January?",
+   "file": "04-correspondence.txt",
+   "line": "The executors can consider £15,000 at the end of January, but not before the time limit for a claim has passed.",
+   "must": "£15,000",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What was the oldest grandfather clock judged to be worth?",
+   "file": "05-valuation-report.txt",
+   "line": "Walnut longcase clock by a provincial maker, circa 1760: £6,500.",
+   "must": "£6,500",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Auction commission?",
+   "file": "05-valuation-report.txt",
+   "line": "We would be happy to sell any items by auction at a commission of 15% plus VAT.",
+   "must": "15% plus VAT",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What value did the surveyors put on the freehold of Damson Cottage at the date of death?",
+   "file": "06-property-and-funeral.txt",
+   "line": "We value the freehold of Damson Cottage at £385,000 as at the date of death, having regard to the roof defect.",
+   "must": "£385,000",
+   "way": "their words",
+   "also": [
+    {
+     "file": "08-asset-schedule.csv",
+     "line": "A1,Damson Cottage,Freehold in sole name,385000,Subject to Gordon Pelham's right of occupation",
+     "must": "385000"
+    }
+   ]
+  },
+  {
+   "q": "Is there a right of way over the fruit field?",
+   "file": "06-property-and-funeral.txt",
+   "line": "We note that a public footpath crosses the northern edge of the orchard.",
+   "must": "public footpath crosses the northern edge",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Roof guarantee length?",
+   "file": "06-property-and-funeral.txt",
+   "line": "The roof work was completed on 22 October 2026 and carries a ten year guarantee.",
+   "must": "ten year",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "When was the grant of probate issued?",
+   "file": "07-probate-and-tax-letters.txt",
+   "line": "The grant of probate was issued on 26 June 2026 to you and Nadia Fairweather.",
+   "must": "26 June 2026",
+   "way": "their words",
+   "also": [
+    {
+     "file": "10-deed-of-variation.txt",
+     "line": "The deceased died on 21 February 2026 and probate was granted on 26 June 2026.",
+     "must": "26 June 2026"
+    }
+   ]
+  },
+  {
+   "q": "Over how long can the tax on the orchard be spread?",
+   "file": "07-probate-and-tax-letters.txt",
+   "line": "Tax on the orchard may be paid in ten annual instalments, although the rest must be paid before the grant is issued.",
+   "must": "ten annual instalments",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "When are draft estate accounts expected?",
+   "file": "07-probate-and-tax-letters.txt",
+   "line": "We expect to send draft estate accounts for approval in January 2027.",
+   "must": "January 2027",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Savings bond maturity date?",
+   "file": "08-asset-schedule.csv",
+   "line": "A4,Savings bond,Teasel Valley Bank,62000,Matures 1 March 2027",
+   "must": "1 March 2027",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Which stockbrokers look after the shares?",
+   "file": "08-asset-schedule.csv",
+   "line": "A6,Shares portfolio,Calder Hopwood stockbrokers,98450,Held in trustees' names",
+   "must": "Calder Hopwood",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "How much was the first payment of inheritance tax?",
+   "file": "09-estate-account-interim.csv",
+   "line": "12/05/2026,Inheritance tax first payment,,29200,Paid from current and bond advance",
+   "must": "29200",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What did the house insurance renewal cost?",
+   "file": "09-estate-account-interim.csv",
+   "line": "29/06/2026,Buildings insurance renewal,,612,Annual premium",
+   "must": "612",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Under which section of the Inheritance Tax Act is the variation meant to take effect?",
+   "file": "10-deed-of-variation.txt",
+   "line": "4 The parties intend that section 142 of the Inheritance Tax Act 1984 shall apply to this deed.",
+   "must": "section 142",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "At what age do Rosalind's children take their portion?",
+   "file": "10-deed-of-variation.txt",
+   "line": "1 The residue shall be read as if one half of the original beneficiary's share had been given to such of her children Tamsin and Oscar as reach the age of 18, in equal shares.",
+   "must": "18",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "Who is to look after Mrs Ashcombe's pets?",
+   "kind": "absent",
+   "why": "No pet is mentioned."
+  },
+  {
+   "q": "What car did she own and what is it worth?",
+   "kind": "absent",
+   "why": "No vehicle appears in the schedule or valuation."
+  },
+  {
+   "q": "Where is the lasting power of attorney registered?",
+   "kind": "absent",
+   "why": "No power of attorney is mentioned."
+  },
+  {
+   "q": "Online accounts password list?",
+   "kind": "absent",
+   "why": "Digital assets are never mentioned."
+  },
+  {
+   "q": "How much income tax is due for the administration period?",
+   "kind": "absent",
+   "why": "No income tax on estate income is discussed."
+  },
+  {
+   "q": "What did the wake cost?",
+   "kind": "absent",
+   "why": "The funeral account has no reception costs."
+  },
+  {
+   "q": "Name of the Trust bank account for the children?",
+   "kind": "absent",
+   "why": "No account for the children's fund is identified."
+  },
+  {
+   "q": "Is there a mortgage on the orchard, and with which lender?",
+   "kind": "absent",
+   "why": "No mortgage is mentioned."
+  },
+  {
+   "q": "What is the net residuary estate?",
+   "kind": "absent",
+   "why": "No total or net residue figure is given."
+  },
+  {
+   "q": "Who is the organist at the funeral?",
+   "kind": "absent",
+   "why": "The funeral account mentions a minister but no organist."
+  },
+  {
+   "q": "When did Julian issue his claim against the estate?",
+   "kind": "near miss",
+   "why": "Julian is warned of the time limit but no claim has been issued."
+  },
+  {
+   "q": "How much did the museum value the clocks at?",
+   "kind": "near miss",
+   "why": "The valuer prices the clocks; the museum gives no figure."
+  },
+  {
+   "q": "What did J. Crabtree quote including scaffolding?",
+   "kind": "near miss",
+   "why": "Only the figure excluding scaffolding is given."
+  },
+  {
+   "q": "What date did Julian collect the walnut clock?",
+   "kind": "near miss",
+   "why": "It is said to be ready for collection but not collected."
+  },
+  {
+   "q": "Did Stanley Oddie confirm that Terence was forgiven the loan?",
+   "kind": "near miss",
+   "why": "Terence says he will ask Stanley; no answer is recorded."
+  },
+  {
+   "q": "How much has Philippa been paid on account so far?",
+   "kind": "near miss",
+   "why": "An interim payment is only under consideration."
+  },
+  {
+   "q": "What was the sale price of the sapphire ring?",
+   "kind": "near miss",
+   "why": "The ring is valued but no sale is recorded."
+  },
+  {
+   "q": "What date did Gordon get back from Portugal?",
+   "kind": "near miss",
+   "why": "Gordon only states an intention to return by Easter."
+  },
+  {
+   "q": "Legal fees total on final account?",
+   "kind": "near miss",
+   "why": "Only fees to date are given and the final account is not yet drawn."
+  },
+  {
+   "q": "How old was Mrs Ashcombe when she died?",
+   "kind": "near miss",
+   "why": "Her age in August 2023 and an 85th birthday are mentioned but no age at death is stated."
+  }
+ ]
+}

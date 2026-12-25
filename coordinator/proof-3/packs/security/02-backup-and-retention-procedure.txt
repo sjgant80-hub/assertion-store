@@ -1,0 +1,42 @@
+Pelloway Tillwise Ltd
+Backup and Data Retention Procedure
+Revision C, effective 1 March 2026
+
+1 Backups
+1.1 The production database is backed up in full every night at 01:00 UK time.
+1.2 Transaction logs are shipped every 15 minutes to a second region.
+1.3 Nightly backups are kept for 35 days and monthly backups for 12 months.
+1.4 Backup copies are held in an immutable store that administrators cannot delete before expiry.
+
+2 Recovery
+2.1 The recovery point objective is 15 minutes.
+2.2 The recovery time objective is four hours for the parent ordering service and one working day for reporting tools.
+2.3 A restore test is carried out every quarter and its result is recorded in the operations log.
+2.4 A full disaster recovery exercise is held once a year, in August, when schools are closed.
+
+3 Retention
+3.1 Pupil records are deleted 13 months after the pupil leaves the school.
+3.2 Allergy and dietary information is deleted 30 days after the pupil leaves.
+3.3 Payment transaction records are retained for six years for tax and accounting purposes.
+3.4 Application logs are kept for 90 days, and security logs for 12 months.
+3.5 Support tickets are deleted two years after they are closed.
+3.6 Where a school ends its contract, its data is returned in CSV format and then deleted within 60 days.
+
+4 Disposal
+4.1 Retired laptops are wiped to a recognised standard by Greenloop Recycling, which supplies a certificate for each device.
+4.2 Paper records containing personal data are cross-cut shredded on site.
+4.3 Deletion from live systems takes effect at once, and copies in backups expire on the normal backup cycle.
+
+5 Checking and records
+5.1 The Operations Lead reviews the backup job report each working morning.
+5.2 A failed nightly backup is rerun the same day, and two failures in a row are raised as an incident.
+5.3 The last full restore test took place on 17 April 2026 and recovered the database in two hours and 50 minutes.
+5.4 Restore tests use an isolated environment that is destroyed within 24 hours of the test.
+
+6 Holds
+6.1 The Data Protection Officer may suspend a scheduled deletion where records are needed for a legal claim or a safeguarding enquiry.
+6.2 A suspension is reviewed every six months and lifted as soon as the reason for it ends.
+
+7 Requests from families
+7.1 Requests from parents to delete data are passed to the school, which decides them as controller.
+7.2 A parent account with no pupils linked to it is closed after twelve months.

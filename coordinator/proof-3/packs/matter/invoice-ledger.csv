@@ -1,0 +1,11 @@
+Invoice number,Invoice date,Description,Net amount,VAT,Gross amount,Due date,Paid date,Amount paid
+CMS-4471,6 February 2025,Installation charge 40 per cent,16800,3360,20160,8 March 2025,4 March 2025,20160
+CMS-4820,19 September 2025,Installation charge 60 per cent,25200,5040,30240,19 October 2025,31 October 2025,30240
+CMS-4902,1 October 2025,Hire 19 to 30 September 2025,3300,660,3960,31 October 2025,31 October 2025,3960
+CMS-5011,1 November 2025,Hire October 2025,8525,1705,10230,1 December 2025,28 November 2025,10230
+CMS-5108,1 December 2025,Hire November 2025,8250,1650,9900,31 December 2025,7 January 2026,9900
+CMS-5230,1 January 2026,Hire December 2025,8525,1705,10230,31 January 2026,30 January 2026,10230
+CMS-5319,31 January 2026,Hire January 2026,8525,1705,10230,2 March 2026,2 March 2026,8970
+CMS-5402,2 March 2026,Hire February 2026,7700,1540,9240,1 April 2026,,0
+CMS-5517,1 April 2026,Hire March 2026,8525,1705,10230,1 May 2026,,0
+CMS-5533,3 April 2026,Call-out for blocked drain at T1,340,68,408,3 May 2026,,0

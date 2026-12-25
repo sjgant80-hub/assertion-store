@@ -1,0 +1,68 @@
+Pelloway Tillwise Ltd
+Information Security Policy
+Version 5.2, approved by the board on 14 January 2026
+
+1 Scope
+1.1 This policy applies to all staff, contractors and temporary workers who handle data held in the Tillwise school meals payment and ordering service.
+1.2 It covers the company's offices in Harrowgate Cross and all remote working.
+
+2 Roles
+2.1 The Head of Engineering, Oluwaseun Adebayo, owns this policy and reviews it every twelve months.
+2.2 The Data Protection Officer, Helen Strachan, handles data subject requests and reports personal data breaches to customers.
+2.3 The Operations Lead, Marek Dvorsky, is responsible for backups, patching and the asset register.
+
+3 Access control
+3.1 Access to production systems is granted on a least privilege basis and requires written approval from the Head of Engineering.
+3.2 Multi-factor authentication is mandatory for all staff accounts and for all school administrator accounts.
+3.3 Parent accounts are offered multi-factor authentication but are not required to use it.
+3.4 User access is reviewed quarterly, and privileged access is reviewed monthly.
+3.5 A leaver's accounts are disabled within four hours of the end of their last working day.
+3.6 Accounts unused for 90 days are suspended automatically.
+
+4 Passwords
+4.1 Staff passwords must be at least 14 characters long.
+4.2 Parent passwords must be at least 10 characters long.
+4.3 Five failed sign-in attempts lock an account for 15 minutes.
+
+5 Encryption
+5.1 Data at rest is encrypted with AES-256, including backups.
+5.2 Data in transit is protected with TLS 1.2 or higher.
+5.3 Encryption keys are held in a managed key vault and rotated every twelve months.
+
+6 Vulnerability management
+6.1 Critical vulnerabilities must be remediated within 7 days of discovery.
+6.2 High vulnerabilities must be remediated within 30 days, and medium ones within 90 days.
+6.3 An exception to these timescales needs the written approval of the Head of Engineering and expires after 60 days.
+
+7 Incidents
+7.1 Staff must report a suspected incident to the on-call engineer within one hour of noticing it.
+7.2 A confirmed personal data breach is notified to affected schools within 24 hours of confirmation.
+7.3 An incident review is written within ten working days of closure.
+
+8 Remote working
+8.1 Staff may not access production data from personal devices.
+8.2 Working from outside the United Kingdom requires prior approval from the Data Protection Officer.
+
+9 Training
+9.1 All staff complete security awareness training on joining and once a year thereafter.
+9.2 Developers additionally complete secure coding training every two years.
+
+10 Logging and monitoring
+10.1 Production access is logged and the logs are copied to a separate account that engineers cannot alter.
+10.2 Alerts for unusual sign-in activity go to the on-call engineer at any hour.
+10.3 The on-call rota changes each Monday at 09:00.
+
+11 Suppliers
+11.1 A new supplier that will handle personal data must complete a security assessment before any data is sent to it.
+11.2 Existing sub-processors are reassessed once a year in November.
+11.3 No supplier may be given standing access to the production database.
+
+12 Physical security
+12.1 Visitors to the Harrowgate Cross office sign in at the front desk and are escorted at all times.
+12.2 The office holds no servers that store customer data.
+12.3 Screens must be locked whenever a desk is left unattended.
+
+13 Acceptable use
+13.1 Removable storage media may not be used on company laptops.
+13.2 Production data must not be copied into development or test environments.
+13.3 Staff may use approved artificial intelligence tools only with data that contains no personal information.

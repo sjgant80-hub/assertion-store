@@ -1,0 +1,43 @@
+From: Faye Lindqvist <faye@tillwise.example>
+To: Oluwaseun Adebayo <seun@tillwise.example>; Helen Strachan <helen@tillwise.example>
+Date: Tuesday 9 June 2026 08:47
+Subject: Wrong parent statements
+
+Morning both, a parent at Moorbank Primary says they received a statement showing another family's lunch orders.
+I've only had the one report so far.
+Faye
+
+From: Oluwaseun Adebayo <seun@tillwise.example>
+To: Faye Lindqvist <faye@tillwise.example>; Helen Strachan <helen@tillwise.example>
+Date: Tuesday 9 June 2026 11:30
+Subject: Re: Wrong parent statements
+
+It's a caching fault introduced by last Friday's release, and we rolled the release back at 10:55.
+In total 17 statements went to the wrong households across three schools.
+No payment card details appeared on any statement.
+
+From: Helen Strachan <helen@tillwise.example>
+To: Oluwaseun Adebayo <seun@tillwise.example>
+Date: Tuesday 9 June 2026 16:02
+Subject: Re: Wrong parent statements
+
+I've confirmed this as a personal data breach and sent notices to the three schools at 15:40.
+The schools are the controllers, so it is for them to decide whether to tell the ICO or the families.
+Our own view is that the risk to the children is low.
+
+From: Oluwaseun Adebayo <seun@tillwise.example>
+To: Helen Strachan <helen@tillwise.example>
+Date: Friday 19 June 2026 17:12
+Subject: Incident review
+
+The review is finished and the main action is to add a test that fails the build if a cached page is served to a different account.
+Kieran will have that test in place by the end of June.
+
+From: Helen Strachan <helen@tillwise.example>
+To: Faye Lindqvist <faye@tillwise.example>
+Date: Monday 22 June 2026 10:05
+Subject: Moorbank follow up
+
+Faye, the business manager at Moorbank has asked for a written account for their governors.
+Please send the two page summary and not the internal review, which names staff.
+The governors meet on 2 July so it needs to reach the school by the end of this week.

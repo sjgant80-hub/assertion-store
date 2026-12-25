@@ -1,0 +1,22 @@
+[
+ {
+  "pack": "bundle",
+  "q": "Non-solicit of staff: how long?",
+  "add": {
+   "file": "07-letter-from-renshaw-solicitors.txt",
+   "line": "Our client is prepared to undertake not to solicit staff for the remainder of the 12 month period, without admission of liability.",
+   "must": "12 month"
+  },
+  "why": "The other side's letter gives the same length for the same restriction."
+ },
+ {
+  "pack": "estate",
+  "q": "At what age do Rosalind's children take their portion?",
+  "add": {
+   "file": "10-deed-of-variation.txt",
+   "line": "2 Until a child reaches 18 the trustees shall hold that child's portion and may apply its income for the child's maintenance or education.",
+   "must": "reaches 18"
+  },
+  "why": "The next clause of the same deed says the trustees hold each child's portion until that age."
+ }
+]

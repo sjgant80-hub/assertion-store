@@ -1,0 +1,7 @@
+Sub-processor,Service,Data handled,Location,Contract start,Certification
+Nimbushold Cloud,Hosting and databases,All service data,United Kingdom,01/09/2021,ISO 27001
+Payquill,Card payments,Payer name and card token,United Kingdom,01/09/2021,PCI DSS Level 1
+Postern Mail,Email delivery,Parent email address and message metadata,United Kingdom with support from Ireland,15/02/2023,ISO 27001
+Textbarrow,SMS reminders (to be replaced),Parent mobile number,United Kingdom,01/04/2022,Cyber Essentials
+Chirrup Messaging,SMS reminders (from July 2026),Parent mobile number,United Kingdom,06/07/2026,Cyber Essentials Plus
+Deskpond,Customer support tickets,Contact details and ticket text,United Kingdom,10/10/2024,ISO 27001

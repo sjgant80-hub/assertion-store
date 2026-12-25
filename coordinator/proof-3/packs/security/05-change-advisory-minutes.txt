@@ -1,0 +1,35 @@
+Pelloway Tillwise Ltd
+Change Advisory Board
+Minutes of the meeting of 12 May 2026
+
+Attending: Oluwaseun Adebayo (chair), Marek Dvorsky, Helen Strachan, Faye Lindqvist (customer success)
+
+1 Previous actions
+Rate limiting on the voucher endpoint went live on 24 April, ahead of the date promised to the testers.
+Session token revocation is still open and is now assigned to Kieran Mott.
+
+2 Database upgrade
+The board approved the upgrade of the production database from version 14 to version 16.
+The upgrade will be carried out on Saturday 25 July 2026 between 22:00 and 02:00.
+The rollback plan is to restore from a snapshot taken immediately before the change.
+Faye will give schools ten working days' notice of the outage.
+
+3 Change freeze
+No changes to production are made in the first two weeks of September because schools return then.
+The freeze may be broken only for a security fix approved by the Head of Engineering.
+
+4 New SMS provider
+The board agreed to move text message reminders from the current provider to Chirrup Messaging.
+Helen will issue the sub-processor notice to all schools by 1 June 2026.
+The switch will not happen before 6 July 2026.
+
+5 Emergency changes
+Emergency changes may be made with the approval of one senior engineer and must be reviewed by this board within five working days.
+
+6 Any other business
+Marek asked for a budget of £18,000 to replace the office firewall, which the board deferred to the August meeting.
+
+Postscript added by Marek Dvorsky, 28 July 2026
+The database upgrade was completed on 26 July at 00:40, with no need to roll back.
+One reporting job failed afterwards because of a changed default setting and was fixed the same morning.
+The firewall replacement was approved on 18 August with the budget reduced to £14,500.

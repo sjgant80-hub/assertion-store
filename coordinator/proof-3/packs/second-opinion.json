@@ -1,0 +1,2664 @@
+{
+ "v": "coordinator-audit/3",
+ "model": "Mistral Small 24B Instruct 2501",
+ "asked": "every line of the pack, numbered, none marked; which lines state the answer, each by its number and first words, or none",
+ "said": [
+  {
+   "pack": "records",
+   "q": "How pricey can a fix at the side of the road get before the big boss has to OK it?",
+   "said": "1. [defect-and-maintenance-procedure.txt, page 1, Reporting on the road] A driver who discovers a defect while away from the depot telephones the duty supervisor before moving the vehicle again. Roadside repairs costing more than 750 pounds need the approval of the Operations Director.",
+   "lines": [
+    {
+     "where": "defect-and-maintenance-procedure.txt, page 1",
+     "text": "A driver who discovers a defect while away from the depot telephones the duty supervisor before moving the vehicle again. Roadside repairs costing more than 750 pounds need the approval of the Operations Director. The out-of-hours recovery contract is held with Fennick Roadside, who promise attendance within 90 minutes in the home counties area."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "When a complaint involves a child or vulnerable adult, how quickly must the full reply go out?",
+   "said": "70. Where the matter involves a child or a vulnerable adult, the full reply period is shortened to five working days.",
+   "lines": [
+    {
+     "where": "passenger-care-procedure.txt, page 1",
+     "text": "Where the matter involves a child or a vulnerable adult, the full reply period is shortened to five working days. If a reply cannot be given in time, the complainant is told why and given a new date."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "May a driver give a child a lift in a private car?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "If someone at the wheel for us picks up a side hustle, what has to happen before they begin?",
+   "said": "1. [drivers-hours-policy.txt, page 1, Second jobs] Drivers must declare any other paid employment to the Transport Manager in writing before they start it.",
+   "lines": [
+    {
+     "where": "drivers-hours-policy.txt, page 1",
+     "text": "Drivers must declare any other paid employment to the Transport Manager in writing before they start it. Work for another operator counts towards the weekly total even when it is unpaid."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What happens if I lose my ID badge?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Uniform allowance?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "On what date was the annual external maintenance audit held this year?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "How often are the tyres' tread depths measured with a gauge, and what is the minimum?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Who is the named deputy to the Customer Services Supervisor?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "H26-058 action taken?",
+   "said": "38. [incident-and-complaints-log.csv, page 1] Ref: H26-058; Date: 22 July 2026; Fleet: 36; Type: Injury; Summary: Passenger slipped on wet step boarding at Abbey car park; Handled by: Hollis Brandreth; Outcome: First aid given; anti-slip tread ordered",
+   "lines": [
+    {
+     "where": "incident-and-complaints-log.csv, page 1",
+     "text": "Ref: H26-058; Date: 22 July 2026; Fleet: 36; Type: Injury; Summary: Passenger slipped on wet step boarding at Abbey car park; Handled by: Hollis Brandreth; Outcome: First aid given; anti-slip tread ordered"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Who provided the Deputy safeguarding lead course that Gethin Rowlands completed?",
+   "said": "86. Name: Gethin Rowlands; Role: Driver; Course: Deputy safeguarding lead course; Date completed: 11 July 2026; Valid until: 10 July 2028; Provider: Marlbrook Council; Result: Pass",
+   "lines": [
+    {
+     "where": "training-log.csv, page 1",
+     "text": "Name: Gethin Rowlands; Role: Driver; Course: Deputy safeguarding lead course; Date completed: 11 July 2026; Valid until: 10 July 2028; Provider: Marlbrook Council; Result: Pass"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Who covers for the Transport Manager during leave but may not approve policy changes?",
+   "said": "25. The Deputy Transport Manager, currently Kofi Adjeman, covers during leave but may not approve any change to the policy itself.",
+   "lines": [
+    {
+     "where": "drivers-hours-policy.txt, page 1",
+     "text": "The Transport Manager, currently Delyth Prosser, is responsible for this policy. The Deputy Transport Manager, currently Kofi Adjeman, covers during leave but may not approve any change to the policy itself. The policy is reviewed every January or sooner if the law changes."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Arjun Bhatt first aid expiry?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What is the hourly pay for casual drivers already on the books?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What was the cost of the replacement limit switch for fleet 31?",
+   "said": "29. [email-from-workshop.txt, page 1, Email, 9 July 2026 17:52, Seren Okonjo, fleet 31 and a couple of other bits] The switch cost 184 pounds",
+   "lines": [
+    {
+     "where": "email-from-workshop.txt, page 1",
+     "text": "Fleet 31 lift is fixed. New limit switch went in on Monday and I cycled it thirty times this morning with no faults, so you can take the red off the board. The switch cost 184 pounds, which is a lot less than the whole drive unit Fennick tried to sell us. Heads up on fleet 18. The windscreen has a chip on the nearside, outside the swept area, so I have logged it as a Category C. If it spreads into the wiper arc it needs replacing before it goes out again. Fleet 07 failed the brake test on the rear axle. It is off the road until the calipers arrive, supplier says Friday 17 July at the earliest."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "By what date does Mrs Quenby want the new pickup times in writing?",
+   "said": "59. Kofi, here is what you need while I'm away from 3 August.",
+   "lines": [
+    {
+     "where": "note-handover-office.txt, page 1",
+     "text": "Kofi, here is what you need while I'm away from 3 August. I'm back on the 17th. The Brackenfield Primary contract renews on 1 September and the head teacher, Mrs Quenby, wants the new pickup times in writing by 21 August. Do not send the old timetable, it still shows the Larch Road stop which closed in May. The man who complained about the air conditioning on the Cardiff run has been sent a 40 pound voucher and says he is happy. No need to chase him. The complaint from Mrs Hadleigh about the missed pickup is still open."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "On school runs, how long can someone be at the wheel before they have to stop?",
+   "said": "18. [drivers-hours-policy.txt, page 1, Rest periods] The normal daily rest is eleven consecutive hours.\n16. [drivers-hours-policy.txt, page 1, Scope] This policy applies to every person who drives a Harrowgill vehicle carrying passengers, including agency and casual drivers. It does not apply to yard moves of less than 200 metres made by fitters inside the Stanmoor Road depot.",
+   "lines": [
+    {
+     "where": "drivers-hours-policy.txt, page 1",
+     "text": "The normal daily rest is eleven consecutive hours."
+    },
+    {
+     "where": "drivers-hours-policy.txt, page 1",
+     "text": "This policy applies to every person who drives a Harrowgill vehicle carrying passengers, including agency and casual drivers. It does not apply to yard moves of less than 200 metres made by fitters inside the Stanmoor Road depot."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Which insurer covers the fleet?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Breath test refusal: what happens?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What did the three camera quotes come to?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "When is the annual test due for fleet 22?",
+   "said": "90. Fleet number: 22; Type: Double deck; Seats: 74; Wheelchair lift: No; Year new: 2011; Next safety inspection: 31 July 2026; Annual test due: 8 September 2026; Status: School contracts only",
+   "lines": [
+    {
+     "where": "vehicle-register.csv, page 1",
+     "text": "Fleet number: 22; Type: Double deck; Seats: 74; Wheelchair lift: No; Year new: 2011; Next safety inspection: 31 July 2026; Annual test due: 8 September 2026; Status: School contracts only"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Which vehicle has been lent out to the primary school — how many does it seat?",
+   "said": "97. [vehicle-register.csv, page 1] Fleet number: 40; Type: Minibus; Seats: 19; Wheelchair lift: Yes; Year new: 2022; Next safety inspection: 24 July 2026; Annual test due: 17 February 2027; Status: On loan to Brackenfield",
+   "lines": [
+    {
+     "where": "vehicle-register.csv, page 1",
+     "text": "Fleet number: 40; Type: Minibus; Seats: 19; Wheelchair lift: Yes; Year new: 2022; Next safety inspection: 24 July 2026; Annual test due: 17 February 2027; Status: On loan to Brackenfield"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Petty cash float amount?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What is the company alcohol limit for drivers?",
+   "said": "16. [drivers-hours-policy.txt, page 1, Fitness for duty] The company alcohol limit for drivers is zero",
+   "lines": [
+    {
+     "where": "drivers-hours-policy.txt, page 1",
+     "text": "The company alcohol limit for drivers is zero, and any positive reading on the depot breathalyser means the driver is stood down for the day. Random testing is carried out on at least four mornings each month. A driver who is prescribed a new medicine must tell the duty supervisor before their next shift. Drivers aged 45 or over must hold a current medical certificate renewed every five years, and drivers aged 65 or over must renew it every year."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Fenella Okoro wheelchair course retake date?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Why isn't an email enough to tell Brackenfield the afternoon bus is running behind?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "If the workshop lead is ill while their deputy is away late July, who can we get to release a serious fault?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Maud Ellery first aid valid until?",
+   "said": "79. Maud Ellery first aid at work; Date completed: 3 February 2026; Valid until: 2 February 2029; Provider: Red Kite Medical; Result: Pass",
+   "lines": [
+    {
+     "where": "training-log.csv, page 1",
+     "text": "Name: Maud Ellery; Role: Driver; Course: First aid at work; Date completed: 3 February 2026; Valid until: 2 February 2029; Provider: Red Kite Medical; Result: Pass"
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What is the drug testing cut-off level for drivers?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Is smoking or vaping allowed on the coaches?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What did the spot check of May's vehicle inspections turn up about how rushed they were?",
+   "said": "1. [minutes-safety-committee-june.txt, page 1, Walk-round checks] Tobias reported that four of the twenty sampled checks in May were completed in under six minutes, all on early school runs.",
+   "lines": [
+    {
+     "where": "minutes-safety-committee-june.txt, page 1",
+     "text": "Tobias reported that four of the twenty sampled checks in May were completed in under six minutes, all on early school runs. The committee agreed that the early school run sign-on time will move from 06.45 to 06.35 from 1 September. Delyth will speak to the four drivers individually before the end of June."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "What happens to a Category B defect under the procedure?",
+   "said": "1. A Category B defect may be run on for one duty if the duty fitter signs a written deferral.",
+   "lines": [
+    {
+     "where": "defect-and-maintenance-procedure.txt, page 1",
+     "text": "A Category A defect affects brakes, steering, tyres, wheels, emergency exits or fire equipment, and the vehicle must not leave the depot. A Category B defect may be run on for one duty if the duty fitter signs a written deferral. A Category C defect is cosmetic and is booked into the next scheduled inspection. Any passenger lift fault on an accessible coach is treated as Category A on days when a wheelchair user is booked."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Who is the named deputy for Category A sign-off in 2026?",
+   "said": "8. Only the Workshop Lead or a named deputy may return a vehicle to service after a Category A defect. The named deputy for 2026 is Rhodri Vale.",
+   "lines": [
+    {
+     "where": "defect-and-maintenance-procedure.txt, page 1",
+     "text": "Only the Workshop Lead or a named deputy may return a vehicle to service after a Category A defect. The named deputy for 2026 is Rhodri Vale."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Tacho card download interval?",
+   "said": "24. Tachograph data is downloaded from each",
+   "lines": [
+    {
+     "where": "drivers-hours-policy.txt, page 1",
+     "text": "Tachograph data is downloaded from each vehicle unit every 56 days and from each driver card every 21 days. Downloaded files are kept for twelve months and then securely deleted. The Transport Manager reviews every infringement report within seven days of the download."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Who has to say yes before money is handed back to a customer?",
+   "said": "1. [passenger-care-procedure.txt, page 1, Refunds and goodwill] The office supervisor may offer a goodwill voucher of up to 40 pounds without further approval. Cash refunds of any size are approved by the Finance Manager, Anneliese Roux.",
+   "lines": [
+    {
+     "where": "passenger-care-procedure.txt, page 1",
+     "text": "The office supervisor may offer a goodwill voucher of up to 40 pounds without further approval. Cash refunds of any size are approved by the Finance Manager, Anneliese Roux. No refund is given for delay caused by road closures, police direction or severe weather."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Unclaimed lost property: how long held?",
+   "said": "28. [passenger-care-procedure.txt, page 1, Lost property] Items found on board are bagged, labelled with the fleet number and date, and handed to the depot office. Unclaimed items are held for 28 days and then given to the Stanmoor Hospice shop.",
+   "lines": [
+    {
+     "where": "passenger-care-procedure.txt, page 1",
+     "text": "Items found on board are bagged, labelled with the fleet number and date, and handed to the depot office. Unclaimed items are held for 28 days and then given to the Stanmoor Hospice shop. Cash over 20 pounds and passports are passed to the police within two working days. Perishable food is thrown away at the end of the day it is found."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "How long is video from the cameras kept before it gets recorded over?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "How long to keep collision job cards?",
+   "said": "12. [defect-and-maintenance-procedure.txt, page 1, Records and retention] Defect reports and inspection sheets are kept for fifteen months. Job cards relating to a reportable collision are kept for six years.",
+   "lines": [
+    {
+     "where": "defect-and-maintenance-procedure.txt, page 1",
+     "text": "Defect reports and inspection sheets are kept for fifteen months. Job cards relating to a reportable collision are kept for six years."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Why was nothing claimed from insurers when a wing mirror got clipped in the yard?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "How long is downloaded camera footage kept once a supervisor has saved it?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "When were the fleet 07 brakes passed as repaired?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "How much holiday do drivers get each year?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Orrell Lane ban: which vehicles?",
+   "said": "1. [minutes-safety-committee-june.txt, page 1, Low bridge at Orrell Lane] Following the near miss on 2 June, double-deck vehicles are banned from Orrell Lane with immediate effect.",
+   "lines": [
+    {
+     "where": "minutes-safety-committee-june.txt, page 1",
+     "text": "Following the near miss on 2 June, double-deck vehicles are banned from Orrell Lane with immediate effect. A sticker showing vehicle height in metres and feet will be fitted in every double-deck cab by 30 June."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "Fuel card PIN rules?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What is the maximum speed drivers are allowed on motorways?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Earliest date for the fleet 07 calipers?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "Minimum walk-round check time?",
+   "said": "1. Every driver completes a walk-round check before the first journey of each duty using the tablet in the cab. The check must take no less than ten minutes, and the tablet records the start and finish times.",
+   "lines": [
+    {
+     "where": "defect-and-maintenance-procedure.txt, page 1",
+     "text": "Every driver completes a walk-round check before the first journey of each duty using the tablet in the cab. The check must take no less than ten minutes, and the tablet records the start and finish times. Where the tablet has failed, the driver uses the green carbon-copy pad kept behind the driver's seat. A nil defect report is still required when nothing is found."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "How much did the fleet 07 calipers cost?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "records",
+   "q": "What did the emergency fire extinguisher visit cost?",
+   "said": "1. [minutes-safety-committee-june.txt, page 1, Fire extinguishers] The annual servicing contract with Caradoc Fire was found to have lapsed in April. Hollis approved an emergency visit at a cost of 610 pounds",
+   "lines": [
+    {
+     "where": "minutes-safety-committee-june.txt, page 1",
+     "text": "The annual servicing contract with Caradoc Fire was found to have lapsed in April. Hollis approved an emergency visit at a cost of 610 pounds and asked for all renewal dates to be put on the compliance calendar."
+    }
+   ]
+  },
+  {
+   "pack": "records",
+   "q": "How much money was paid back to Mrs Hadleigh?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Parking arrangements for engineers?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "When was drawing revision C issued?",
+   "said": "121. [letter-before-claim.txt, page 1, Outstanding hire charges] Its position is that revision C of the site drawing was handed to your groundworks contractor on site on 2 July 2025.",
+   "lines": [
+    {
+     "where": "letter-before-claim.txt, page 1",
+     "text": "We are instructed that the School has failed to pay sums properly due under the Hire and Services Agreement dated 6 February 2025 as varied. Our client claims 21,138 pounds including VAT, together with contractual interest. Our client denies that any abatement is due for Unit C3, because it says the leak was caused by impact damage and the School failed to mitigate by refusing access over the Christmas period. Our client also denies liability for liquidated damages. Its position is that revision C of the site drawing was handed to your groundworks contractor on site on 2 July 2025."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "How much would it cost to add the two extra classrooms next year?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What is the one-off installation charge?",
+   "said": "1. [hire-agreement.txt, page 1, Charges] The one-off installation charge is 42,000 pounds",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "The one-off installation charge is 42,000 pounds, payable as to 40 per cent on signature and 60 per cent on handover."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What did the groundworks daywork sheets show?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "When did pupils get back into the leaky classroom?",
+   "said": "1. 23 March 2026, the room should not be used for teaching until the ceiling is replaced and the floor is dry.",
+   "lines": [
+    {
+     "where": "inspection-note.txt, page 1",
+     "text": "The seal at the C3 joint should be replaced from above by removing the flashing, a job of one day in dry conditions. The room should not be used for teaching until the ceiling is replaced and the floor is dry. My estimate of the cost of the permanent repair is 1,400 pounds."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Why was the roof leak not attended to quickly; how had the helpdesk treated the ticket?",
+   "said": "33. Apologies, the helpdesk ticket was wrongly classed as non-urgent.",
+   "lines": [
+    {
+     "where": "email-chain.txt, page 2",
+     "text": "Apologies, the helpdesk ticket was wrongly classed as non-urgent. Our roofer attended today and fitted a temporary membrane. A permanent repair needs dry weather and I expect it in the week of 26 January."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What happens to the contract if the supplier goes bust?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "How much money is the supplier's solicitor demanding?",
+   "said": "120. [letter-before-claim.txt, page 1, Outstanding hire charges] We are instructed that the School has failed to pay sums properly due under the Hire and Services Agreement dated 6 February 2025 as varied. Our client claims 21,138 pounds including VAT, together with contractual interest.",
+   "lines": [
+    {
+     "where": "letter-before-claim.txt, page 1",
+     "text": "We are instructed that the School has failed to pay sums properly due under the Hire and Services Agreement dated 6 February 2025 as varied. Our client claims 21,138 pounds including VAT, together with contractual interest. Our client denies that any abatement is due for Unit C3, because it says the leak was caused by impact damage and the School failed to mitigate by refusing access over the Christmas period. Our client also denies liability for liquidated damages. Its position is that revision C of the site drawing was handed to your groundworks contractor on site on 2 July 2025."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Is a notice of termination sent by email alone valid?",
+   "said": "1. [hire-agreement.txt, page 1, Notices] A notice sent by email alone is not valid notice of termination.",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "A notice sent by email alone is not valid notice of termination. Schedule 1"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Delay compensation ceiling now?",
+   "said": "1. 66. Time of delivery is of the essence. If the Units are not ready for handover by 29 August 2025, the Supplier shall pay liquidated damages of 600 pounds for each day of delay.\n136. The rate of liquidated damages in clause 4.2 remains unchanged, but the cap in clause 4.3 is increased to 18,000 pounds.",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "If the Units are not ready for handover by 29 August 2025, the Supplier shall pay liquidated damages of 600 pounds for each day of delay."
+    },
+    {
+     "where": "side-letter.txt, page 1",
+     "text": "The rate of liquidated damages in clause 4.2 remains unchanged, but the cap in clause 4.3 is increased to 18,000 pounds."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What did the groundworks contractor charge the School for laying the cable?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Is the hire company allowed to pass the contract on to someone else?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "CMS-4820 date paid?",
+   "said": "104. Invoice number: CMS-4820; Invoice date: 19 September 2025; Description: Installation charge 60 per cent; Net amount: 25200; VAT: 5040; Gross amount: 30240; Due date: 19 October 2025; Paid date: 31 October 2025; Amount paid: 30240",
+   "lines": [
+    {
+     "where": "invoice-ledger.csv, page 1",
+     "text": "Invoice number: CMS-4820; Invoice date: 19 September 2025; Description: Installation charge 60 per cent; Net amount: 25200; VAT: 5040; Gross amount: 30240; Due date: 19 October 2025; Paid date: 31 October 2025; Amount paid: 30240"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "How fast must the firm turn up when something serious goes wrong with a cabin?",
+   "said": "1. [hire-agreement.txt, page 1, Maintenance and defects] The Supplier shall attend an urgent defect within one working day of notification.",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "The Supplier shall attend an urgent defect within one working day of notification."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What is the weekly hire charge after the side letter?",
+   "said": "140. The weekly hire charge is increased from 1,850 pounds to 1,925 pounds",
+   "lines": [
+    {
+     "where": "side-letter.txt, page 1",
+     "text": "The weekly hire charge is increased from 1,850 pounds to 1,925 pounds to reflect the addition of an external access ramp to Unit C1."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "When was the electrical installation certificate received?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "According to the supplier, why could some rooms not be powered up?",
+   "said": "1. [email-chain.txt, page 1, Email, 2 September 2025 08:14, Dermot Farrant, Units not ready - term starts tomorrow] Sunita, I have just walked the east field. Units C4, C5 and C6 have no power and the ramp to C1 is not built. Year 9 will be taught in the dining hall from tomorrow. Please tell me today when the electrician is coming.",
+   "lines": [
+    {
+     "where": "email-chain.txt, page 1",
+     "text": "I have just walked the east field. Units C4, C5 and C6 have no power and the ramp to C1 is not built. Year 9 will be taught in the dining hall from tomorrow. Please tell me today when the electrician is coming."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What did the two families at open day say the school should do?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "How much was billed, with tax, for unblocking the drain?",
+   "said": "103. Invoice number: CMS-5533; Invoice date: 3 April 2026; Description: Call-out for blocked drain at T1; Net amount: 340; VAT: 68; Gross amount: 408; Due date: 3 May 2026; Amount paid: 0",
+   "lines": [
+    {
+     "where": "invoice-ledger.csv, page 1",
+     "text": "Invoice number: CMS-5533; Invoice date: 3 April 2026; Description: Call-out for blocked drain at T1; Net amount: 340; VAT: 68; Gross amount: 408; Due date: 3 May 2026; Amount paid: 0"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Heater collection times?",
+   "said": "130. RT raised collection of the portable heaters, which he says are still on site and are his. DF says they are in the caretaker's store and can be collected any weekday after 4 pm.",
+   "lines": [
+    {
+     "where": "meeting-note-clause-10.txt, page 1",
+     "text": "Mediation: both sides willing. AB suggested the Northgate Mediation Centre. KM to come back with two names by 3 July. RT raised collection of the portable heaters, which he says are still on site and are his. DF says they are in the caretaker's store and can be collected any weekday after 4 pm. No agreement reached on termination."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Fire alarm testing frequency?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What deposit did the School pay as security for return of the Units?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "On what date was the carpet in C3 finally replaced?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Fees spend authorised by trustees?",
+   "said": "1. 4. Ingrid said the trustees have authorised spending up to 20,000 pounds before they must meet again.",
+   "lines": [
+    {
+     "where": "attendance-note.txt, page 1",
+     "text": "I advised that the right to terminate for convenience does not arise until 52 weeks of the Hire Period have run, so not before 18 September 2026, and that a material breach termination needs a written request to remedy with 21 days allowed. I also advised that any termination notice must go by hand or recorded post and that an email would not do. Ingrid asked about costs. I estimated 18,000 to 25,000 pounds plus VAT to the end of a mediation, and said proceedings would be substantially more. Ingrid said the trustees have authorised spending up to 20,000 pounds before they must meet again."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "How much notice must the Supplier give to end the hire for convenience?",
+   "said": "13. The right to terminate for convenience does not arise until 52 weeks of the Hire Period have run, so not before 18 September 2026, and that a material breach termination needs a written request to remedy with 21 days allowed.",
+   "lines": [
+    {
+     "where": "attendance-note.txt, page 1",
+     "text": "I advised that the right to terminate for convenience does not arise until 52 weeks of the Hire Period have run, so not before 18 September 2026, and that a material breach termination needs a written request to remedy with 21 days allowed. I also advised that any termination notice must go by hand or recorded post and that an email would not do. Ingrid asked about costs. I estimated 18,000 to 25,000 pounds plus VAT to the end of a mediation, and said proceedings would be substantially more. Ingrid said the trustees have authorised spending up to 20,000 pounds before they must meet again."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What amount was paid against invoice CMS-5319?",
+   "said": "103. Invoice number: CMS-5319; Invoice date: 31 January 2026; Description: Hire January 2026; Net amount: 8525; VAT: 1705; Gross amount: 10230; Due date: 2 March 2026; Paid date: 2 March 2026; Amount paid: 8970",
+   "lines": [
+    {
+     "where": "invoice-ledger.csv, page 1",
+     "text": "Invoice number: CMS-5319; Invoice date: 31 January 2026; Description: Hire January 2026; Net amount: 8525; VAT: 1705; Gross amount: 10230; Due date: 2 March 2026; Paid date: 2 March 2026; Amount paid: 8970"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "When is CMS-5402, for February 2026 hire, due?",
+   "said": "109. Invoice number: CMS-5402; Invoice date: 2 March 2026; Description: Hire February 2026; Net amount: 7700; VAT: 1540; Gross amount: 9240; Due date: 1 April 2026; Amount paid: 0",
+   "lines": [
+    {
+     "where": "invoice-ledger.csv, page 1",
+     "text": "Invoice number: CMS-5402; Invoice date: 2 March 2026; Description: Hire February 2026; Net amount: 7700; VAT: 1540; Gross amount: 9240; Due date: 1 April 2026; Amount paid: 0"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What data protection obligations does the Supplier have?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Demobilisation charge?",
+   "said": "1. 80. The Supplier may suspend maintenance visits if an undisputed invoice is more than 45 days overdue, after giving 7 days' written warning.",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "The Supplier may suspend maintenance visits if an undisputed invoice is more than 45 days overdue, after giving 7 days' written warning."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Where were Year 9 to be taught when the units were not ready?",
+   "said": "10. Sunita, I have just walked the east field. Units C4, C5 and C6 have no power and the ramp to C1 is not built. Year 9 will be taught in the dining hall from tomorrow.",
+   "lines": [
+    {
+     "where": "email-chain.txt, page 1",
+     "text": "I have just walked the east field. Units C4, C5 and C6 have no power and the ramp to C1 is not built. Year 9 will be taught in the dining hall from tomorrow. Please tell me today when the electrician is coming."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What does the independent expert think caused the water to get in?",
+   "said": "1. [inspection-note.txt, page 1, Unit C3] The leak results from a missing compression seal at the module joint, which is an installation fault and not damage caused by the School.",
+   "lines": [
+    {
+     "where": "inspection-note.txt, page 1",
+     "text": "The ceiling tiles in the north east corner are stained and two have collapsed. The carpet tiles beneath are saturated over an area of roughly four square metres. The roof joint between the two module halves has been covered with a taped membrane which is lifting along one edge. In my opinion the leak results from a missing compression seal at the module joint, which is an installation fault and not damage caused by the School. Mr Marsh did not agree and suggested a ball or other object thrown onto the roof could have torn the membrane."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Which mediator has been appointed?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "On what date did the School pay the 12,600 on account?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What did Ingrid ask about correspondence on fees?",
+   "said": "1. [attendance-note.txt, page 1, Actions] Client care: Ingrid asked that correspondence about fees go to her only, not to the Bursar.",
+   "lines": [
+    {
+     "where": "attendance-note.txt, page 1",
+     "text": "Client care: Ingrid asked that correspondence about fees go to her only, not to the Bursar."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Daily LDs rate?",
+   "said": "1. 65. Liquidated damages of 600 pounds for each day\n137. The weekly hire charge is increased from 1,850 pounds to 1,925 pounds to reflect the addition of an external access ramp to Unit C1.",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "If the Units are not ready for handover by 29 August 2025, the Supplier shall pay liquidated damages of 600 pounds for each day of delay."
+    },
+    {
+     "where": "side-letter.txt, page 1",
+     "text": "The weekly hire charge is increased from 1,850 pounds to 1,925 pounds to reflect the addition of an external access ramp to Unit C1."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Surveyor's repair estimate?",
+   "said": "100. The seal at the C3 joint should be replaced from above by removing the flashing, a job of one day in dry conditions. The room should not be used for teaching until the ceiling is replaced and the floor is dry. My estimate of the cost of the permanent repair is 1,400 pounds.",
+   "lines": [
+    {
+     "where": "inspection-note.txt, page 1",
+     "text": "The seal at the C3 joint should be replaced from above by removing the flashing, a job of one day in dry conditions. The room should not be used for teaching until the ceiling is replaced and the floor is dry. My estimate of the cost of the permanent repair is 1,400 pounds."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "What is the expert's fee for acting as expert witness?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What rate of interest applies if the school pays late?",
+   "said": "1. [hire-agreement.txt, page 1, Charges] Interest accrues on late payment at 4 per cent a year above the Bank of England base rate.",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "Interest accrues on late payment at 4 per cent a year above the Bank of England base rate."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "If the rooms weren't warm when handed over, what stopgap was promised for free?",
+   "said": "140. We will provide, at no extra charge, two temporary portable heaters for each classroom unit if permanent heating is not commissioned at handover.",
+   "lines": [
+    {
+     "where": "side-letter.txt, page 1",
+     "text": "We will provide, at no extra charge, two temporary portable heaters for each classroom unit if permanent heating is not commissioned at handover."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "How big is the saturated area of carpet tiles in Unit C3?",
+   "said": "93. The ceiling tiles in the north east corner are stained and two have collapsed. The carpet tiles beneath are saturated over an area of roughly four square metres.",
+   "lines": [
+    {
+     "where": "inspection-note.txt, page 1",
+     "text": "The ceiling tiles in the north east corner are stained and two have collapsed. The carpet tiles beneath are saturated over an area of roughly four square metres. The roof joint between the two module halves has been covered with a taped membrane which is lifting along one edge. In my opinion the leak results from a missing compression seal at the module joint, which is an installation fault and not damage caused by the School. Mr Marsh did not agree and suggested a ball or other object thrown onto the roof could have torn the membrane."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Until what date does the undertaking not to suspend maintenance last?",
+   "said": "130. [meeting-note-clause-10.txt, page 1, Friday 26 June 2026, at the School library] That undertaking lasts until 31 July 2026 only.",
+   "lines": [
+    {
+     "where": "meeting-note-clause-10.txt, page 1",
+     "text": "Suspension: RT confirmed no visits were in fact missed, and agreed not to suspend while talks continue. That undertaking lasts until 31 July 2026 only. Money: the School to pay 12,600 pounds on account by 10 July, without admission, and the balance to stay in dispute."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Deadline to pay before proceedings?",
+   "said": "1. 119. Unless payment in full is received within 14 days of the date of this letter,",
+   "lines": [
+    {
+     "where": "letter-before-claim.txt, page 1",
+     "text": "Unless payment in full is received within 14 days of the date of this letter, we are instructed to issue proceedings in the County Court without further notice. Our client is nevertheless willing to meet in accordance with clause 10.1 and proposes the week of 22 June 2026 at its offices in Wexcombe. We should be grateful if you would preserve all documents, including photographs, messages on personal telephones and any footage from the camera overlooking the east field. Yours faithfully,"
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Hourly rate of the fee earner?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What did we agree to hand over in the meantime without admitting anything?",
+   "said": "129. The School to pay 12,600 pounds on account by 10 July, without admission, and the balance to stay in dispute.",
+   "lines": [
+    {
+     "where": "meeting-note-clause-10.txt, page 1",
+     "text": "Suspension: RT confirmed no visits were in fact missed, and agreed not to suspend while talks continue. That undertaking lasts until 31 July 2026 only. Money: the School to pay 12,600 pounds on account by 10 July, without admission, and the balance to stay in dispute."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Who pays the business rates on the cabins?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "How long is the roof warranted for?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "Who has to insure the cabins, and for how much?",
+   "said": "1. [hire-agreement.txt, page 1, Insurance] The School shall insure the Units for their full replacement value of 310,000 pounds from delivery until collection.",
+   "lines": [
+    {
+     "where": "hire-agreement.txt, page 1",
+     "text": "The School shall insure the Units for their full replacement value of 310,000 pounds from delivery until collection."
+    }
+   ]
+  },
+  {
+   "pack": "matter",
+   "q": "Asbestos position?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "matter",
+   "q": "What is wrong with the accessible toilet door in T1?",
+   "said": "100. The accessible toilet door closer is broken and the door swings shut heavily.",
+   "lines": [
+    {
+     "where": "inspection-note.txt, page 1",
+     "text": "The accessible toilet door closer is broken and the door swings shut heavily. Drainage appears to run freely."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Who steps in when the person running the contract is off?",
+   "said": "24. Obinna's deputy is Callum Reyes, who covers absence but does not approve variations.",
+   "lines": [
+    {
+     "where": "staffing-and-training.txt, page 1",
+     "text": "The Contract Manager for Wrensham will be Obinna Ekwueme, who has fifteen years in the lift industry. The Senior Engineer is Hollie Strand, who will lead the four named engineers and act as technical escalation point. Customer liaison and invoicing are handled by Petra Novak, the Contract Administrator. Obinna's deputy is Callum Reyes, who covers absence but does not approve variations."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How is equality and diversity monitored in recruitment?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Cost of the stair climbing chair?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "How many days of paid training does each engineer receive a year?",
+   "said": "87. Each engineer receives at least five days",
+   "lines": [
+    {
+     "where": "staffing-and-training.txt, page 1",
+     "text": "Each engineer receives at least five days of paid training a year. We take on two new apprentices every September."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How much will the firm give each year to the local community pot?",
+   "said": "27. We will donate 2,500 pounds a year to the Wrensham Community Fund.",
+   "lines": [
+    {
+     "where": "social-value-statement.txt, page 1",
+     "text": "Each year our engineers will run two half-day workshops on engineering careers at Wrensham secondary schools. We will give each volunteer two paid days a year to work with a local charity of their choosing. We will donate 2,500 pounds a year to the Wrensham Community Fund."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "If the bills are too often wrong, how does the firm put it right?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Lifts and buildings covered?",
+   "said": "1. [cover-letter.txt, page 1, Wrensham Borough Council] We are pleased to submit our tender for the above contract, which covers 58 lifts across 31 Council buildings for an initial term of four years with an option to extend for two further years.",
+   "lines": [
+    {
+     "where": "cover-letter.txt, page 1",
+     "text": "We are pleased to submit our tender for the above contract, which covers 58 lifts across 31 Council buildings for an initial term of four years with an option to extend for two further years. Tallowmere has maintained lifts since 1998 and today employs 46 people, of whom 29 are engineers or apprentices. Our annual price for planned maintenance is 96,400 pounds excluding VAT, fixed for the first two years and indexed to the Consumer Prices Index from year three."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How long is the warranty on replaced parts?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Does the company hold a Cyber Essentials certificate?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Who carries out the twice-yearly statutory inspections?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "How many apprentices are employed at the moment?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What will the Council's care home at Sorrel House have on site while the single lift is out?",
+   "said": "56. Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building\n16. Answer: The works will be done one lift at a time, and a stair climbing chair with a trained operator will be on site from 7 am to 10 pm while the single lift is out.",
+   "lines": [
+    {
+     "where": "mobilisation-plan.csv, page 1",
+     "text": "Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building"
+    },
+    {
+     "where": "clarification-answers.txt, page 1",
+     "text": "Answer: The works will be done one lift at a time, and a stair climbing chair with a trained operator will be on site from 7 am to 10 pm while the single lift is out. Question 5. Your price excludes major components. Please define these."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Key collection owner?",
+   "said": "55. Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building",
+   "lines": [
+    {
+     "where": "mobilisation-plan.csv, page 1",
+     "text": "Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Retention bonus?",
+   "said": "90. We pay a retention bonus of 1,200 pounds after three years' service.",
+   "lines": [
+    {
+     "where": "staffing-and-training.txt, page 1",
+     "text": "We pay a retention bonus of 1,200 pounds after three years' service."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Threshold for a Head of Property purchase order?",
+   "said": "50. [method-statement.txt, page 1, Minor modernisation] Works of 15,000 pounds or more require a separate purchase order signed by the Head of Property.",
+   "lines": [
+    {
+     "where": "method-statement.txt, page 1",
+     "text": "Works under 15,000 pounds may be ordered by the Council's facilities officer on a written quotation. Works of 15,000 pounds or more require a separate purchase order signed by the Head of Property. We propose to replace the relay controllers at the Guildhall and Mossbank Library in year one."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Is there a discount if the Council pays for the whole year up front?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Referee for the hospital job's telephone or email address?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Who will train Council caretakers to reset a stalled lift?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Why did the Harbury and Lisle Hospital Trust contract end?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "By when will all the vehicles on this job be battery powered?",
+   "said": "59. [mobilisation-plan.csv, page 1] Step: 5; Activity: Collect keys and access passes; Owner: Petra Novak; Start: 1 December 2026; Finish: 18 December 2026; Evidence of completion: Key register",
+   "lines": [
+    {
+     "where": "mobilisation-plan.csv, page 1",
+     "text": "Step: 5; Activity: Collect keys and access passes; Owner: Petra Novak; Start: 1 December 2026; Finish: 18 December 2026; Evidence of completion: Key register"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How urgent do they treat a broken lift at an old people's home if no one is shut inside?",
+   "said": "53. [method-statement.txt, page 1, Thorough examinations] A lift in a residential care home is treated as priority one even when nobody is trapped.",
+   "lines": [
+    {
+     "where": "method-statement.txt, page 1",
+     "text": "Our control desk is staffed around the clock every day of the year from our own premises and is not contracted to an answering service. We will attend a passenger entrapment within 45 minutes at any time. We will attend other breakdowns within four hours in working hours and by 10 am the next working day when reported out of hours. A lift in a residential care home is treated as priority one even when nobody is trapped."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Annual company turnover in pounds?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Local spend target?",
+   "said": "1. [social-value-statement.txt, page 1, Local spending] We aim to place 30 per cent of our contract spend on parts and services with suppliers based within twenty miles of the borough.",
+   "lines": [
+    {
+     "where": "social-value-statement.txt, page 1",
+     "text": "We aim to place 30 per cent of our contract spend on parts and services with suppliers based within twenty miles of the borough. Our uniforms and van livery already come from a family printer in Wrensham."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "ISO 45001 certification date?",
+   "said": "36. [health-safety-environment.txt, page 1, Audits] Our safety management system was certified to ISO 45001 in November 2022",
+   "lines": [
+    {
+     "where": "health-safety-environment.txt, page 1",
+     "text": "Each engineer receives two unannounced site safety audits a year. Our safety management system was certified to ISO 45001 in November 2022 and our environmental system to ISO 14001 in May 2024."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How much would they knock off each time an engineer turns up late?",
+   "said": "13. Answer: Our public liability cover is 10 million pounds and our employer's liability cover is 10 million pounds.",
+   "lines": [
+    {
+     "where": "clarification-answers.txt, page 1",
+     "text": "Answer: Our public liability cover is 10 million pounds and our employer's liability cover is 10 million pounds. Question 3. Do you propose to subcontract any part of the services?"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What is the professional indemnity cover?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Who is the Contract Manager for Wrensham?",
+   "said": "83. The Contract Manager for Wrensham will be",
+   "lines": [
+    {
+     "where": "staffing-and-training.txt, page 1",
+     "text": "The Contract Manager for Wrensham will be Obinna Ekwueme, who has fifteen years in the lift industry. The Senior Engineer is Hollie Strand, who will lead the four named engineers and act as technical escalation point. Customer liaison and invoicing are handled by Petra Novak, the Contract Administrator. Obinna's deputy is Callum Reyes, who covers absence but does not approve variations."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Pennard availability in 2025?",
+   "said": "1. We have maintained 22 passenger lifts in sheltered housing for Pennard since 2019. Availability rose from 96.1 per cent in the year before we took over to 99.3 per cent in 2025.",
+   "lines": [
+    {
+     "where": "case-studies.txt, page 1",
+     "text": "We have maintained 22 passenger lifts in sheltered housing for Pennard since 2019. Availability rose from 96.1 per cent in the year before we took over to 99.3 per cent in 2025. The hardest part was a block of four lifts with obsolete door operators, which we replaced over two summers while keeping one lift in each core running."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "How long does the Council have to say yes to this bid?",
+   "said": "12. [clarification-answers.txt, page 1, Tender WBC-FM-2619] This tender remains open for acceptance for 120 days from the closing date.",
+   "lines": [
+    {
+     "where": "cover-letter.txt, page 1",
+     "text": "Reactive repairs are charged separately at the rates in the pricing schedule, except that call-outs to release trapped passengers are included in the fixed price. This tender remains open for acceptance for 120 days from the closing date. Our single point of contact for the procurement is Beatrix Holloway, Bids and Contracts Director. We confirm that we have no conflict of interest to declare, other than that one of our non-executive directors sits as a lay member on a Wrensham school governing body."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "On what date did they visit the Civic Tower?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What happens to the old lift oil if it is contaminated with water?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "How often do lone engineers check in with the control desk?",
+   "said": "38. Lone engineers check in with the control desk every two hours.",
+   "lines": [
+    {
+     "where": "health-safety-environment.txt, page 1",
+     "text": "Lone engineers check in with the control desk every two hours. Work in a lift shaft requiring access to the car top is never done alone at the Civic Tower."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What is the first time fix target?",
+   "said": "2. We have maintained 22 passenger lifts in sheltered housing for Pennard since 2019. Availability rose from 96.1 per cent in the year before we took over to 99.3 per cent in 2025. The hardest part was a block of four lifts with obsolete door operators, which we replaced over two summers while keeping one lift in each core running.\n67. Indicator: First time fix; Target: 80 per cent; How measured: Call-out records; Reported: Quarterly; Consequence if missed: Review of van stock",
+   "lines": [
+    {
+     "where": "case-studies.txt, page 1",
+     "text": "We have maintained 22 passenger lifts in sheltered housing for Pennard since 2019. Availability rose from 96.1 per cent in the year before we took over to 99.3 per cent in 2025. The hardest part was a block of four lifts with obsolete door operators, which we replaced over two summers while keeping one lift in each core running."
+    },
+    {
+     "where": "performance-indicators.csv, page 1",
+     "text": "Indicator: First time fix; Target: 80 per cent; How measured: Call-out records; Reported: Quarterly; Consequence if missed: Review of van stock"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "When was the contract actually awarded?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What is the annual price for planned maintenance?",
+   "said": "27. We are pleased to submit our tender for the above contract, which covers 58 lifts across 31 Council buildings for an initial term of four years with an option to extend for two further years. Tallowmere has maintained lifts since 1998 and today employs 46 people, of whom 29 are engineers or apprentices. Our annual price for planned maintenance is 96,400 pounds excluding VAT, fixed for the first two years and indexed to the Consumer Prices Index from year three.",
+   "lines": [
+    {
+     "where": "cover-letter.txt, page 1",
+     "text": "We are pleased to submit our tender for the above contract, which covers 58 lifts across 31 Council buildings for an initial term of four years with an option to extend for two further years. Tallowmere has maintained lifts since 1998 and today employs 46 people, of whom 29 are engineers or apprentices. Our annual price for planned maintenance is 96,400 pounds excluding VAT, fixed for the first two years and indexed to the Consumer Prices Index from year three."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What proves the first remote gadgets are working?",
+   "said": "56. Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building\n62. Step: 8; Activity: Fit first five remote monitoring units; Owner: Callum Reyes; Start: 11 January 2027; Finish: 29 January 2027; Evidence of completion: Test alarm received at control desk",
+   "lines": [
+    {
+     "where": "mobilisation-plan.csv, page 1",
+     "text": "Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building"
+    },
+    {
+     "where": "mobilisation-plan.csv, page 1",
+     "text": "Step: 8; Activity: Fit first five remote monitoring units; Owner: Callum Reyes; Start: 11 January 2027; Finish: 29 January 2027; Evidence of completion: Test alarm received at control desk"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Why will you not install a controller that needs a manufacturer's locked service tool?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What did Brightwell's referee say about the engineers?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "How often does each passenger lift in a public building receive a maintenance visit?",
+   "said": "5. [method-statement.txt, page 1, Planned maintenance] Each passenger lift in a public building receives a monthly maintenance visit.",
+   "lines": [
+    {
+     "where": "method-statement.txt, page 1",
+     "text": "Each passenger lift in a public building receives a monthly maintenance visit. Goods lifts and platform lifts in depots receive a visit every two months. Visits to libraries and leisure centres are made before 9 am or after 6 pm so that public access is not interrupted. We will give the building manager at least five working days' notice of each planned visit."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "When is the condition survey of all 58 lifts due to finish?",
+   "said": "56. Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building",
+   "lines": [
+    {
+     "where": "mobilisation-plan.csv, page 1",
+     "text": "Step: 2; Activity: Condition survey of all 58 lifts; Owner: Hollie Strand; Start: 9 November 2026; Finish: 11 December 2026; Evidence of completion: Survey report per building"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What got swapped out on the vans after a mechanic broke a wrist?",
+   "said": "1. [health-safety-environment.txt, page 1, Accident record] We had one reportable injury in the last three years, a fractured wrist in 2024 caused by a fall from a step ladder. Following that injury, step ladders were replaced by podium steps on all vans.",
+   "lines": [
+    {
+     "where": "health-safety-environment.txt, page 1",
+     "text": "We had one reportable injury in the last three years, a fractured wrist in 2024 caused by a fall from a step ladder. Following that injury, step ladders were replaced by podium steps on all vans. Our accident frequency rate for 2025 was zero reportable incidents."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What hourly rate is charged for an engineer on reactive repairs?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Phone number for reporting a trapped passenger?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "PL cover level?",
+   "said": "13. [clarification-answers.txt, page 1, Tender WBC-FM-2619] Answer: Our public liability cover is 10 million pounds and our employer's liability cover is 10 million pounds.",
+   "lines": [
+    {
+     "where": "clarification-answers.txt, page 1",
+     "text": "Answer: Our public liability cover is 10 million pounds and our employer's liability cover is 10 million pounds. Question 3. Do you propose to subcontract any part of the services?"
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "Lift availability achieved at Brightwell Shopping Centre?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Modern slavery statement?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Parking permits for vans?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "Total price of the Guildhall controller replacement?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "tender",
+   "q": "What held up the shopping centre refurbishment?",
+   "said": "1. [case-studies.txt, page 1, Case Studies and References] We modernised six lifts and two goods lifts between March and October 2024 for a total of 412,000 pounds. The programme ran five weeks late because a door frame supplier went into administration, and we absorbed the extra cost.",
+   "lines": [
+    {
+     "where": "case-studies.txt, page 1",
+     "text": "We modernised six lifts and two goods lifts between March and October 2024 for a total of 412,000 pounds. The programme ran five weeks late because a door frame supplier went into administration, and we absorbed the extra cost. Customer satisfaction at handover was scored 8.7 out of 10 by the centre management."
+    }
+   ]
+  },
+  {
+   "pack": "tender",
+   "q": "What is the out-of-hours entrapment attendance time?",
+   "said": "13. Answer: Yes, but the out-of-hours figure is 60 minutes,",
+   "lines": [
+    {
+     "where": "clarification-answers.txt, page 1",
+     "text": "Answer: Yes, but the out-of-hours figure is 60 minutes, which replaces the 45 minute figure in our method statement for nights, weekends and bank holidays. Question 2. Please confirm your level of public liability insurance."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What did the postcard that Dean's neighbour received say?",
+   "said": "114. the postcard handed to me by Mr Oyelaran's neighbour was addressed using the name of their late cat, which appears only in our records.",
+   "lines": [
+    {
+     "where": "05-witness-statement-gail-ferriter.txt, page 1",
+     "text": "The postcard handed to me by Mr Oyelaran's neighbour was addressed using the name of their late cat, which appears only in our records."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "How many client records were in the exported file?",
+   "said": "1. [05-witness-statement-gail-ferriter.txt, page 1, Witness statement of Gail Margaret Ferriter] The log shows that a file of 1,287 client records was exported",
+   "lines": [
+    {
+     "where": "05-witness-statement-gail-ferriter.txt, page 1",
+     "text": "The log shows that a file of 1,287 client records was exported at 22:47 on 11 June 2026 under Dr Renshaw's login."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What date did Toby say would be his intended last working day?",
+   "said": "30. I am leaving because the weekend work has become impossible to square with my father's care. I want to keep this friendly and I am happy to help find a locum for the summer. Marianne told me at the Christmas dinner that three months would be fine, so I have worked on that basis. Kind regards,",
+   "lines": [
+    {
+     "where": "02-emails-notice.txt, page 1",
+     "text": "I am leaving because the weekend work has become impossible to square with my father's care. I want to keep this friendly and I am happy to help find a locum for the summer. Marianne told me at the Christmas dinner that three months would be fine, so I have worked on that basis. Kind regards,"
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What did the continuing partners say in reply about mediating?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "How far is the new surgery from ours as the crow flies?",
+   "said": "50. [04-partners-meeting-notes.txt, page 1, Hollowmere Veterinary Partnership] Gail measured the distance from our front door to Pennyfold Yard as 5.4 miles in a straight line.",
+   "lines": [
+    {
+     "where": "04-partners-meeting-notes.txt, page 1",
+     "text": "Saira reported that Brackenfold Equine and Small Animal opened on 14 September at Pennyfold Yard, Lower Stainby. Gail measured the distance from our front door to Pennyfold Yard as 5.4 miles in a straight line. Marianne said the road distance is nearer 9 miles and wondered whether that matters. Saira will ask the solicitors which measure the deed intends. We agreed to instruct Lockwood Aldred LLP to write to Toby, with a budget capped at £12,000 before any court application."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Practice's registered data protection number?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Where did the June download end up?",
+   "said": "10. The export went to a USB stick, not to the network drive, going by the file path.",
+   "lines": [
+    {
+     "where": "10-email-rhodri-export-log.txt, page 1",
+     "text": "The export went to a USB stick, not to the network drive, going by the file path. The system only keeps the full audit trail for 120 days, so anything before the start of June has nearly gone. I've switched the retention to two years as from today."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "IT contractor's hourly rate?",
+   "said": "10. Email, Monday 28 September 2026 20:19, Rhodri Vaughan, VetLedger audit trail] My rate for this sort of work is £85 an hour",
+   "lines": [
+    {
+     "where": "10-email-rhodri-export-log.txt, page 1",
+     "text": "I can't tell you who was sitting at the keyboard, only whose login was used. My rate for this sort of work is £85 an hour and I've done four hours so far."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Rent payable?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "How long is the restriction on Kofi working for a rival practice?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "When did Dean Oyelaran hand in a resignation?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Within what time must a lost or stolen device be reported to the practice manager?",
+   "said": "111. A lost or stolen device must be reported to the practice manager within 24 hours.",
+   "lines": [
+    {
+     "where": "09-it-acceptable-use-extract.txt, page 1",
+     "text": "Practice laptops may be taken home by partners and by the duty vet only. A lost or stolen device must be reported to the practice manager within 24 hours. Laptops must be returned with their contents intact, and staff must not reinstall or wipe them."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What can each partner take out of the firm every month?",
+   "said": "1.  Each partner may take monthly drawings of £6,400 on account of profits, payable on the last working day of the month.",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "Each partner may take monthly drawings of £6,400 on account of profits, payable on the last working day of the month."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What is the serial number of the blue ultrasound probe?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Who does the other side blame for sending out the postcards?",
+   "said": "1. 95. Our client did not solicit clients, and the postcards were sent by a marketing firm using a list bought from a third party.",
+   "lines": [
+    {
+     "where": "07-letter-from-renshaw-solicitors.txt, page 1",
+     "text": "Our client's position is that Dr Okonedo agreed to a three month notice period in December 2025 and that he relied on that agreement. Our client does not accept that the eight mile covenant is enforceable, as it is wider than is reasonably necessary to protect any legitimate interest. In any event, the covenant should be measured by road, and Pennyfold Yard is more than eight miles by road from the surgery. Our client did not solicit clients, and the postcards were sent by a marketing firm using a list bought from a third party."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "How much more money did Kofi say Brackenfold offered?",
+   "said": "15. [03-chat-export.txt, page 1] Kofi Asante: going to Brackenfold, he offered me £3,000 more",
+   "lines": [
+    {
+     "where": "03-chat-export.txt, page 1",
+     "text": "is 16 October [15/09/2026, 17:40] Bethan Cole: noooo where are you off to [15/09/2026, 17:41] Kofi Asante: going to Brackenfold, he offered me £3,000 more [22/09/2026, 11:11] Gail Ferriter: reminder that the group is for work matters only, please take gossip elsewhere"
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What did covering the missing vet's clinics over the summer cost?",
+   "said": "10. 1287 client records was exported\n11. 14760 to cover the clinics\n12. 14760 to cover the clinics",
+   "lines": [
+    {
+     "where": "05-witness-statement-gail-ferriter.txt, page 1",
+     "text": "The log shows that a file of 1,287 client records was exported at 22:47 on 11 June 2026 under Dr Renshaw's login."
+    },
+    {
+     "where": "05-witness-statement-gail-ferriter.txt, page 1",
+     "text": "In July and August the practice paid locum fees of £14,760 to cover the clinics that Dr Renshaw would have run."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Condition of the 30 September offer?",
+   "said": "1. 35. As managing partner I must put on record that we have not agreed to release you on 30 June. Our offer is to accept a leaving date of 30 September 2026 provided you agree to extend the client restriction to 30 months.",
+   "lines": [
+    {
+     "where": "02-emails-notice.txt, page 1",
+     "text": "As managing partner I must put on record that we have not agreed to release you on 30 June. Our offer is to accept a leaving date of 30 September 2026 provided you agree to extend the client restriction to 30 months. The offer stays open until 31 March 2026."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What was the Whinfell Riding Centre worth to the practice in the last year?",
+   "said": "52. [04-partners-meeting-notes.txt, page 1, Client losses] The two largest are Greaves Farm and the Whinfell Riding Centre. Whinfell billed £38,200 with us in the last financial year.",
+   "lines": [
+    {
+     "where": "04-partners-meeting-notes.txt, page 1",
+     "text": "Gail said 46 client accounts had asked for records to be transferred since 1 September. The two largest are Greaves Farm and the Whinfell Riding Centre. Whinfell billed £38,200 with us in the last financial year."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What salary was Kofi earning at Hollowmere?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "How far is Brackenfold from Greaves Farm?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Non-solicit of staff: how long?",
+   "said": "1. 22. For 12 months after the leaving date an outgoing partner shall not solicit or employ any veterinary surgeon or registered veterinary nurse who worked for the practice at the leaving date.",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "For 12 months after the leaving date an outgoing partner shall not solicit or employ any veterinary surgeon or registered veterinary nurse who worked for the practice at the leaving date."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "On what multiple of average annual turnover is goodwill valued?",
+   "said": "1. 16. 16. Goodwill shall be valued at 0.6 times the average annual turnover",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "Goodwill shall be valued at 0.6 times the average annual turnover of the three completed financial years before the leaving date, and the outgoing partner's share shall be calculated on that figure."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Why does Dr Renshaw say he ran the export on 11 June?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "What personal reason did the departing vet give for going?",
+   "said": "1. [02-emails-notice.txt, page 1, Email, Tuesday 3 March 2026 07:52, Tobias Renshaw, My retirement from the partnership] I am writing to give notice that I will be retiring from the partnership. My intended last working day is Tuesday 30 June 2026.",
+   "lines": [
+    {
+     "where": "02-emails-notice.txt, page 1",
+     "text": "I am writing to give notice that I will be retiring from the partnership. My intended last working day is Tuesday 30 June 2026."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Carry-over limit for holiday?",
+   "said": "1. [01-partnership-deed-extract.txt, page 1, Clause 7 Duties and time] No more than five days of unused annual leave may be carried into the following year.",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "No more than five days of unused annual leave may be carried into the following year."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Serial ending on the unreturned fob?",
+   "said": "1. 41. The drugs fob, serial ending 4471",
+   "lines": [
+    {
+     "where": "02-emails-notice.txt, page 1",
+     "text": "Toby dropped off his surgery keys and the blue ultrasound probe at 8.30 this morning. He has not returned the practice laptop, which he says is at his sister's house. He also still has the drugs cabinet fob, serial ending 4471. I will chase both on Friday."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "How many client records did Gail export for the insurer?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "What date is the court hearing?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Which mediator has been chosen?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Who saw the whelping emergency?",
+   "said": "106. 29/09/2026; Time: 17:55; Taken by: Dean Oyelaran; Caller: Mrs Pemberton; Client account: HV-0261; Reason for call: Emergency whelping; Outcome: Seen by Ines Varga",
+   "lines": [
+    {
+     "where": "08-call-log.csv, page 1",
+     "text": "Date: 29/09/2026; Time: 17:55; Taken by: Dean Oyelaran; Caller: Mrs Pemberton; Client account: HV-0261; Reason for call: Emergency whelping; Outcome: Seen by Ines Varga"
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "How much was the first capital instalment that was suspended?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Why did Mr Desai say he was leaving?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Which customer phoned to complain about a mailing they had not asked for?",
+   "said": "103. Date: 16/09/2026; Time: 10:47; Taken by: Gail Ferriter; Caller: Mrs Lowry; Client account: HV-1140; Reason for call: Complaint about unsolicited postcard; Outcome: Apologised and logged as data concern",
+   "lines": [
+    {
+     "where": "08-call-log.csv, page 1",
+     "text": "Date: 16/09/2026; Time: 10:47; Taken by: Gail Ferriter; Caller: Mrs Lowry; Client account: HV-1140; Reason for call: Complaint about unsolicited postcard; Outcome: Apologised and logged as data concern"
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "How much written notice must a partner give to retire voluntarily?",
+   "said": "1. 11.  A partner may retire voluntarily by giving not less than nine months' written notice to each of the other partners.",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "A partner may retire voluntarily by giving not less than nine months' written notice to each of the other partners."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Minimum password length?",
+   "said": "1. 109. Each member of staff must use their own login and must not share it with anyone, including a partner.",
+   "lines": [
+    {
+     "where": "09-it-acceptable-use-extract.txt, page 1",
+     "text": "Each member of staff must use their own login and must not share it with anyone, including a partner. Passwords must be at least 12 characters long and changed only if there is reason to think they have been compromised. The shared card kept at reception holds the code for the till drawer only."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "How much sick pay do partners get?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Who owns the freehold of the surgery building?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "How much is the locum vet paid per day?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Which client account number belongs to Mrs Greaves?",
+   "said": "102. [08-call-log.csv, page 1] Date: 07/09/2026; Time: 08:50; Taken by: Priti Nair; Caller: Mrs Greaves; Client account: HV-0033; Reason for call: Send herd records to Brackenfold; Outcome: Passed to Saira Mallick",
+   "lines": [
+    {
+     "where": "08-call-log.csv, page 1",
+     "text": "Date: 07/09/2026; Time: 08:50; Taken by: Priti Nair; Caller: Mrs Greaves; Client account: HV-0033; Reason for call: Send herd records to Brackenfold; Outcome: Passed to Saira Mallick"
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What is the turnover figure for the 2025 financial year?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "How long is the covenant against treating animals near the second surgery in Lower Stainby?",
+   "said": "19. [01-partnership-deed-extract.txt, page 1, Clause 15 Restrictions after leaving] For 18 months after the leaving date an outgoing partner shall not practise veterinary medicine or surgery within eight miles of the Castle Ennerby surgery.",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "For 18 months after the leaving date an outgoing partner shall not practise veterinary medicine or surgery within eight miles of the Castle Ennerby surgery."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "Is there any kind of horse work near the surgery that the ban on practising does not catch?",
+   "said": "1. [01-partnership-deed-extract.txt, page 1, Clause 15 Restrictions after leaving] The restriction in 15.1 does not apply to equine referral work carried out at a university veterinary school.",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "The restriction in 15.1 does not apply to equine referral work carried out at a university veterinary school."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What professional indemnity insurance limit does the partnership carry?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Budget cap for the solicitors before going to court?",
+   "said": "1. [04-partners-meeting-notes.txt, page 1, Hollowmere Veterinary Partnership] We agreed to instruct Lockwood Aldred LLP to write to Toby, with a budget capped at £12,000 before any court application.",
+   "lines": [
+    {
+     "where": "04-partners-meeting-notes.txt, page 1",
+     "text": "Saira reported that Brackenfold Equine and Small Animal opened on 14 September at Pennyfold Yard, Lower Stainby. Gail measured the distance from our front door to Pennyfold Yard as 5.4 miles in a straight line. Marianne said the road distance is nearer 9 miles and wondered whether that matters. Saira will ask the solicitors which measure the deed intends. We agreed to instruct Lockwood Aldred LLP to write to Toby, with a budget capped at £12,000 before any court application."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What retention payment has Dean Oyelaran been offered?",
+   "said": "54. Dean Oyelaran has been offered a retention payment of £1,500",
+   "lines": [
+    {
+     "where": "04-partners-meeting-notes.txt, page 1",
+     "text": "Kofi Asante, one of our registered veterinary nurses, has resigned and is going to Brackenfold. Saira will write to Kofi reminding them of their confidentiality duties, without threatening action against them. Dean Oyelaran has been offered a retention payment of £1,500, payable in January 2027 if still employed."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What state was the practice laptop in when it was returned?",
+   "said": "104. Apologised and logged as data concern",
+   "lines": [
+    {
+     "where": "08-call-log.csv, page 1",
+     "text": "Date: 16/09/2026; Time: 10:47; Taken by: Gail Ferriter; Caller: Mrs Lowry; Client account: HV-1140; Reason for call: Complaint about unsolicited postcard; Outcome: Apologised and logged as data concern"
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What notice must a partner give to take a month of annual leave?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "bundle",
+   "q": "Deadline for the undertakings?",
+   "said": "84. [06-letter-from-lockwood-aldred.txt, page 1, By hand and by email] We require you to give written undertakings in the form enclosed by 4pm on Friday 9 October 2026.",
+   "lines": [
+    {
+     "where": "06-letter-from-lockwood-aldred.txt, page 1",
+     "text": "We act for Dr Saira Mallick and Dr Marianne Okonedo, the continuing partners of Hollowmere Veterinary Partnership. Our clients contend that your retirement cannot take effect before 3 December 2026 and that your departure on 30 June 2026 was a repudiatory breach of clause 11.1. You opened a competing practice within eight miles of the Castle Ennerby surgery in breach of clause 15.1. You have approached clients and at least two members of our clients' staff in breach of clauses 15.2 and 15.3. We require you to give written undertakings in the form enclosed by 4pm on Friday 9 October 2026."
+    }
+   ]
+  },
+  {
+   "pack": "bundle",
+   "q": "What date was the non-solicitation period in clause 15.2 last varied?",
+   "said": "1. [01-partnership-deed-extract.txt, page 1, Deed of Variation dated 1 May 2023] The radius stated in Clause 15.1 was reduced from ten miles to eight miles with effect from 1 May 2023. The monthly drawings figure in Clause 4.2 replaced the original figure of £5,750.",
+   "lines": [
+    {
+     "where": "01-partnership-deed-extract.txt, page 1",
+     "text": "The radius stated in Clause 15.1 was reduced from ten miles to eight miles with effect from 1 May 2023. The monthly drawings figure in Clause 4.2 replaced the original figure of £5,750."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Deskpond certification?",
+   "said": "146. [08-subprocessors.csv, page 1] Sub-processor: Deskpond; Service: Customer support tickets; Data handled: Contact details and ticket text; Location: United Kingdom; Contract start: 10/10/2024; Certification: ISO 27001",
+   "lines": [
+    {
+     "where": "08-subprocessors.csv, page 1",
+     "text": "Sub-processor: Deskpond; Service: Customer support tickets; Data handled: Contact details and ticket text; Location: United Kingdom; Contract start: 10/10/2024; Certification: ISO 27001"
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "What date were session tokens fixed to be revoked at sign-out?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Firewall budget finally approved?",
+   "said": "119. The firewall replacement was approved on 18 August with the budget reduced to £14,500.",
+   "lines": [
+    {
+     "where": "05-change-advisory-minutes.txt, page 1",
+     "text": "The database upgrade was completed on 26 July at 00:40, with no need to roll back. One reporting job failed afterwards because of a changed default setting and was fixed the same morning. The firewall replacement was approved on 18 August with the budget reduced to £14,500."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "How many schools use the service?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Did the retest of the medium findings pass?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "How long after a child leaves is their food allergy information wiped?",
+   "said": "15. [02-backup-and-retention-procedure.txt, page 1, Retention] Allergy and dietary information is deleted 30 days after the pupil leaves.",
+   "lines": [
+    {
+     "where": "02-backup-and-retention-procedure.txt, page 1",
+     "text": "Allergy and dietary information is deleted 30 days after the pupil leaves."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Parent password length?",
+   "said": "16. [01-information-security-policy.txt, page 1, Passwords] Staff passwords must be at least 14 characters long.",
+   "lines": [
+    {
+     "where": "01-information-security-policy.txt, page 1",
+     "text": "Staff passwords must be at least 14 characters long."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "How quickly is someone shut out of the systems once they leave the company?",
+   "said": "1. [01-information-security-policy.txt, page 1, Access control] A leaver's accounts are disabled within four hours of the end of their last working day.",
+   "lines": [
+    {
+     "where": "01-information-security-policy.txt, page 1",
+     "text": "A leaver's accounts are disabled within four hours of the end of their last working day."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Which company takes the money when parents pay by card?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "How much did the February penetration test cost?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "What is the cap on each party's total liability for breach of the data processing agreement?",
+   "said": "111. Each party's total liability for breach of this agreement is limited to 150% of the annual fees paid under the main contract.",
+   "lines": [
+    {
+     "where": "03-data-processing-agreement-extract.txt, page 1",
+     "text": "Each party's total liability for breach of this agreement is limited to 150% of the annual fees paid under the main contract."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "RPO figure?",
+   "said": "15. [02-backup-and-retention-procedure.txt, page 1, Recovery] The recovery point objective is 15 minutes.",
+   "lines": [
+    {
+     "where": "02-backup-and-retention-procedure.txt, page 1",
+     "text": "The recovery point objective is 15 minutes."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "What is the company's annual turnover?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Who is the company's external auditor?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "What is the name of the key vault supplier?",
+   "said": "I don't have the information.",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "How many statements went to the wrong households in the caching incident?",
+   "said": "123. It's a caching fault introduced by last Friday's release, and we rolled the release back at 10:55. In total 17 statements went to the wrong households across three schools. No payment card details appeared on any statement.",
+   "lines": [
+    {
+     "where": "06-emails-about-incident.txt, page 1",
+     "text": "It's a caching fault introduced by last Friday's release, and we rolled the release back at 10:55. In total 17 statements went to the wrong households across three schools. No payment card details appeared on any statement."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Which antivirus product is installed on laptops?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Did any school report the June incident to the ICO?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Do mums and dads have to use a second sign-in step?",
+   "said": "12. [01-information-security-policy.txt, page 1, Access control] Parent accounts are offered multi-factor authentication but are not required to use it.",
+   "lines": [
+    {
+     "where": "01-information-security-policy.txt, page 1",
+     "text": "Parent accounts are offered multi-factor authentication but are not required to use it."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "If the system goes down in the morning, how are schools meant to take lunch orders?",
+   "said": "157. [10-business-continuity-note.txt, page 1, Note on business continuity for customer questionnaires] Prepared by Faye Lindqvist, checked by Helen Strachan, July 2026 If the Harrowgate Cross office cannot be used, all staff can work from home with company laptops within one working day. If the service is unavailable during a school morning, schools are told to take meal orders on the paper register template that is supplied each September. The status page is updated at least every 30 minutes during an outage. The first call to a named school contact is made by the customer success team if an outage lasts more than two hours.",
+   "lines": [
+    {
+     "where": "10-business-continuity-note.txt, page 1",
+     "text": "Prepared by Faye Lindqvist, checked by Helen Strachan, July 2026 If the Harrowgate Cross office cannot be used, all staff can work from home with company laptops within one working day. If the service is unavailable during a school morning, schools are told to take meal orders on the paper register template that is supplied each September. The status page is updated at least every 30 minutes during an outage. The first call to a named school contact is made by the customer success team if an outage lasts more than two hours."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Working abroad: whose approval?",
+   "said": "1. [01-information-security-policy.txt, page 1, Remote working] Working from outside the United Kingdom requires prior approval from the Data Protection Officer.",
+   "lines": [
+    {
+     "where": "01-information-security-policy.txt, page 1",
+     "text": "Working from outside the United Kingdom requires prior approval from the Data Protection Officer."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Breach notice deadline in the DPA?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "How much would the insurer pay out at most for a cyber claim?",
+   "said": "128. The Processor maintains cyber liability insurance with cover of £5 million per claim.",
+   "lines": [
+    {
+     "where": "03-data-processing-agreement-extract.txt, page 1",
+     "text": "The Processor maintains cyber liability insurance with cover of £5 million per claim."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Who owns the information security policy?",
+   "said": "1. [01-information-security-policy.txt, page 1, Roles] The Head of Engineering, Oluwaseun Adebayo, owns this policy and reviews it every twelve months.",
+   "lines": [
+    {
+     "where": "01-information-security-policy.txt, page 1",
+     "text": "The Head of Engineering, Oluwaseun Adebayo, owns this policy and reviews it every twelve months."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "How long are CCTV recordings kept?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Which part of the product did the testers leave out, at the company's request?",
+   "said": "100. [04-penetration-test-report.txt, page 1, Finding 1 (High)] A school administrator could view another school's meal reports by changing the school identifier in an export request. The client fixed this on 19 February 2026 and we confirmed the fix on retest on 25 February 2026.",
+   "lines": [
+    {
+     "where": "04-penetration-test-report.txt, page 1",
+     "text": "A school administrator could view another school's meal reports by changing the school identifier in an export request. The client fixed this on 19 February 2026 and we confirmed the fix on retest on 25 February 2026."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "What MFA status does the canteen tablet fleet have?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Notice before a new sub-processor?",
+   "said": "1. [03-data-processing-agreement-extract.txt, page 1, Clause 5 Sub-processors] The Processor shall give the Controller at least 30 days' written notice before adding or replacing a sub-processor.",
+   "lines": [
+    {
+     "where": "03-data-processing-agreement-extract.txt, page 1",
+     "text": "The Processor shall give the Controller at least 30 days' written notice before adding or replacing a sub-processor."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "What date was the office firewall replacement installed?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Where is the backup store located in the asset register?",
+   "said": "132. Asset ID: TW-003; Asset: Backup store; Type: Storage; Owner: Marek Dvorsky; Location: UK West region; Classification: Restricted; Last patched: n/a",
+   "lines": [
+    {
+     "where": "07-asset-register.csv, page 1",
+     "text": "Asset ID: TW-003; Asset: Backup store; Type: Storage; Owner: Marek Dvorsky; Location: UK West region; Classification: Restricted; Last patched: n/a"
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Within how long must high vulnerabilities be remediated?",
+   "said": "122. [01-information-security-policy.txt, page 1, Vulnerability management] High vulnerabilities must be remediated within 30 days",
+   "lines": [
+    {
+     "where": "01-information-security-policy.txt, page 1",
+     "text": "High vulnerabilities must be remediated within 30 days, and medium ones within 90 days."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "How long must a school administrator password be?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Notice period to end the main contract?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Who was the lead tester?",
+   "said": "100. [04-penetration-test-report.txt, page 1, Finding 1 (High)] A school administrator could view another school's meal reports by changing the school identifier in an export request. The client fixed this on 19 February 2026 and we confirmed the fix on retest on 25 February 2026.",
+   "lines": [
+    {
+     "where": "04-penetration-test-report.txt, page 1",
+     "text": "A school administrator could view another school's meal reports by changing the school identifier in an export request. The client fixed this on 19 February 2026 and we confirmed the fix on retest on 25 February 2026."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Owner of the legacy status page server?",
+   "said": "138. Asset ID: TW-008; Asset: Legacy status page server; Type: Server; Owner: Kieran Mott; Location: UK South region; Classification: Public; Last patched: 14/01/2026",
+   "lines": [
+    {
+     "where": "07-asset-register.csv, page 1",
+     "text": "Asset ID: TW-008; Asset: Legacy status page server; Type: Server; Owner: Kieran Mott; Location: UK South region; Classification: Public; Last patched: 14/01/2026"
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "What did the high finding allow a school administrator to do?",
+   "said": "100. [04-penetration-test-report.txt, page 1, Finding 1 (High)] A school administrator could view another school's meal reports by changing the school identifier in an export request.",
+   "lines": [
+    {
+     "where": "04-penetration-test-report.txt, page 1",
+     "text": "A school administrator could view another school's meal reports by changing the school identifier in an export request. The client fixed this on 19 February 2026 and we confirmed the fix on retest on 25 February 2026."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "At what time each night is the production database backed up in full?",
+   "said": "1. [02-backup-and-retention-procedure.txt, page 1, Backups] The production database is backed up in full every night at 01:00 UK time.",
+   "lines": [
+    {
+     "where": "02-backup-and-retention-procedure.txt, page 1",
+     "text": "The production database is backed up in full every night at 01:00 UK time."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "What background checks are made on staff who work with pupil data?",
+   "said": "15. [03-data-processing-agreement-extract.txt, page 1, Clause 4 Personnel] Staff who work with pupil data are checked through the Disclosure and Barring Service before they are given access.",
+   "lines": [
+    {
+     "where": "03-data-processing-agreement-extract.txt, page 1",
+     "text": "Staff who work with pupil data are checked through the Disclosure and Barring Service before they are given access."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "When was the last full disaster recovery exercise actually carried out?",
+   "said": "54. [02-backup-and-retention-procedure.txt, page 1, Recovery] A full disaster recovery exercise is held once a year, in August, when schools are closed.",
+   "lines": [
+    {
+     "where": "02-backup-and-retention-procedure.txt, page 1",
+     "text": "A full disaster recovery exercise is held once a year, in August, when schools are closed."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "How long did the last full restore test take to recover the database?",
+   "said": "166. The last full restore test took place on 17 April 2026 and recovered the database in two hours and 50 minutes.",
+   "lines": [
+    {
+     "where": "02-backup-and-retention-procedure.txt, page 1",
+     "text": "The last full restore test took place on 17 April 2026 and recovered the database in two hours and 50 minutes."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Renewal date for ISO 27001?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "Which outside firm destroys the data on old computers?",
+   "said": "1. [02-backup-and-retention-procedure.txt, page 1, Disposal] Retired laptops are wiped to a recognised standard by Greenloop Recycling, which supplies a certificate for each device.",
+   "lines": [
+    {
+     "where": "02-backup-and-retention-procedure.txt, page 1",
+     "text": "Retired laptops are wiped to a recognised standard by Greenloop Recycling, which supplies a certificate for each device."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Bug bounty scheme reward?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "What is the fee for a third day of help with impact assessments?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "What review decision was made for the finance officer's account?",
+   "said": "153. Account: Anil Sethi; Role: Finance Officer; Privilege level: Payment reports; MFA: Enabled; Last sign-in: 25/06/2026; Review decision: Reduce to view only; Reviewer: Helen Strachan",
+   "lines": [
+    {
+     "where": "09-access-review-q2-2026.csv, page 1",
+     "text": "Account: asethi; Person: Anil Sethi; Role: Finance Officer; Privilege level: Payment reports; MFA: Enabled; Last sign-in: 25/06/2026; Review decision: Reduce to view only; Reviewer: Helen Strachan"
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "What availability is promised during term?",
+   "said": "159. The service commits to 99.5% availability",
+   "lines": [
+    {
+     "where": "10-business-continuity-note.txt, page 1",
+     "text": "The service commits to 99.5% availability in term time, measured between 07:00 and 17:00 on school days. Service credits of 5% of the monthly fee apply if availability falls below the commitment in any month. The company holds Cyber Essentials Plus, last renewed in November 2025. The company is not certified to ISO 27001, although work towards certification is planned to begin in 2027."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "When must no changes be made to the live system because of the new school year?",
+   "said": "115. No changes to production are made in the first two weeks of September",
+   "lines": [
+    {
+     "where": "05-change-advisory-minutes.txt, page 1",
+     "text": "No changes to production are made in the first two weeks of September because schools return then. The freeze may be broken only for a security fix approved by the Head of Engineering."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "Why was the school business manager not to be given the full internal write-up?",
+   "said": "129. [06-emails-about-incident.txt, page 1, Email, Monday 22 June 2026 10:05, Helen Strachan, Moorbank follow up] Faye, the business manager at Moorbank has asked for a written account for their governors.",
+   "lines": [
+    {
+     "where": "06-emails-about-incident.txt, page 1",
+     "text": "Faye, the business manager at Moorbank has asked for a written account for their governors. Please send the two page summary and not the internal review, which names staff. The governors meet on 2 July so it needs to reach the school by the end of this week."
+    }
+   ]
+  },
+  {
+   "pack": "security",
+   "q": "How many people does the company employ?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "security",
+   "q": "How often are fire drills held at the office?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "What was the oldest grandfather clock judged to be worth?",
+   "said": "1. [05-valuation-report.txt, page 1, Clocks] Walnut longcase clock by a provincial maker, circa 1760: £6,500.",
+   "lines": [
+    {
+     "where": "05-valuation-report.txt, page 1",
+     "text": "Walnut longcase clock by a provincial maker, circa 1760: £6,500. Mahogany longcase clock with painted dial, circa 1820: £1,800."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "How much has Philippa been paid on account so far?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "How much was the first payment of inheritance tax?",
+   "said": "102. Date: 12/05/2026; Description: Inheritance tax first payment; Paid out (GBP): 29200;",
+   "lines": [
+    {
+     "where": "09-estate-account-interim.csv, page 1",
+     "text": "Date: 12/05/2026; Description: Inheritance tax first payment; Paid out (GBP): 29200; Note: Paid from current and bond advance"
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Who pays the buildings insurance while Gordon occupies the cottage?",
+   "said": "1. [01-will.txt, page 1] My Trustees shall pay the buildings insurance and the cost of structural repairs from the income of my residuary estate.",
+   "lines": [
+    {
+     "where": "01-will.txt, page 1",
+     "text": "My Trustees shall pay the buildings insurance and the cost of structural repairs from the income of my residuary estate."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Who is the organist at the funeral?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "When are draft estate accounts expected?",
+   "said": "106. The residuary beneficiaries are Rosalind Ashcombe, Julian Ashcombe and Philippa Reyes. Your late cousin Martin Ashcombe died in 2015 leaving no children, so no share passes through them. We expect to send draft estate accounts for approval in January 2027.",
+   "lines": [
+    {
+     "where": "07-probate-and-tax-letters.txt, page 1",
+     "text": "The residuary beneficiaries are Rosalind Ashcombe, Julian Ashcombe and Philippa Reyes. Your late cousin Martin Ashcombe died in 2015 leaving no children, so no share passes through them. We expect to send draft estate accounts for approval in January 2027. Our fees to date are £6,870 plus VAT and disbursements."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "What was the sale price of the sapphire ring?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Where is the lasting power of attorney registered?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "What did the wake cost?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Name of the Trust bank account for the children?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "What is the net residuary estate?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Is there a mortgage on the orchard, and with which lender?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Clemency's legacy after the codicil?",
+   "said": "1. 21. [02-codicil.txt, page 1] First Codicil to the Will of Winifred Joan Ashcombe, dated 8 September 2023 1 I revoke clause 5.1 of my Will and in its place I give to my goddaughter Clemency Hart the sum of £8,000.",
+   "lines": [
+    {
+     "where": "02-codicil.txt, page 1",
+     "text": "First Codicil to the Will of Winifred Joan Ashcombe, dated 8 September 2023 1 I revoke clause 5.1 of my Will and in its place I give to my goddaughter Clemency Hart the sum of £8,000."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "How long can the widower be away before he loses the right to live there?",
+   "said": "15. If Gordon leaves the cottage for a continuous period of more than six months, his right of occupation shall end.",
+   "lines": [
+    {
+     "where": "01-will.txt, page 1",
+     "text": "If Gordon leaves the cottage for a continuous period of more than six months, his right of occupation shall end."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Under which section of the Inheritance Tax Act is the variation meant to take effect?",
+   "said": "116. The parties intend that section 142",
+   "lines": [
+    {
+     "where": "10-deed-of-variation.txt, page 1",
+     "text": "The parties intend that section 142 of the Inheritance Tax Act 1984 shall apply to this deed."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Auction commission?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Why did the village hall committee decline the piano?",
+   "said": "1. [04-correspondence.txt, page 1, Yours faithfully, Dorothy Ingle, Secretary] The committee has resolved to decline Mrs Ashcombe's piano with sincere thanks, as the hall has no dry room in which to keep it.",
+   "lines": [
+    {
+     "where": "04-correspondence.txt, page 1",
+     "text": "Letter from Upper Teasel Village Hall Trust to Quayle Fairweather, 10 April 2026 The committee has resolved to decline Mrs Ashcombe's piano with sincere thanks, as the hall has no dry room in which to keep it."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "GP letter fee?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Who gets the orchard?",
+   "said": "16. I give my orchard of about two acres known as Long Piece to my niece Rosalind absolutely.",
+   "lines": [
+    {
+     "where": "01-will.txt, page 1",
+     "text": "I give my orchard of about two acres known as Long Piece to my niece Rosalind absolutely."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Did Stanley Oddie confirm that Terence was forgiven the loan?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Over how long can the tax on the orchard be spread?",
+   "said": "1. [07-probate-and-tax-letters.txt, page 1, Letter to the executors, 24 April 2026] The inheritance tax account has been prepared and we ask you both to check and sign it by 8 May. Because the estate passes partly to a life tenant who is the surviving spouse, the spouse exemption applies to the cottage. We estimate that inheritance tax of £31,600 will be payable. Tax on the orchard may be paid in ten annual instalments, although the rest must be paid before the grant is issued.",
+   "lines": [
+    {
+     "where": "07-probate-and-tax-letters.txt, page 1",
+     "text": "The inheritance tax account has been prepared and we ask you both to check and sign it by 8 May. Because the estate passes partly to a life tenant who is the surviving spouse, the spouse exemption applies to the cottage. We estimate that inheritance tax of £31,600 will be payable. Tax on the orchard may be paid in ten annual instalments, although the rest must be paid before the grant is issued. Interest on unpaid tax runs from the end of the sixth month after the month of death."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Which stockbrokers look after the shares?",
+   "said": "88. Ref: A6; Asset or liability: Shares portfolio; Held with: Calder Hopwood",
+   "lines": [
+    {
+     "where": "08-asset-schedule.csv, page 1",
+     "text": "Ref: A6; Asset or liability: Shares portfolio; Held with: Calder Hopwood stockbrokers; Value at death (GBP): 98450; Status at 30 November 2026: Held in trustees' names"
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Who is to look after Mrs Ashcombe's pets?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "On what day did she die?",
+   "said": "21. [03-attendance-notes.txt, page 1, Attendance note, 24 February 2026] Her aunt died on Saturday 21 February 2026",
+   "lines": [
+    {
+     "where": "03-attendance-notes.txt, page 1",
+     "text": "Her aunt died on Saturday 21 February 2026 at Teasel Lodge care home. Rosalind asked whether the funeral could be paid before probate. I explained that the bank will usually release funds directly to the funeral director on sight of the invoice and death certificate. Rosalind will collect the original will from our strongroom on Friday."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "What date did Julian collect the walnut clock?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "How old was Mrs Ashcombe when she died?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Legal fees total on final account?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "At what age do Rosalind's children take their portion?",
+   "said": "114. The residue shall be read as if one half of the original beneficiary's share had been given to such of her children Tamsin and Oscar as reach the age of 18, in equal shares.",
+   "lines": [
+    {
+     "where": "10-deed-of-variation.txt, page 1",
+     "text": "The residue shall be read as if one half of the original beneficiary's share had been given to such of her children Tamsin and Oscar as reach the age of 18, in equal shares."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "When did Julian issue his claim against the estate?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "How much did the museum value the clocks at?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "What value did the surveyors put on the freehold of Damson Cottage at the date of death?",
+   "said": "76. We value the freehold of Damson Cottage at £385,000",
+   "lines": [
+    {
+     "where": "06-property-and-funeral.txt, page 1",
+     "text": "We value the freehold of Damson Cottage at £385,000 as at the date of death, having regard to the roof defect. Without the defect our figure would have been £398,000."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Church bells legacy amount?",
+   "said": "1. [01-will.txt, page 1] To St Aldhelm's Church the sum of £2,000",
+   "lines": [
+    {
+     "where": "01-will.txt, page 1",
+     "text": "To St Aldhelm's Church the sum of £2,000 for the upkeep of the bells."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "What date did Gordon get back from Portugal?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Roof guarantee length?",
+   "said": "108. [09-estate-account-interim.csv, page 1] Date: 26/10/2026; Description: Teasel Roofing final invoice; Paid out (GBP): 7840",
+   "lines": [
+    {
+     "where": "09-estate-account-interim.csv, page 1",
+     "text": "Date: 26/10/2026; Description: Teasel Roofing final invoice; Paid out (GBP): 7840"
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "What did J. Crabtree quote including scaffolding?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "Savings bond maturity date?",
+   "said": "88. [08-asset-schedule.csv, page 1] Ref: A4; Asset or liability: Savings bond; Held with: Teasel Valley Bank; Value at death (GBP): 62000; Status at 30 November 2026: Matures 1 March 2027",
+   "lines": [
+    {
+     "where": "08-asset-schedule.csv, page 1",
+     "text": "Ref: A4; Asset or liability: Savings bond; Held with: Teasel Valley Bank; Value at death (GBP): 62000; Status at 30 November 2026: Matures 1 March 2027"
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "What did the attending solicitor advise about who should witness, given Mrs Ashcombe's age?",
+   "said": "32. [03-attendance-notes.txt, page 1, Attendance note, 29 August 2023] Attended Mrs Ashcombe at Damson Cottage for one hour regarding changes to her will. Mrs Ashcombe said she wanted the clocks to stay together and did not think Julian had room for them in his flat. She was lucid, knew the date and described her assets from memory. Given her age of 86 I advised that her GP should witness, and she agreed to ask Dr Sandhu.",
+   "lines": [
+    {
+     "where": "03-attendance-notes.txt, page 1",
+     "text": "Attended Mrs Ashcombe at Damson Cottage for one hour regarding changes to her will. Mrs Ashcombe said she wanted the clocks to stay together and did not think Julian had room for them in his flat. She was lucid, knew the date and described her assets from memory. Given her age of 86 I advised that her GP should witness, and she agreed to ask Dr Sandhu. I did not discuss the orchard at this meeting."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "What interim payment figure will the executors consider for Philippa at the end of January?",
+   "said": "101. [04-correspondence.txt, page 2, Email, Nadia Fairweather] The executors can consider £15,000",
+   "lines": [
+    {
+     "where": "04-correspondence.txt, page 2",
+     "text": "The executors can consider £15,000 at the end of January, but not before the time limit for a claim has passed. I am afraid I cannot promise the figure you mention."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "How much income tax is due for the administration period?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "When was the grant of probate issued?",
+   "said": "85. The grant of probate was issued",
+   "lines": [
+    {
+     "where": "07-probate-and-tax-letters.txt, page 1",
+     "text": "The grant of probate was issued on 26 June 2026 to you and Nadia Fairweather. We have placed the statutory notice for creditors, which gives them two months and one day to come forward. We recommend that no distribution of residue is made until six months from the grant have passed. An interim distribution may be possible once the tax position has been agreed, if each beneficiary signs an indemnity."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Who holds a key while Gordon is away?",
+   "said": "1. [04-correspondence.txt, page 1, Email, Wednesday 7 October 2026 16:45, Gordon Pelham, Portugal] My neighbour Mrs Tebbutt has a key",
+   "lines": [
+    {
+     "where": "04-correspondence.txt, page 1",
+     "text": "I shall be going to my daughter's on 1 November and I mean to be back at the cottage by Easter. My neighbour Mrs Tebbutt has a key and will check the pipes once a week. I would be grateful if the roof could be finished before I leave. Yours sincerely,"
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "What car did she own and what is it worth?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "What did the house insurance renewal cost?",
+   "said": "105. Buildings insurance renewal; Paid out",
+   "lines": [
+    {
+     "where": "09-estate-account-interim.csv, page 1",
+     "text": "Date: 29/06/2026; Description: Buildings insurance renewal; Paid out (GBP): 612; Note: Annual premium"
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Why did the gardener stop working for her?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "What keepsake was left to her long-time friend?",
+   "said": "1. [02-codicil.txt, page 1] I give to Terence Mabbott my writing bureau as a token of long friendship.",
+   "lines": [
+    {
+     "where": "02-codicil.txt, page 1",
+     "text": "I give to Terence Mabbott my writing bureau as a token of long friendship."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Where did the old lady want to be laid to rest?",
+   "said": "1. [01-will.txt, page 1] This is the last Will of me Winifred Joan Ashcombe of Damson Cottage, Upper Teasel, dated 17 April 2018.",
+   "lines": [
+    {
+     "where": "01-will.txt, page 1",
+     "text": "This is the last Will of me Winifred Joan Ashcombe of Damson Cottage, Upper Teasel, dated 17 April 2018."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Online accounts password list?",
+   "said": "NONE",
+   "lines": []
+  },
+  {
+   "pack": "estate",
+   "q": "What condition is attached to the gift of clocks to the Larkmead Museum of Horology?",
+   "said": "1. [02-codicil.txt, page 1] I give the remainder of my clocks to the Larkmead Museum of Horology, on condition that they are kept together and displayed for at least ten years.",
+   "lines": [
+    {
+     "where": "02-codicil.txt, page 1",
+     "text": "I give the remainder of my clocks to the Larkmead Museum of Horology, on condition that they are kept together and displayed for at least ten years."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Who does the Will appoint as substitute executor if one of the named two cannot act?",
+   "said": "1. [01-will.txt, page 1] I appoint my niece Rosalind Ashcombe and my solicitor Benedict Quayle to be my Executors and Trustees.\n2. [01-will.txt, page 1] If either of them is unable or unwilling to act, I appoint my friend Terence Mabbott in their place.",
+   "lines": [
+    {
+     "where": "01-will.txt, page 1",
+     "text": "I appoint my niece Rosalind Ashcombe and my solicitor Benedict Quayle to be my Executors and Trustees."
+    },
+    {
+     "where": "01-will.txt, page 1",
+     "text": "If either of them is unable or unwilling to act, I appoint my friend Terence Mabbott in their place."
+    }
+   ]
+  },
+  {
+   "pack": "estate",
+   "q": "Is there a right of way over the fruit field?",
+   "said": "NONE",
+   "lines": []
+  }
+ ]
+}

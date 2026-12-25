@@ -1,0 +1,31 @@
+From: Rhodri Vaughan <rhodri@vaughan-it.example>
+To: Gail Ferriter <g.ferriter@hollowmere.example>
+Date: Monday 28 September 2026 20:19
+Subject: VetLedger audit trail
+
+Hi Gail,
+I've pulled the audit trail you asked for, and I've saved a read only copy to the encrypted drive in the safe.
+The note field for the 11 June export is blank.
+The export went to a USB stick, not to the network drive, going by the file path.
+The system only keeps the full audit trail for 120 days, so anything before the start of June has nearly gone.
+I've switched the retention to two years as from today.
+I can't tell you who was sitting at the keyboard, only whose login was used.
+My rate for this sort of work is £85 an hour and I've done four hours so far.
+Rhodri
+
+From: Gail Ferriter <g.ferriter@hollowmere.example>
+To: Rhodri Vaughan <rhodri@vaughan-it.example>
+Date: Tuesday 29 September 2026 08:04
+Subject: Re: VetLedger audit trail
+
+Thanks Rhodri, please hold on to your working notes as the solicitors may want them.
+Can you also check whether anyone else has exported more than fifty records since January.
+Gail
+
+From: Rhodri Vaughan <rhodri@vaughan-it.example>
+To: Gail Ferriter <g.ferriter@hollowmere.example>
+Date: Wednesday 30 September 2026 13:26
+Subject: Re: Re: VetLedger audit trail
+
+Only two other large exports since the start of June, both by you for the insurer's renewal and both with notes filled in.
+Rhodri

@@ -1,0 +1,51 @@
+Ravelstone Assurance
+Penetration Test Report for Pelloway Tillwise Ltd
+Test window: 9 to 13 February 2026
+Lead tester: Imogen Castellane
+Report issued: 27 February 2026
+
+Scope
+Testing covered the parent web application, the school administration portal and the public ordering API.
+The mobile app for canteen staff was excluded from scope at the client's request.
+Testing was carried out against the staging environment using synthetic pupil data.
+
+Summary
+We found no critical vulnerabilities, one high, three medium and five low.
+The overall rating for the service is Satisfactory with improvements needed.
+
+Finding 1 (High)
+A school administrator could view another school's meal reports by changing the school identifier in an export request.
+The client fixed this on 19 February 2026 and we confirmed the fix on retest on 25 February 2026.
+
+Finding 2 (Medium)
+The ordering API did not limit the rate of requests to the voucher redemption endpoint, which allowed voucher codes to be guessed.
+The client has committed to adding rate limiting by 30 April 2026.
+
+Finding 3 (Medium)
+Session tokens for parents remained valid for 24 hours after sign-out.
+We recommend that tokens are revoked at sign-out.
+
+Finding 4 (Medium)
+Two third-party JavaScript libraries were out of date and had known weaknesses.
+The client updated both libraries during the test window.
+
+Low findings
+The low findings concern verbose error messages, missing security headers and an outdated cipher suite on the legacy status page.
+
+Retest
+A full retest of the medium findings is recommended within six months.
+Our fee for a further retest of up to one day is £950 plus VAT.
+
+Method
+The work followed a grey box approach, in which the testers were given one account for each user role but no source code.
+Testing took four consultant days, followed by one day of reporting.
+Automated scanning was used to find candidate weaknesses, and every reported finding was then verified by hand.
+No denial of service testing and no social engineering were carried out.
+
+Observations on good practice
+Account lockout behaved as described in the client's policy.
+We could not reach the production environment from staging.
+The parent application enforced TLS on every page we visited.
+
+Limitations
+A penetration test shows the position at the time of testing and cannot show that no other weaknesses exist.

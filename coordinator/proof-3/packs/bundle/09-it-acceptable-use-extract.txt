@@ -1,0 +1,21 @@
+Hollowmere Veterinary Partnership
+Extract from the Staff IT and Data Policy, version 3, issued January 2025
+
+Passwords
+Each member of staff must use their own login and must not share it with anyone, including a partner.
+Passwords must be at least 12 characters long and changed only if there is reason to think they have been compromised.
+The shared card kept at reception holds the code for the till drawer only.
+
+Client data
+The client register may be exported only for a stated practice purpose, and the person exporting must record the purpose in the VetLedger note field.
+Exported files must be deleted within 14 days unless the managing partner approves a longer period in writing.
+Client data must never be copied to a personal device, personal email account or removable drive.
+
+Devices
+Practice laptops may be taken home by partners and by the duty vet only.
+A lost or stolen device must be reported to the practice manager within 24 hours.
+Laptops must be returned with their contents intact, and staff must not reinstall or wipe them.
+
+Leaving the practice
+Access to VetLedger is removed at the end of the leaver's last working day.
+Breaches of this policy by employees may lead to disciplinary action, and breaches by partners are dealt with under the partnership deed.

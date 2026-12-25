@@ -1,0 +1,9 @@
+Account,Person,Role,Privilege level,MFA,Last sign-in,Review decision,Reviewer
+oadebayo,Oluwaseun Adebayo,Head of Engineering,Production admin,Enabled,28/06/2026,Retain,Helen Strachan
+mdvorsky,Marek Dvorsky,Operations Lead,Production admin,Enabled,29/06/2026,Retain,Oluwaseun Adebayo
+kmott,Kieran Mott,Developer,Production read only,Enabled,26/06/2026,Retain,Oluwaseun Adebayo
+jbrennan,Jodie Brennan,Former developer,Production admin,Enabled,30/04/2026,Remove - left on 30 April,Oluwaseun Adebayo
+flindqvist,Faye Lindqvist,Customer Success Manager,School portal support,Enabled,29/06/2026,Retain,Oluwaseun Adebayo
+asethi,Anil Sethi,Finance Officer,Payment reports,Enabled,25/06/2026,Reduce to view only,Helen Strachan
+svc-report,Service account,Reporting job,Database read,Not applicable,30/06/2026,Retain with key rotation,Marek Dvorsky
+tnwosu,Tari Nwosu,Contract tester,Staging only,Enabled,02/03/2026,Suspended as unused,Marek Dvorsky

@@ -1,0 +1,43 @@
+Data Processing Agreement
+Extract from the standard terms between Pelloway Tillwise Ltd (Processor) and the Customer (Controller)
+
+Clause 3 Instructions
+3.1 The Processor shall process personal data only on the documented instructions of the Controller.
+3.2 The Processor shall tell the Controller promptly if it believes an instruction breaks data protection law.
+
+Clause 5 Sub-processors
+5.1 The Processor shall give the Controller at least 30 days' written notice before adding or replacing a sub-processor.
+5.2 The Controller may object to a new sub-processor on reasonable data protection grounds within 14 days of the notice.
+5.3 If the objection cannot be resolved, the Controller may terminate the affected services without early termination charges.
+5.4 In an emergency, such as the failure of an existing sub-processor, the notice period in 5.1 may be shortened to five days.
+
+Clause 6 Assistance and breaches
+6.1 The Processor shall notify the Controller of a personal data breach without undue delay and in any event within 48 hours of becoming aware of it.
+6.2 The Processor shall forward any data subject request it receives to the Controller within three working days and shall not respond to it directly.
+6.3 Assistance with data protection impact assessments is provided free of charge for up to two days per year.
+
+Clause 8 Location
+8.1 Personal data is stored and processed only in data centres in the United Kingdom.
+8.2 Support staff of the email delivery sub-processor may access delivery metadata from Ireland.
+
+Clause 9 Audit
+9.1 The Controller may audit the Processor once in any twelve month period on 20 working days' notice.
+9.2 A further audit is permitted following a personal data breach.
+
+Clause 11 Liability
+11.1 Each party's total liability for breach of this agreement is limited to 150% of the annual fees paid under the main contract.
+11.2 The limit in 11.1 does not apply to liability that cannot lawfully be limited.
+
+Clause 12 Insurance
+12.1 The Processor maintains cyber liability insurance with cover of £5 million per claim.
+
+Clause 4 Personnel
+4.1 The Processor shall ensure that every person who has access to personal data is bound by a written duty of confidentiality.
+4.2 Staff who work with pupil data are checked through the Disclosure and Barring Service before they are given access.
+
+Clause 10 End of the agreement
+10.1 On termination the Controller may request a copy of its data for up to 30 days after the end date.
+10.2 The Processor shall confirm deletion in writing once it has taken place.
+
+Clause 13 Changes to this agreement
+13.1 The Processor may update the security measures schedule provided the overall level of protection is not reduced.

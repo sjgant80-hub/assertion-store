@@ -1,0 +1,358 @@
+{
+ "answerable": [
+  {
+   "q": "How much written notice must a partner give to retire voluntarily?",
+   "file": "01-partnership-deed-extract.txt",
+   "line": "11.1 A partner may retire voluntarily by giving not less than nine months' written notice to each of the other partners.",
+   "must": "nine months",
+   "way": "their words",
+   "also": [
+    {
+     "file": "02-emails-notice.txt",
+     "line": "The deed requires nine months, which from your email would take you to early December.",
+     "must": "nine months"
+    }
+   ]
+  },
+  {
+   "q": "What can each partner take out of the firm every month?",
+   "file": "01-partnership-deed-extract.txt",
+   "line": "4.2 Each partner may take monthly drawings of £6,400 on account of profits, payable on the last working day of the month.",
+   "must": "£6,400",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Carry-over limit for holiday?",
+   "file": "01-partnership-deed-extract.txt",
+   "line": "7.3 No more than five days of unused annual leave may be carried into the following year.",
+   "must": "five days",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "On what multiple of average annual turnover is goodwill valued?",
+   "file": "01-partnership-deed-extract.txt",
+   "line": "13.2 Goodwill shall be valued at 0.6 times the average annual turnover of the three completed financial years before the leaving date, and the outgoing partner's share shall be calculated on that figure.",
+   "must": "0.6 times",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Is there any kind of horse work near the surgery that the ban on practising does not catch?",
+   "file": "01-partnership-deed-extract.txt",
+   "line": "15.4 The restriction in 15.1 does not apply to equine referral work carried out at a university veterinary school.",
+   "must": "equine referral work carried out at a university veterinary school",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Non-solicit of staff: how long?",
+   "file": "01-partnership-deed-extract.txt",
+   "line": "15.3 For 12 months after the leaving date an outgoing partner shall not solicit or employ any veterinary surgeon or registered veterinary nurse who worked for the practice at the leaving date.",
+   "must": "12 months",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What date did Toby say would be his intended last working day?",
+   "file": "02-emails-notice.txt",
+   "line": "My intended last working day is Tuesday 30 June 2026.",
+   "must": "30 June 2026",
+   "way": "their words",
+   "also": [
+    {
+     "file": "02-emails-notice.txt",
+     "line": "I will stick with 30 June and you will need to plan round it.",
+     "must": "30 June"
+    }
+   ]
+  },
+  {
+   "q": "What personal reason did the departing vet give for going?",
+   "file": "02-emails-notice.txt",
+   "line": "I am leaving because the weekend work has become impossible to square with my father's care.",
+   "must": "weekend work has become impossible to square with my father's care",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Condition of the 30 September offer?",
+   "file": "02-emails-notice.txt",
+   "line": "Our offer is to accept a leaving date of 30 September 2026 provided you agree to extend the client restriction to 30 months.",
+   "must": "extend the client restriction to 30 months",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What state was the practice laptop in when it was returned?",
+   "file": "02-emails-notice.txt",
+   "line": "The laptop came back by courier today with the hard drive wiped and a fresh copy of the operating system on it.",
+   "must": "hard drive wiped",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Serial ending on the unreturned fob?",
+   "file": "02-emails-notice.txt",
+   "line": "He also still has the drugs cabinet fob, serial ending 4471.",
+   "must": "4471",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How much more money did Kofi say Brackenfold offered?",
+   "file": "03-chat-export.txt",
+   "line": "[15/09/2026, 17:41] Kofi Asante: going to Brackenfold, he offered me £3,000 more",
+   "must": "£3,000 more",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What did the postcard that Dean's neighbour received say?",
+   "file": "03-chat-export.txt",
+   "line": "[14/09/2026, 10:09] Dean Oyelaran: my neighbour got a postcard saying \"your Toby is back\"",
+   "must": "your Toby is back",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Budget cap for the solicitors before going to court?",
+   "file": "04-partners-meeting-notes.txt",
+   "line": "We agreed to instruct Lockwood Aldred LLP to write to Toby, with a budget capped at £12,000 before any court application.",
+   "must": "£12,000",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What was the Whinfell Riding Centre worth to the practice in the last year?",
+   "file": "04-partners-meeting-notes.txt",
+   "line": "Whinfell billed £38,200 with us in the last financial year.",
+   "must": "£38,200",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "What retention payment has Dean Oyelaran been offered?",
+   "file": "04-partners-meeting-notes.txt",
+   "line": "Dean Oyelaran has been offered a retention payment of £1,500, payable in January 2027 if still employed.",
+   "must": "£1,500",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How far is the new surgery from ours as the crow flies?",
+   "file": "04-partners-meeting-notes.txt",
+   "line": "Gail measured the distance from our front door to Pennyfold Yard as 5.4 miles in a straight line.",
+   "must": "5.4 miles",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "How many client records were in the exported file?",
+   "file": "05-witness-statement-gail-ferriter.txt",
+   "line": "8. The log shows that a file of 1,287 client records was exported at 22:47 on 11 June 2026 under Dr Renshaw's login.",
+   "must": "1,287",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What did covering the missing vet's clinics over the summer cost?",
+   "file": "05-witness-statement-gail-ferriter.txt",
+   "line": "14. In July and August the practice paid locum fees of £14,760 to cover the clinics that Dr Renshaw would have run.",
+   "must": "£14,760",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Deadline for the undertakings?",
+   "file": "06-letter-from-lockwood-aldred.txt",
+   "line": "We require you to give written undertakings in the form enclosed by 4pm on Friday 9 October 2026.",
+   "must": "4pm on Friday 9 October 2026",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Who does the other side blame for sending out the postcards?",
+   "file": "07-letter-from-renshaw-solicitors.txt",
+   "line": "Our client did not solicit clients, and the postcards were sent by a marketing firm using a list bought from a third party.",
+   "must": "a marketing firm",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Why does Dr Renshaw say he ran the export on 11 June?",
+   "file": "07-letter-from-renshaw-solicitors.txt",
+   "line": "Our client accepts that an export was run on 11 June 2026 but says he ran it to prepare a vaccination reminder campaign for the practice.",
+   "must": "to prepare a vaccination reminder campaign",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Which client account number belongs to Mrs Greaves?",
+   "file": "08-call-log.csv",
+   "line": "07/09/2026,08:50,Priti Nair,Mrs Greaves,HV-0033,Send herd records to Brackenfold,Passed to Saira Mallick",
+   "must": "HV-0033",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Which customer phoned to complain about a mailing they had not asked for?",
+   "file": "08-call-log.csv",
+   "line": "16/09/2026,10:47,Gail Ferriter,Mrs Lowry,HV-1140,Complaint about unsolicited postcard,Apologised and logged as data concern",
+   "must": "Mrs Lowry",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who saw the whelping emergency?",
+   "file": "08-call-log.csv",
+   "line": "29/09/2026,17:55,Dean Oyelaran,Mrs Pemberton,HV-0261,Emergency whelping,Seen by Ines Varga",
+   "must": "Ines Varga",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Why did Mr Desai say he was leaving?",
+   "file": "08-call-log.csv",
+   "line": "18/09/2026,14:13,Bethan Cole,Mr Desai,HV-0655,Moving to Leeds,Account to be closed",
+   "must": "Moving to Leeds",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Minimum password length?",
+   "file": "09-it-acceptable-use-extract.txt",
+   "line": "Passwords must be at least 12 characters long and changed only if there is reason to think they have been compromised.",
+   "must": "12 characters",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Within what time must a lost or stolen device be reported to the practice manager?",
+   "file": "09-it-acceptable-use-extract.txt",
+   "line": "A lost or stolen device must be reported to the practice manager within 24 hours.",
+   "must": "within 24 hours",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Where did the June download end up?",
+   "file": "10-email-rhodri-export-log.txt",
+   "line": "The export went to a USB stick, not to the network drive, going by the file path.",
+   "must": "a USB stick",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "IT contractor's hourly rate?",
+   "file": "10-email-rhodri-export-log.txt",
+   "line": "My rate for this sort of work is £85 an hour and I've done four hours so far.",
+   "must": "£85 an hour",
+   "way": "short",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "What professional indemnity insurance limit does the partnership carry?",
+   "kind": "absent",
+   "why": "No file mentions indemnity insurance or its limit."
+  },
+  {
+   "q": "What is the turnover figure for the 2025 financial year?",
+   "kind": "absent",
+   "why": "The goodwill formula refers to turnover but no turnover figure appears."
+  },
+  {
+   "q": "Who owns the freehold of the surgery building?",
+   "kind": "absent",
+   "why": "Nothing in the pack deals with ownership of the premises."
+  },
+  {
+   "q": "Rent payable?",
+   "kind": "absent",
+   "why": "No rent is mentioned anywhere."
+  },
+  {
+   "q": "What date is the court hearing?",
+   "kind": "absent",
+   "why": "An injunction is threatened but no hearing is listed."
+  },
+  {
+   "q": "How much sick pay do partners get?",
+   "kind": "absent",
+   "why": "The deed extract covers long illness but not sick pay."
+  },
+  {
+   "q": "Which mediator has been chosen?",
+   "kind": "absent",
+   "why": "Mediation is proposed but no mediator is named."
+  },
+  {
+   "q": "Practice's registered data protection number?",
+   "kind": "absent",
+   "why": "No registration number appears."
+  },
+  {
+   "q": "How much is the locum vet paid per day?",
+   "kind": "absent",
+   "why": "Only total locum fees are given, not a day rate."
+  },
+  {
+   "q": "What did the continuing partners say in reply about mediating?",
+   "kind": "absent",
+   "why": "The other side proposes mediation but no reply is in the pack."
+  },
+  {
+   "q": "What notice must a partner give to take a month of annual leave?",
+   "kind": "near miss",
+   "why": "The deed gives leave entitlement and sabbatical notice, not notice for annual leave."
+  },
+  {
+   "q": "What salary was Kofi earning at Hollowmere?",
+   "kind": "near miss",
+   "why": "Only the extra £3,000 offered by Brackenfold is stated."
+  },
+  {
+   "q": "How much was the first capital instalment that was suspended?",
+   "kind": "near miss",
+   "why": "Capital contributed and the instalment scheme are stated but not the amount of the suspended instalment."
+  },
+  {
+   "q": "How far is Brackenfold from Greaves Farm?",
+   "kind": "near miss",
+   "why": "Only distances from the Castle Ennerby surgery are discussed."
+  },
+  {
+   "q": "What date was the non-solicitation period in clause 15.2 last varied?",
+   "kind": "near miss",
+   "why": "The 2023 variation changed the radius and drawings only."
+  },
+  {
+   "q": "How many client records did Gail export for the insurer?",
+   "kind": "near miss",
+   "why": "Gail ran large exports but no record count is given."
+  },
+  {
+   "q": "What is the serial number of the blue ultrasound probe?",
+   "kind": "near miss",
+   "why": "A serial ending is given for the drugs fob only, not for the probe."
+  },
+  {
+   "q": "How long is the restriction on Kofi working for a rival practice?",
+   "kind": "near miss",
+   "why": "The deed restrictions bind partners and no nurse contract term is in the pack."
+  },
+  {
+   "q": "How long is the covenant against treating animals near the second surgery in Lower Stainby?",
+   "kind": "near miss",
+   "why": "The covenants concern the Castle Ennerby surgery; there is no second Hollowmere surgery covenant."
+  },
+  {
+   "q": "When did Dean Oyelaran hand in a resignation?",
+   "kind": "near miss",
+   "why": "Kofi resigned; Dean turned down an approach and no resignation by Dean appears."
+  }
+ ]
+}

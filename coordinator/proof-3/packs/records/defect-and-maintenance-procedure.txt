@@ -1,0 +1,42 @@
+Harrowgill Coaches Ltd
+Procedure MP-02: Defect Reporting and Preventive Maintenance
+Issue 4, effective 1 March 2026
+
+1. Daily walk-round check
+Every driver completes a walk-round check before the first journey of each duty using the tablet in the cab.
+The check must take no less than ten minutes, and the tablet records the start and finish times.
+Where the tablet has failed, the driver uses the green carbon-copy pad kept behind the driver's seat.
+A nil defect report is still required when nothing is found.
+
+2. Classifying defects
+A Category A defect affects brakes, steering, tyres, wheels, emergency exits or fire equipment, and the vehicle must not leave the depot.
+A Category B defect may be run on for one duty if the duty fitter signs a written deferral.
+A Category C defect is cosmetic and is booked into the next scheduled inspection.
+Any passenger lift fault on an accessible coach is treated as Category A on days when a wheelchair user is booked.
+
+3. Reporting on the road
+A driver who discovers a defect while away from the depot telephones the duty supervisor before moving the vehicle again.
+Roadside repairs costing more than 750 pounds need the approval of the Operations Director.
+The out-of-hours recovery contract is held with Fennick Roadside, who promise attendance within 90 minutes in the home counties area.
+
+4. Safety inspections
+Each vehicle receives a safety inspection every six weeks.
+Vehicles more than twelve years old are inspected every four weeks during the winter months from November to February.
+A rolling road brake test is carried out at every other inspection and always before the annual test.
+
+5. Sign-off
+Only the Workshop Lead or a named deputy may return a vehicle to service after a Category A defect.
+The named deputy for 2026 is Rhodri Vale.
+The fitter who carried out a brake repair may not be the person who signs it off.
+
+6. Parts
+Re-grooved tyres are not to be fitted to any front axle.
+Brake linings must be of original equipment quality and the batch number recorded on the job card.
+
+7. Records and retention
+Defect reports and inspection sheets are kept for fifteen months.
+Job cards relating to a reportable collision are kept for six years.
+
+8. Audit
+The Compliance Officer samples twenty walk-round records each month and reports any check shorter than ten minutes to the Transport Manager.
+An external maintenance audit is commissioned once a year, normally in September.

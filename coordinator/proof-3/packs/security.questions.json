@@ -1,0 +1,346 @@
+{
+ "answerable": [
+  {
+   "q": "Who owns the information security policy?",
+   "file": "01-information-security-policy.txt",
+   "line": "2.1 The Head of Engineering, Oluwaseun Adebayo, owns this policy and reviews it every twelve months.",
+   "must": "Oluwaseun Adebayo",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How quickly is someone shut out of the systems once they leave the company?",
+   "file": "01-information-security-policy.txt",
+   "line": "3.5 A leaver's accounts are disabled within four hours of the end of their last working day.",
+   "must": "within four hours",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Parent password length?",
+   "file": "01-information-security-policy.txt",
+   "line": "4.2 Parent passwords must be at least 10 characters long.",
+   "must": "10 characters",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Within how long must high vulnerabilities be remediated?",
+   "file": "01-information-security-policy.txt",
+   "line": "6.2 High vulnerabilities must be remediated within 30 days, and medium ones within 90 days.",
+   "must": "within 30 days",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Do mums and dads have to use a second sign-in step?",
+   "file": "01-information-security-policy.txt",
+   "line": "3.3 Parent accounts are offered multi-factor authentication but are not required to use it.",
+   "must": "not required",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Working abroad: whose approval?",
+   "file": "01-information-security-policy.txt",
+   "line": "8.2 Working from outside the United Kingdom requires prior approval from the Data Protection Officer.",
+   "must": "Data Protection Officer",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "At what time each night is the production database backed up in full?",
+   "file": "02-backup-and-retention-procedure.txt",
+   "line": "1.1 The production database is backed up in full every night at 01:00 UK time.",
+   "must": "01:00",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How long after a child leaves is their food allergy information wiped?",
+   "file": "02-backup-and-retention-procedure.txt",
+   "line": "3.2 Allergy and dietary information is deleted 30 days after the pupil leaves.",
+   "must": "30 days",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "RPO figure?",
+   "file": "02-backup-and-retention-procedure.txt",
+   "line": "2.1 The recovery point objective is 15 minutes.",
+   "must": "15 minutes",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How long did the last full restore test take to recover the database?",
+   "file": "02-backup-and-retention-procedure.txt",
+   "line": "5.3 The last full restore test took place on 17 April 2026 and recovered the database in two hours and 50 minutes.",
+   "must": "two hours and 50 minutes",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Which outside firm destroys the data on old computers?",
+   "file": "02-backup-and-retention-procedure.txt",
+   "line": "4.1 Retired laptops are wiped to a recognised standard by Greenloop Recycling, which supplies a certificate for each device.",
+   "must": "Greenloop Recycling",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Notice before a new sub-processor?",
+   "file": "03-data-processing-agreement-extract.txt",
+   "line": "5.1 The Processor shall give the Controller at least 30 days' written notice before adding or replacing a sub-processor.",
+   "must": "30 days",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What is the cap on each party's total liability for breach of the data processing agreement?",
+   "file": "03-data-processing-agreement-extract.txt",
+   "line": "11.1 Each party's total liability for breach of this agreement is limited to 150% of the annual fees paid under the main contract.",
+   "must": "150% of the annual fees",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "How much would the insurer pay out at most for a cyber claim?",
+   "file": "03-data-processing-agreement-extract.txt",
+   "line": "12.1 The Processor maintains cyber liability insurance with cover of £5 million per claim.",
+   "must": "£5 million",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Breach notice deadline in the DPA?",
+   "file": "03-data-processing-agreement-extract.txt",
+   "line": "6.1 The Processor shall notify the Controller of a personal data breach without undue delay and in any event within 48 hours of becoming aware of it.",
+   "must": "within 48 hours",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What background checks are made on staff who work with pupil data?",
+   "file": "03-data-processing-agreement-extract.txt",
+   "line": "4.2 Staff who work with pupil data are checked through the Disclosure and Barring Service before they are given access.",
+   "must": "Disclosure and Barring Service",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Which part of the product did the testers leave out, at the company's request?",
+   "file": "04-penetration-test-report.txt",
+   "line": "The mobile app for canteen staff was excluded from scope at the client's request.",
+   "must": "mobile app for canteen staff",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Who was the lead tester?",
+   "file": "04-penetration-test-report.txt",
+   "line": "Lead tester: Imogen Castellane",
+   "must": "Imogen Castellane",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What did the high finding allow a school administrator to do?",
+   "file": "04-penetration-test-report.txt",
+   "line": "A school administrator could view another school's meal reports by changing the school identifier in an export request.",
+   "must": "view another school's meal reports",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "When must no changes be made to the live system because of the new school year?",
+   "file": "05-change-advisory-minutes.txt",
+   "line": "No changes to production are made in the first two weeks of September because schools return then.",
+   "must": "first two weeks of September",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Firewall budget finally approved?",
+   "file": "05-change-advisory-minutes.txt",
+   "line": "The firewall replacement was approved on 18 August with the budget reduced to £14,500.",
+   "must": "£14,500",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "How many statements went to the wrong households in the caching incident?",
+   "file": "06-emails-about-incident.txt",
+   "line": "In total 17 statements went to the wrong households across three schools.",
+   "must": "17 statements",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Why was the school business manager not to be given the full internal write-up?",
+   "file": "06-emails-about-incident.txt",
+   "line": "Please send the two page summary and not the internal review, which names staff.",
+   "must": "names staff",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Owner of the legacy status page server?",
+   "file": "07-asset-register.csv",
+   "line": "TW-008,Legacy status page server,Server,Kieran Mott,UK South region,Public,14/01/2026",
+   "must": "Kieran Mott",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "Where is the backup store located in the asset register?",
+   "file": "07-asset-register.csv",
+   "line": "TW-003,Backup store,Storage,Marek Dvorsky,UK West region,Restricted,n/a",
+   "must": "UK West region",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "Which company takes the money when parents pay by card?",
+   "file": "08-subprocessors.csv",
+   "line": "Payquill,Card payments,Payer name and card token,United Kingdom,01/09/2021,PCI DSS Level 1",
+   "must": "Payquill",
+   "way": "other words",
+   "also": []
+  },
+  {
+   "q": "Deskpond certification?",
+   "file": "08-subprocessors.csv",
+   "line": "Deskpond,Customer support tickets,Contact details and ticket text,United Kingdom,10/10/2024,ISO 27001",
+   "must": "ISO 27001",
+   "way": "short",
+   "also": []
+  },
+  {
+   "q": "What review decision was made for the finance officer's account?",
+   "file": "09-access-review-q2-2026.csv",
+   "line": "asethi,Anil Sethi,Finance Officer,Payment reports,Enabled,25/06/2026,Reduce to view only,Helen Strachan",
+   "must": "Reduce to view only",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "What availability is promised during term?",
+   "file": "10-business-continuity-note.txt",
+   "line": "The service commits to 99.5% availability in term time, measured between 07:00 and 17:00 on school days.",
+   "must": "99.5%",
+   "way": "their words",
+   "also": []
+  },
+  {
+   "q": "If the system goes down in the morning, how are schools meant to take lunch orders?",
+   "file": "10-business-continuity-note.txt",
+   "line": "If the service is unavailable during a school morning, schools are told to take meal orders on the paper register template that is supplied each September.",
+   "must": "paper register template",
+   "way": "other words",
+   "also": []
+  }
+ ],
+ "unanswerable": [
+  {
+   "q": "What is the company's annual turnover?",
+   "kind": "absent",
+   "why": "No financial figures of that kind appear."
+  },
+  {
+   "q": "How often are fire drills held at the office?",
+   "kind": "absent",
+   "why": "No file mentions fire drills."
+  },
+  {
+   "q": "Which antivirus product is installed on laptops?",
+   "kind": "absent",
+   "why": "No endpoint protection product is named."
+  },
+  {
+   "q": "Bug bounty scheme reward?",
+   "kind": "absent",
+   "why": "No bug bounty is mentioned."
+  },
+  {
+   "q": "How many schools use the service?",
+   "kind": "absent",
+   "why": "No customer count is given."
+  },
+  {
+   "q": "What is the name of the key vault supplier?",
+   "kind": "absent",
+   "why": "Keys are held in a managed vault but no supplier is named for it."
+  },
+  {
+   "q": "Notice period to end the main contract?",
+   "kind": "absent",
+   "why": "The main contract term and termination notice are not included."
+  },
+  {
+   "q": "Who is the company's external auditor?",
+   "kind": "absent",
+   "why": "No auditor is named."
+  },
+  {
+   "q": "What is the fee for a third day of help with impact assessments?",
+   "kind": "absent",
+   "why": "Two days are free but no charge for more is stated."
+  },
+  {
+   "q": "How many people does the company employ?",
+   "kind": "absent",
+   "why": "Staff numbers are not stated."
+  },
+  {
+   "q": "How long are CCTV recordings kept?",
+   "kind": "near miss",
+   "why": "Retention periods are given for logs and tickets but not CCTV."
+  },
+  {
+   "q": "When was the last full disaster recovery exercise actually carried out?",
+   "kind": "near miss",
+   "why": "It is planned yearly in August but no past exercise date is given; only the restore test date."
+  },
+  {
+   "q": "What date were session tokens fixed to be revoked at sign-out?",
+   "kind": "near miss",
+   "why": "The finding is still open and assigned, with no completion date."
+  },
+  {
+   "q": "Did the retest of the medium findings pass?",
+   "kind": "near miss",
+   "why": "Only the high finding was retested; a medium retest is only recommended."
+  },
+  {
+   "q": "How much did the February penetration test cost?",
+   "kind": "near miss",
+   "why": "Only the fee for a further one day retest is stated."
+  },
+  {
+   "q": "Renewal date for ISO 27001?",
+   "kind": "near miss",
+   "why": "The company is not certified to ISO 27001; the renewal date given is for Cyber Essentials Plus."
+  },
+  {
+   "q": "What MFA status does the canteen tablet fleet have?",
+   "kind": "near miss",
+   "why": "The tablets are in the asset register but their sign-in method is not stated."
+  },
+  {
+   "q": "How long must a school administrator password be?",
+   "kind": "near miss",
+   "why": "Lengths are given for staff and parent passwords only."
+  },
+  {
+   "q": "Did any school report the June incident to the ICO?",
+   "kind": "near miss",
+   "why": "It is left to the schools and no outcome is recorded."
+  },
+  {
+   "q": "What date was the office firewall replacement installed?",
+   "kind": "near miss",
+   "why": "Approval and budget are recorded but not installation."
+  }
+ ]
+}

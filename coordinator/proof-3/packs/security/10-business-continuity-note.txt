@@ -1,0 +1,19 @@
+Pelloway Tillwise Ltd
+Note on business continuity for customer questionnaires
+Prepared by Faye Lindqvist, checked by Helen Strachan, July 2026
+
+If the Harrowgate Cross office cannot be used, all staff can work from home with company laptops within one working day.
+If the service is unavailable during a school morning, schools are told to take meal orders on the paper register template that is supplied each September.
+The status page is updated at least every 30 minutes during an outage.
+The first call to a named school contact is made by the customer success team if an outage lasts more than two hours.
+The service commits to 99.5% availability in term time, measured between 07:00 and 17:00 on school days.
+Service credits of 5% of the monthly fee apply if availability falls below the commitment in any month.
+The company holds Cyber Essentials Plus, last renewed in November 2025.
+The company is not certified to ISO 27001, although work towards certification is planned to begin in 2027.
+
+Common questions
+Customers often ask whether we have been breached before, and the standard answer refers to the single caching incident of June 2026.
+Requests for the full penetration test report are met only under a signed non-disclosure agreement.
+A summary letter from the testers can be sent to any customer on request.
+Questionnaires are completed within ten working days of receipt.
+The named contact for security questions from customers is Helen Strachan.

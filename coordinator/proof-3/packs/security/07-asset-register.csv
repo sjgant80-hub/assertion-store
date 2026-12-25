@@ -1,0 +1,10 @@
+Asset ID,Asset,Type,Owner,Location,Classification,Last patched
+TW-001,Production database cluster,Database,Marek Dvorsky,UK South region,Restricted,30/05/2026
+TW-002,Parent web application,Application,Oluwaseun Adebayo,UK South region,Restricted,02/06/2026
+TW-003,Backup store,Storage,Marek Dvorsky,UK West region,Restricted,n/a
+TW-004,Office firewall,Network,Marek Dvorsky,Harrowgate Cross office,Internal,11/03/2026
+TW-005,Source code repository,Service,Kieran Mott,Hosted by supplier,Confidential,n/a
+TW-006,Canteen staff tablets (42),Device,Faye Lindqvist,School kitchens,Confidential,18/04/2026
+TW-007,Finance laptop,Device,Anil Sethi,Home working,Confidential,28/05/2026
+TW-008,Legacy status page server,Server,Kieran Mott,UK South region,Public,14/01/2026
+TW-009,Office wifi guest network,Network,Marek Dvorsky,Harrowgate Cross office,Public,11/03/2026
