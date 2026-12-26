@@ -155,7 +155,12 @@ const go = async (h, more = {}) => { const seen = [], r = await climb({ question
 const did = (r) => r.path.map((x) => x.did), about = (x, y) => assert.ok(Math.abs(x - y) < 1e-3, `${x} is not ${y}`);
 
 test('the rule’s numbers, fixed before the test was opened', () => {
-  assert.deepEqual(RULE, { v: 'coordinator-rule/3', use: RULE.use, depth: 4, entropy: { agree: 970000, doubt: 1210000, line: 1170000, sure: 1720000 }, fixed: { agree: 980000, doubt: 0, line: 1290000, sure: 1290000 } });
+  assert.deepEqual(RULE, { v: 'coordinator-rule/3', use: RULE.use, depth: 4, entropy: { agree: 970000, doubt: 1210000, line: 1170000, sure: 1720000 }, fixed: { agree: 980000, doubt: 0, line: 1290000, sure: 1290000 }, 'entropy-none': { agree: 970000, doubt: 1210000, line: 1170000, sure: 1720000, none: true } });
+  // the named fix for C9 carries the entropy rule's own weights unchanged: the only difference is the share given to
+  // "none of them", so a difference in the result is that fix and nothing else
+  assert.deepEqual({ ...RULE['entropy-none'], none: undefined }, { ...RULE.entropy, none: undefined });
+  assert.equal(RULE.entropy.none, undefined, 'the shipped entropy rule is untouched');
+  assert.equal(RULE.fixed.none, undefined, 'the shipped fixed rule is untouched');
   assert.ok(['entropy', 'fixed'].includes(RULE.use)); assert.ok([RULE, RULE.entropy, RULE.fixed].every(Object.isFrozen)); assert.ok(RULE.entropy.sure > RULE.entropy.line && RULE.entropy.doubt > 0, 'the entropy rule reads on while it is only fairly sure');
 });
 
@@ -310,3 +315,30 @@ test('the answers leave as a table, and a cell is never run as a formula', () =>
 });
 
 test('the default export is the whole of it', () => { assert.deepEqual(Object.keys(L), ['RULE', 'keyOf', 'said', 'recall', 'onRecord', 'asLine', 'lineOf', 'keep', 'waiting', 'likeliest', 'standing', 'same', 'earlier', 'against', 'climb', 'sheet']); });
+
+test('"none of them" takes a share only when the rule asks, and it only ever adds doubt', () => {
+  const line = (score, yes = true, quote = String(score)) => ({ score, yes, agree: 0, line: { quote, where: 'p1' } });
+  const by = { agree: 0, doubt: 1210000, line: 1170000 };
+  const withNone = { ...by, none: true };
+
+  // ONE line read, scoring well clear of the mark: "none" is crowded out, so the doubt is small
+  const strong = [line(2200000)];
+  assert.equal(L.standing(strong[0], strong, by), 2200000, 'without the share, a lone line carries no doubt at all');
+  assert.ok(L.standing(strong[0], strong, withNone) < 2200000, 'with the share, even a lone line carries some doubt');
+
+  // ONE line read, only just over the mark: "none" is as plausible as it, so the doubt is near its largest
+  const weak = [line(1180000)];
+  const weakDrop = 1180000 - L.standing(weak[0], weak, withNone);
+  const strongDrop = 2200000 - L.standing(strong[0], strong, withNone);
+  assert.ok(weakDrop > strongDrop, 'a line that barely clears the mark loses more to doubt than one well clear of it');
+
+  // the share never flatters a line: it can only ever take away
+  for (const had of [strong, weak, [line(1500000), line(1400000)], [line(1500000), line(1499000), line(100000)]]) {
+    const best = L.likeliest(had);
+    assert.ok(L.standing(best, had, withNone) <= L.standing(best, had, by) + 1e-6, 'the share of "none" cannot raise a standing');
+  }
+
+  // and with the share off, nothing at all changes
+  const had = [line(1500000), line(1400000)];
+  assert.equal(L.standing(L.likeliest(had), had, by), L.standing(L.likeliest(had), had, { ...by, none: false }));
+});

@@ -44,6 +44,7 @@ jobs:
           done
           node /tmp/witness/witness.mjs mutate kernel/cite.mjs --cap 800 --timeout 120000 --test node --test kernel/cite.test.mjs || exit 1
           node /tmp/witness/witness.mjs mutate seam/emit.mjs --cap 800 --timeout 120000 --test node --test seam/emit.test.mjs || exit 1
+          node /tmp/witness/witness.mjs mutate night/dream.mjs --cap 700 --timeout 120000 --test node --test night/dream.test.mjs || exit 1
           node /tmp/witness/witness.mjs mutate page/lock.mjs --cap 600 --timeout 120000 --test node --test page/lock.test.mjs || exit 1
           node /tmp/witness/witness.mjs mutate record/record.mjs --cap 600 --timeout 120000 --test node --test record/record.test.mjs || exit 1
           for k in reading kind other stands ladder desk cards proof-3/score proof-3/labels; do

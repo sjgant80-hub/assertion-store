@@ -1,0 +1,39 @@
+{
+ "v": "night-vendor/1",
+ "commits": {
+  "dream-gate": "9767146c5c6cf5a6000c84a36b6e8e2dd107017e",
+  "the-wisp": "cf9d1fd2b43c1be6e6c6b0ed0fbea63bc32c2aef"
+ },
+ "files": {
+  "dream-gate/kernel.mjs": {
+   "from": "dream-gate/kernel.mjs",
+   "sha256": "fa4162189f2b0be444d28348bec7e4a5a75c7bb4e8cc299fc645a97fcf6ee113"
+  },
+  "dream-gate/LICENSE": {
+   "from": "dream-gate/LICENSE",
+   "sha256": "0ddf3b67a14a71d98ab43797099d94f92b53d3fc4f4ca5127703e6c47ced4e52"
+  },
+  "dream-gate/NOTICE": {
+   "from": "dream-gate/NOTICE",
+   "sha256": "4477c100a618f468edb51f3e669790e68c7bfd3e13357e63b276e5506cce2efd"
+  },
+  "the-wisp/golden.mjs": {
+   "from": "the-wisp/kernel/wisp.mjs",
+   "lines": [
+    [
+     16,
+     16
+    ],
+    [
+     36,
+     50
+    ]
+   ],
+   "sha256": "3ce995100c98918ec2d756a9f45a498f935b7ef5ccfb71933b0136a825978435"
+  },
+  "the-wisp/LICENSE": {
+   "from": "the-wisp/package.json says \"license\": \"MIT\"; the text of the licence, with the same owner, is dream-gate/LICENSE",
+   "sha256": "0ddf3b67a14a71d98ab43797099d94f92b53d3fc4f4ca5127703e6c47ced4e52"
+  }
+ }
+}

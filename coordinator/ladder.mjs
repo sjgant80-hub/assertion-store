@@ -31,6 +31,8 @@ export const RULE = Object.freeze({
   v: 'coordinator-rule/3', use: 'fixed', depth: 4,
   entropy: Object.freeze({ agree: 970000, doubt: 1210000, line: 1170000, sure: 1720000 }),
   fixed: Object.freeze({ agree: 980000, doubt: 0, line: 1290000, sure: 1290000 }),
+  // the entropy rule with "none of them" given a share: the same weights, so the only change is the named fix
+  'entropy-none': Object.freeze({ agree: 970000, doubt: 1210000, line: 1170000, sure: 1720000, none: true }),
 });
 const SHARP = 4e-6;           // how sharply the deeper reader's scores are weighed against each other: a quarter of a million apart is e to one
 const arr = (x) => (Array.isArray(x) ? x : []);
@@ -112,11 +114,26 @@ export function waiting(book) {
 /** likeliest(had) → of the lines read, the one the deeper reader says yes to most surely; null when it says yes to none */
 export const likeliest = (had) => had.filter((x) => x.yes).reduce((a, x) => (a && a.score >= x.score ? a : x), null);
 
-/** standing: a line that gives the same value, or the same words, is no rival of the best one. It says the same */
+// "NONE OF THEM" GETS A SHARE OF ITS OWN (the named cause of C9's red, rounds 10, 13 and 3).
+// The entropy was taken over the lines READ, so it only ever said which of them is the answer; the possibility that
+// the files do not answer the question at all had no share in it. That is why the entropy rule's extra wrong answers
+// were all questions with no answer, and why it never beat the fixed rule: on a question the files cannot answer it
+// saw one line standing clear of its neighbours and read that as certainty.
+// So the distribution gains one more option: no line. Its score is the rule's OWN mark -- what a standing has to be
+// over to be stated -- so a best line that only just clears the mark leaves "none" as plausible as itself and the
+// doubt stays high, while one that clears it comfortably crowds "none" out. The mark comes from the rule, never from
+// the test. Off unless a rule asks for it, so neither shipped rule changes by a hair.
 export function standing(best, had, by, asks = null) {
   const rivals = had.filter((x) => x === best || !x.yes || !(x.line.quote === best.line.quote || agree(asks, x.line.quote, best.line.quote)));
   const pull = rivals.map((x) => Math.exp((x.score - best.score) * SHARP)), all = pull.reduce((a, b) => a + b, 0);
-  return best.score + by.agree * best.agree - by.doubt * (rivals.length > 1 ? entropy(pull.map((p) => p / all)) : 0);
+  const spread = rivals.length > 1 ? entropy(pull.map((p) => p / all)) : 0;       // how open the choice among the lines read is
+  // NOT by adding "none" as one more option: entropy here is divided by how many options there are, so a fifth
+  // unlikely option can LOWER the figure and leave the rule more sure than before -- the opposite of the fix. Its
+  // share is taken for what it is instead, and the doubt is whichever is larger: how open the choice among the lines
+  // is, or how plausible it is that none of them is the answer. So this can only ever take a standing down.
+  if (by.none !== true) return best.score + by.agree * best.agree - by.doubt * spread;
+  const none = Math.exp((by.line - best.score) * SHARP);
+  return best.score + by.agree * best.agree - by.doubt * Math.max(spread, none / (all + none));
 }
 
 export const same = (a, b) => a.quote === b.quote || (a.where === b.where && (a.quote.includes(b.quote) || b.quote.includes(a.quote)));     // the same words are the same answer, whichever tool named the page

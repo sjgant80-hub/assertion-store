@@ -1,0 +1,149 @@
+{
+ "v": "seam-sample/1",
+ "what": "One record each way across seam/1, with the receipt this end gave for exactly those bytes. Nothing has been sent anywhere: this is a file, written so the format can be matched.",
+ "contract": "https://sjgant80-hub.github.io/assertion-store/seam/CONTRACT.md",
+ "for": "Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC",
+ "how_to_check": [
+  "The record hash covers the claim and where it came from, never its status: SHA-256 of {\"s\",\"p\",\"o\",\"provenance\",\"check_method\"} with s, p and o trimmed, lower-cased and single-spaced, in that key order, no spaces in the JSON.",
+  "The receipt hash covers every other field of the receipt: canonical JSON, keys sorted at every depth.",
+  "wire_sha256 is the SHA-256 of the request bytes exactly as they arrived.",
+  "Recompute all three yourself. If any differs, refuse the record — that is the contract."
+ ],
+ "one_way": "Whatever status a record arrives with, it is held as a proposal. Only the receiving end's own checker can retain it. A sender cannot promote itself.",
+ "the_checker": "A general cite-or-refuse checker: a claim is retained only when its words read back out of a source this end holds, at the place the check method gives. Anything unsupported is REFUSED, not held.",
+ "examples": {
+  "retained — the words read back": {
+   "request": {
+    "body": "{\"record\":{\"check_method\":\"read it back from the note\",\"claim\":{\"s\":\"the combiner\",\"p\":\"does\",\"o\":\"abstains when no candidate stands clear of the rest\"},\"confidence\":0,\"provenance\":\"Lumiea note, GEP and the entropic combiner\",\"sha256\":\"b886000cdbb658b93e16ea32f2314de8e93217a8a219d9773511fa70b1682aff\",\"status\":\"provisional\"},\"v\":\"seam/1\"}",
+    "bytes": 339,
+    "wire_sha256": "a9e366314e23a408e35bb734faa5dc66697d6ace72d4c3db593319574e50aa0a"
+   },
+   "receipt": {
+    "v": "seam-receipt/1",
+    "endpoint": "evidence-receipts mirror",
+    "wire_sha256": "a9e366314e23a408e35bb734faa5dc66697d6ace72d4c3db593319574e50aa0a",
+    "received_sha256": "b886000cdbb658b93e16ea32f2314de8e93217a8a219d9773511fa70b1682aff",
+    "record_sha256": "b886000cdbb658b93e16ea32f2314de8e93217a8a219d9773511fa70b1682aff",
+    "sender_status": "provisional",
+    "match": true,
+    "held_as": "retained",
+    "verdict": "PASS",
+    "why": "the claimed words are in the source, word for word — read back from Lumiea note, GEP and the entropic combiner at read it back from the note: \"The combiner weighs each candidate by the entropy of the whole field, and abstains when no candidate stands clear of the rest.\"",
+    "stage": "CITE_RETAINED",
+    "checks": [
+     {
+      "id": "one-record",
+      "ok": true,
+      "detail": "exactly one record arrived: six fields and nothing else"
+     },
+     {
+      "id": "hash",
+      "ok": true,
+      "detail": "the record hash was recomputed here and matches the one sealed"
+     },
+     {
+      "id": "one-way",
+      "ok": true,
+      "detail": "it arrived as a proposal, so it was held as provisional before anything else"
+     },
+     {
+      "id": "own-check",
+      "ok": true,
+      "detail": "the claimed words are in the source, word for word — read back from Lumiea note, GEP and the entropic combiner at read it back from the note: \"The combiner weighs each candidate by the entropy of the whole field, and abstains when no candidate stands clear of the rest.\""
+     }
+    ],
+    "record": {
+     "check_method": "read it back from the note",
+     "claim": {
+      "s": "the combiner",
+      "p": "does",
+      "o": "abstains when no candidate stands clear of the rest"
+     },
+     "confidence": 0,
+     "provenance": "Lumiea note, GEP and the entropic combiner",
+     "sha256": "b886000cdbb658b93e16ea32f2314de8e93217a8a219d9773511fa70b1682aff",
+     "status": "retained"
+    },
+    "manifest": {
+     "stage": "CITE_RETAINED",
+     "database_writes": 1,
+     "requests": 1,
+     "original_assertions": 1,
+     "outstanding_assertions": 0,
+     "retained_provisional_assertions": 1
+    },
+    "receipt_sha256": "16994adcb6406118aae3b14f65ebe778a8f5ecf26242201dcce19ab266be6319"
+   }
+  },
+  "refused — the source says the opposite": {
+   "request": {
+    "body": "{\"record\":{\"check_method\":\"read it back from the note\",\"claim\":{\"s\":\"the combiner\",\"p\":\"does\",\"o\":\"always picks the highest scoring candidate\"},\"confidence\":0,\"provenance\":\"Lumiea note, GEP and the entropic combiner\",\"sha256\":\"1ab4c924aaa692fa4ad427b9010a0d74db4e1b29e547e57869ab9338e62d6449\",\"status\":\"provisional\"},\"v\":\"seam/1\"}",
+    "bytes": 330,
+    "wire_sha256": "e7129561cd462902060eba0e77ddf0f3c40f3d0d2329445e7311c380e46e03da"
+   },
+   "receipt": {
+    "v": "seam-receipt/1",
+    "endpoint": "evidence-receipts mirror",
+    "wire_sha256": "e7129561cd462902060eba0e77ddf0f3c40f3d0d2329445e7311c380e46e03da",
+    "received_sha256": "1ab4c924aaa692fa4ad427b9010a0d74db4e1b29e547e57869ab9338e62d6449",
+    "record_sha256": "1ab4c924aaa692fa4ad427b9010a0d74db4e1b29e547e57869ab9338e62d6449",
+    "match": false,
+    "sender_status": "provisional",
+    "held_as": "refused",
+    "verdict": "REFUSED",
+    "why": "the source does not say this: 4 of the claim's words are not in it (alway, pick, highest, scoring)",
+    "stage": "LEARNING_REFUSED",
+    "checks": [
+     {
+      "id": "refused",
+      "ok": false,
+      "detail": "the source does not say this: 4 of the claim's words are not in it (alway, pick, highest, scoring)"
+     }
+    ],
+    "record": null,
+    "manifest": {
+     "stage": "LEARNING_REFUSED",
+     "database_writes": 0
+    },
+    "receipt_sha256": "ae164356c2e6a3ff30caac64443b873f891168dfd27cc0787ba1334c8e34ecac"
+   }
+  },
+  "refused — this end does not hold the source named": {
+   "request": {
+    "body": "{\"record\":{\"check_method\":\"read it back from the paper\",\"claim\":{\"s\":\"the combiner\",\"p\":\"does\",\"o\":\"abstains when no candidate stands clear of the rest\"},\"confidence\":0,\"provenance\":\"A paper this store does not hold\",\"sha256\":\"bc85de4e9ac029f6ec17b0115fd0ba18ab95e85196820de343687f51eaa41258\",\"status\":\"provisional\"},\"v\":\"seam/1\"}",
+    "bytes": 330,
+    "wire_sha256": "4f2f15aeee92b543b5a278780c970b62b6ca0134a699ba2c7237752c58f72d98"
+   },
+   "receipt": {
+    "v": "seam-receipt/1",
+    "endpoint": "evidence-receipts mirror",
+    "wire_sha256": "4f2f15aeee92b543b5a278780c970b62b6ca0134a699ba2c7237752c58f72d98",
+    "received_sha256": "bc85de4e9ac029f6ec17b0115fd0ba18ab95e85196820de343687f51eaa41258",
+    "record_sha256": "bc85de4e9ac029f6ec17b0115fd0ba18ab95e85196820de343687f51eaa41258",
+    "match": false,
+    "sender_status": "provisional",
+    "held_as": "refused",
+    "verdict": "REFUSED",
+    "why": "the sample store holds no source called \"A paper this store does not hold\" — the claim cannot be read back, so it is refused, not held",
+    "stage": "LEARNING_REFUSED",
+    "checks": [
+     {
+      "id": "refused",
+      "ok": false,
+      "detail": "the sample store holds no source called \"A paper this store does not hold\" — the claim cannot be read back, so it is refused, not held"
+     }
+    ],
+    "record": null,
+    "manifest": {
+     "stage": "LEARNING_REFUSED",
+     "database_writes": 0
+    },
+    "receipt_sha256": "9b866b94249b461be81089bb11c2109afc7877d4f6e22311a704672668fdfcc4"
+   }
+  }
+ },
+ "credits": [
+  "Powered by the Konomi architecture, created by Thomas Frumkin.",
+  "DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC."
+ ]
+}

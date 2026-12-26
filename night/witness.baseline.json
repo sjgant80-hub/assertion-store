@@ -1,0 +1,8 @@
+[
+ {
+  "source": "dream.mjs",
+  "mutation": "<= → <",
+  "snippet": "export const credibilityOf = (x) => (Number.isFinite(x) && x >= 0 && x <= 1 ? x : 1);",
+  "reason": "At exactly 1 the two branches give the same answer: keeping x gives 1, and the fallback IS 1, so x <= 1 and x < 1 cannot be told apart by any input. 1 is the strictest bar and the right fallback, so this is not a boundary a test could pin — checked against every figure, every end of the range and every non-figure (0, -0, 1, 0.9999, 1.0001, -0.0001, NaN, Infinity, the strings, the objects, the booleans): identical on all of them. The other end, x >= 0, is a real boundary and is pinned by the credibilityOf test."
+ }
+]
