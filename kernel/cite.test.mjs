@@ -368,3 +368,80 @@ test('a phrase that merely contains a number is not a figure, and takes the pass
   const r = c({ claim: { s: 'the attacks', p: 'were', o: 'the 26,086 attacks' }, provenance: 'd', check_method: 'd', status: 'provisional', confidence: 0, sha256: 'a'.repeat(64) });
   assert.equal(r.rule === 'figure', false, 'a phrase with a number in it must not take the figure rule');
 });
+
+// ── a machine-readable receipt: the figure at a named place, and what that does and does not earn ──
+import { asLines, figureInData } from './cite.mjs';
+
+const RUN = JSON.stringify({ v: 'run/2', u1: { bpcCarried: 2.74, bpcFrozen: 3.11 }, u2: { rightAlone: 0.77, toBigNode: 0.21 }, topics: ['Lysis pg1579'] });
+
+test('asLines reads JSON as key paths, opens camelCase, and says no to things that are not JSON', () => {
+  const l = asLines(RUN);
+  assert.ok(l.some((x) => x === 'u1 bpc Carried = 2.74'), l.slice(0, 5).join(' | '));
+  assert.ok(l.some((x) => x.startsWith('topics 0 =')));
+  assert.equal(asLines('not json at all'), null);
+  assert.equal(asLines(''), null);
+  assert.equal(asLines('{ broken'), null);
+  assert.equal(asLines('"a string"'), null);
+  assert.equal(asLines('42'), null);
+  assert.equal(asLines(null), null);
+});
+
+test('a figure in a machine-readable receipt is OUTSTANDING, never retained on the page\'s own wording', () => {
+  const c = citeChecker({ sources: { 'receipt: the recorded run': RUN }, owner: 'this page' });
+  const r = c({ claim: { s: 'bits per character on notes it had not read', p: 'is shown on this page as', o: '2.74' }, provenance: 'receipt: the recorded run', check_method: 'read it back from data/run.json', status: 'provisional', confidence: 0, sha256: 'a'.repeat(64) });
+  assert.equal(r.held_as, 'outstanding');
+  assert.equal(r.verdict, 'PENDING');
+  assert.equal(r.rule, 'figure-in-data');
+  assert.match(r.why, /never says in words what it counts/);
+  assert.match(r.quote, /2\.74/);
+  assert.equal(r.manifest.retained_provisional_assertions, 0, 'outstanding writes nothing');
+});
+
+test('A FIGURE THAT IS NOT IN THE RECEIPT IS STILL REFUSED, machine-readable or not', () => {
+  const c = citeChecker({ sources: { 'r': RUN }, owner: 'o' });
+  const r = c({ claim: { s: 'anything at all', p: 'is', o: '9.99' }, provenance: 'r', check_method: 'r', status: 'provisional', confidence: 0, sha256: 'a'.repeat(64) });
+  assert.equal(r.held_as, 'refused');
+  assert.match(r.why, /is not in the receipt at all/);
+});
+
+test('when the receipt\'s own key names what the page counts, the figure IS retained', () => {
+  const named = JSON.stringify({ 'planted bugs caught': 675 });
+  const c = citeChecker({ sources: { 'r': named }, owner: 'o' });
+  const r = c({ claim: { s: 'planted bugs caught', p: 'is', o: '675' }, provenance: 'r', check_method: 'r', status: 'provisional', confidence: 0, sha256: 'a'.repeat(64) });
+  assert.equal(r.held_as, 'retained', r.why);
+  assert.match(r.why, /names what the page says it counts/);
+});
+
+test('figureInData: the best-covering line is chosen, and an empty figure reads nothing', () => {
+  const lines = asLines(JSON.stringify({ alpha: { beta: 5 }, gamma: { delta: 5 } }));
+  assert.match(figureInData(lines, '5', 'alpha beta').quote, /alpha beta/);
+  assert.match(figureInData(lines, '5', 'gamma delta').quote, /gamma delta/);
+  assert.equal(figureInData(lines, '', 'x').why, 'there is nothing to read');
+  assert.equal(figureInData(lines, '7', 'x').ok, false);
+  // no words to go on: present at a named place is all that can be said
+  assert.equal(figureInData(lines, '5', '').ok, true);
+});
+
+test('the boundaries of the machine-readable path, each one named by the gate', () => {
+  // exactly at the bar is retained, just under it is outstanding
+  const lines = ['alpha beta gamma delta = 12'];
+  assert.equal(figureInData(lines, '12', 'alpha beta gamma zeta').coverage, 0.75);
+  assert.equal(figureInData(lines, '12', 'alpha beta gamma zeta').held, 'retained');
+  assert.equal(figureInData(['alpha beta = 12'], '12', 'alpha beta gamma zeta').held, 'outstanding');
+
+  // when two lines cover equally, the FIRST is kept
+  const tie = ['alpha beta = 5 first', 'alpha beta = 5 second'];
+  assert.match(figureInData(tie, '5', 'alpha beta').quote, /first/);
+  assert.doesNotMatch(figureInData(tie, '5', 'alpha beta').quote, /second/);
+
+  // an empty string is not JSON, and neither is a bare array of nothing-objects
+  assert.equal(asLines('   '), null);
+  assert.deepEqual(asLines('[]'), []);
+  assert.deepEqual(asLines('{}'), []);
+  assert.equal(asLines('[1,2]').length, 2);
+
+  // a figure that is only in the KEY and not in the value is still at a named place
+  assert.equal(figureInData(['clause 14 says = nothing numeric'], '14', 'clause').ok, true);
+  // and one that is in neither is not
+  assert.equal(figureInData(['clause says = nothing numeric'], '14', 'clause').ok, false);
+});
