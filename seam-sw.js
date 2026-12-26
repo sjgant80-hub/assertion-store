@@ -757,6 +757,13 @@ async function receive(input, options) {
   // only the far end's own check can retain: it is asked after the guard, on a copy
   let own = null, failed = false;
   try { own = check === null ? null : await check({ ...held, claim: { ...held.claim } }); } catch { failed = true; }
+  // A CHECKER MAY ALSO REFUSE (2026-12-26). The contract has always had a refusal — "a normal 200 reply with
+  // match: false, held_as: refused, a why, and record: null" — but only a malformed envelope could earn one, so a
+  // claim this end could not support came back HELD, as an unverified proposal. With a general checker (one that
+  // reads a claim's words back out of a real source) that is the wrong answer: a claim whose words are not in the
+  // source is not waiting for anything, it is unsupported, and the honest reply is no. So a checker's own refusal
+  // is carried through.
+  if (isObj(own) && own.held_as === 'refused') return refuse(String(own.why || 'the far end\'s own checker refused this claim'), known);
   const answered = isObj(own) && ['retained', 'outstanding'].includes(own.held_as);
   const heldAs = answered ? own.held_as : held.status;
   const why = answered ? String(own.why) : failed ? 'the far end\'s own check did not run: it holds the record and does not retain it' : holdOnly;
