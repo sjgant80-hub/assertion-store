@@ -219,3 +219,36 @@ test('receive never throws, whatever bytes arrive', async () => {
   await assert.doesNotReject(() => receive(sent(), 'x'));
   await assert.doesNotReject(() => receive(sent(), null));
 });
+
+test('a checker of this end\'s own may REFUSE, and then nothing is kept', async () => {
+  // Before 2026-12-26 a checker could only answer retained or outstanding, so a claim this end could not support
+  // came back HELD — an unverified proposal. The contract always allowed a refusal; only a malformed envelope
+  // could earn one. A general checker must be able to say no.
+  const refuser = () => ({ held_as: 'refused', verdict: 'REFUSED', why: 'the claimed words are not in the source' });
+  const r = await receive(await sent(), { check: refuser });
+  assert.equal(r.held_as, 'refused');
+  assert.equal(r.verdict, 'REFUSED');
+  assert.equal(r.match, false);
+  assert.equal(r.record, null);
+  assert.equal(r.why, 'the claimed words are not in the source');
+  assert.equal(r.manifest.database_writes, 0);
+  // the receipt still speaks about exactly the bytes that arrived
+  assert.equal(typeof r.wire_sha256, 'string');
+  assert.equal(r.received_sha256, JSON.parse(await sent()).record.sha256);
+});
+
+test('a refusal with no reason given still carries one', async () => {
+  const r = await receive(await sent(), { check: () => ({ held_as: 'refused' }) });
+  assert.equal(r.held_as, 'refused');
+  assert.match(r.why, /own checker refused/);
+});
+
+test('a checker that answers retained or outstanding is unchanged by the refusal path', async () => {
+  const kept = await receive(await sent(), { check: () => ({ held_as: 'retained', verdict: 'PASS', why: 'read back' }) });
+  assert.equal(kept.held_as, 'retained');
+  assert.equal(kept.match, true);
+  assert.notEqual(kept.record, null);
+  const held = await receive(await sent(), { check: () => ({ held_as: 'outstanding', verdict: 'PENDING', why: 'waits' }) });
+  assert.equal(held.held_as, 'outstanding');
+  assert.equal(held.match, true);
+});
